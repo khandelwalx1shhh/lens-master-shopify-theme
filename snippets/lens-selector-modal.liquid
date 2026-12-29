@@ -77,22 +77,48 @@
           <div data-rx-panel="manual" class="lm-panel" style="padding:20px;">
             <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;margin:0 0 10px;">Right Eye (OD)</p>
             <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;">
-              <div><label style="font-size:10px;font-weight:700;color:var(--lm-muted);">SPH</label><input class="lm-input" name="od_sph" placeholder="-1.25" value="0.00"></div>
-              <div><label style="font-size:10px;font-weight:700;color:var(--lm-muted);">CYL</label><input class="lm-input" name="od_cyl" placeholder="-0.50" value="0.00"></div>
-              <div><label style="font-size:10px;font-weight:700;color:var(--lm-muted);">AXIS</label><input class="lm-input" name="od_axis" placeholder="90" value="0"></div>
+              <div>
+                <label style="font-size:10px;font-weight:700;color:var(--lm-muted);">SPH</label>
+                <select class="lm-input" name="od_sph" aria-label="Right eye SPH">
+                  {% render 'rx-diopter-options', max_step: 48 %}
+                </select>
+              </div>
+              <div>
+                <label style="font-size:10px;font-weight:700;color:var(--lm-muted);">CYL</label>
+                <select class="lm-input" name="od_cyl" aria-label="Right eye CYL">
+                  {% render 'rx-diopter-options', max_step: 24 %}
+                </select>
+              </div>
+              <div>
+                <label style="font-size:10px;font-weight:700;color:var(--lm-muted);">AXIS</label>
+                <input type="number" class="lm-input" name="od_axis" min="0" max="180" step="1" value="0" aria-label="Right eye AXIS">
+              </div>
             </div>
             <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;margin:0 0 10px;">Left Eye (OS)</p>
             <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;">
-              <div><label style="font-size:10px;font-weight:700;color:var(--lm-muted);">SPH</label><input class="lm-input" name="os_sph" placeholder="-1.00" value="0.00"></div>
-              <div><label style="font-size:10px;font-weight:700;color:var(--lm-muted);">CYL</label><input class="lm-input" name="os_cyl" placeholder="-0.25" value="0.00"></div>
-              <div><label style="font-size:10px;font-weight:700;color:var(--lm-muted);">AXIS</label><input class="lm-input" name="os_axis" placeholder="85" value="0"></div>
+              <div>
+                <label style="font-size:10px;font-weight:700;color:var(--lm-muted);">SPH</label>
+                <select class="lm-input" name="os_sph" aria-label="Left eye SPH">
+                  {% render 'rx-diopter-options', max_step: 48 %}
+                </select>
+              </div>
+              <div>
+                <label style="font-size:10px;font-weight:700;color:var(--lm-muted);">CYL</label>
+                <select class="lm-input" name="os_cyl" aria-label="Left eye CYL">
+                  {% render 'rx-diopter-options', max_step: 24 %}
+                </select>
+              </div>
+              <div>
+                <label style="font-size:10px;font-weight:700;color:var(--lm-muted);">AXIS</label>
+                <input type="number" class="lm-input" name="os_axis" min="0" max="180" step="1" value="0" aria-label="Left eye AXIS">
+              </div>
             </div>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
               <div>
                 <strong style="font-size:12px;display:block;">Pupillary Distance (PD)</strong>
                 <span style="font-size:11px;color:var(--lm-muted);">Average adult PD is 63 mm</span>
               </div>
-              <input class="lm-input" name="rx_pd" value="63" style="width:90px;text-align:center;">
+              <input type="number" class="lm-input" name="rx_pd" min="50" max="80" step="0.5" value="63" style="width:90px;text-align:center;" aria-label="Pupillary Distance">
             </div>
           </div>
 
