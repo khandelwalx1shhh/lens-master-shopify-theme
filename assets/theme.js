@@ -8,7 +8,7 @@
 
   const cfg = window.LM_CONFIG || {
     currencySymbol: '₹',
-    freeShippingThreshold: 999,
+    flatShippingAmount: 99,
     whatsappNumber: '919829230548',
     routes: {
       cartAdd: '/cart/add.js',
@@ -330,30 +330,17 @@
 
     const body = cartDrawer.querySelector('[data-cart-items]');
     const subtotalEl = cartDrawer.querySelector('[data-cart-subtotal]');
-    const meterText = cartDrawer.querySelector('[data-meter-text]');
-    const meterFill = cartDrawer.querySelector('[data-meter-fill]');
     const foot = cartDrawer.querySelector('[data-cart-foot]');
-
-    const thresholdCents = (Number(cfg.freeShippingThreshold) || 999) * 100;
     const total = Number(cart.total_price) || 0;
-    const pct = Math.min(100, Math.round((total / thresholdCents) * 100));
 
-    if (meterFill) meterFill.style.width = pct + '%';
-    if (meterText) {
-      if (total >= thresholdCents) {
-        meterText.innerHTML = '✓ Free Express Shipping Unlocked!';
-      } else {
-        meterText.innerHTML = 'Add <strong>' + formatMoney(thresholdCents - total) + '</strong> more for Free Express Shipping';
-      }
-    }
     if (subtotalEl) subtotalEl.textContent = formatMoney(total);
 
     if (!cart.items || cart.items.length === 0) {
       if (body) {
         body.innerHTML =
           '<div style="text-align:center;padding:60px 16px;">' +
-            '<p style="font-family:var(--lm-font-serif);font-size:20px;font-weight:700;margin:0 0 8px;">Your bag is empty</p>' +
-            '<p style="font-size:12px;color:var(--lm-muted);margin:0 0 22px;">Discover handcrafted Italian acetate and Japanese titanium frames.</p>' +
+            '<p style="font-family:var(--lm-font-display);font-size:20px;font-weight:500;margin:0 0 8px;">Your bag is empty</p>' +
+            '<p style="font-size:13px;color:var(--lm-muted);margin:0 0 22px;">Discover designer frames, sunglasses, and precision lenses.</p>' +
             '<a href="/collections/all" class="lm-btn lm-btn-primary">Explore Eyewear</a>' +
           '</div>';
       }

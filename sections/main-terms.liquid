@@ -12,7 +12,7 @@
         <h3 style="margin:8px 0 0;font-size:16px;">2. Prescription Orders</h3>
         <p style="margin:0;color:var(--lm-muted);">Custom prescription lenses are cut specifically to the power values you submit or share with our optical team. Please verify your OD/OS/PD carefully before confirming your order.</p>
         <h3 style="margin:8px 0 0;font-size:16px;">3. Shipping &amp; Delivery</h3>
-        <p style="margin:0;color:var(--lm-muted);">We offer flat ₹99 tracked delivery across India (or free shipping where promoted at checkout). Dispatch timelines vary for custom-surfaced lenses.</p>
+        <p style="margin:0;color:var(--lm-muted);">We offer flat ₹{{ settings.flat_shipping_amount | default: 99 }} tracked delivery on all orders across India. Dispatch timelines vary for custom-surfaced lenses.</p>
         <h3 style="margin:8px 0 0;font-size:16px;">4. Returns &amp; Exchanges</h3>
         <p style="margin:0;color:var(--lm-muted);">Unused frames in original condition and packaging may be exchanged or returned per our store policy. Reach out to <a href="mailto:{{ settings.store_email }}" style="text-decoration:underline;">{{ settings.store_email }}</a> or {{ settings.store_phone }} for assistance.</p>
       {%- endif -%}

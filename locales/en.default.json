@@ -17,8 +17,7 @@
       "continue_shopping": "Explore Eyeglasses",
       "subtotal": "Subtotal",
       "checkout": "Proceed to Checkout",
-      "free_shipping_unlocked": "Congratulations! Free Express Shipping unlocked.",
-      "free_shipping_remaining": "Add {{ amount }} more for Free Express Shipping"
+      "flat_shipping_note": "Flat ₹99 shipping on all orders across India"
     }
   },
   "products": {

@@ -43,7 +43,7 @@
           {%- if current_variant.compare_at_price > current_variant.price -%}
             <span class="lm-mono" style="font-size:15px;color:var(--lm-muted);text-decoration:line-through;">{{ current_variant.compare_at_price | money }}</span>
           {%- endif -%}
-          <span style="font-size:11px;font-weight:700;color:#047857;">Free Shipping above ₹{{ settings.free_shipping_threshold | default: 999 }}</span>
+          <span style="font-size:12px;font-weight:500;color:var(--lm-muted);">Flat ₹{{ settings.flat_shipping_amount | default: 99 }} shipping across India</span>
         </div>
 
         <div style="font-size:13px;color:var(--lm-muted);line-height:1.7;margin-bottom:24px;">
@@ -87,7 +87,7 @@
         {% endform %}
 
         <div class="lm-panel" style="padding:18px;font-size:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-          <div><strong style="display:block;">Free Express Shipping</strong><span style="color:var(--lm-muted);">Orders above ₹{{ settings.free_shipping_threshold | default: 999 }}</span></div>
+          <div><strong style="display:block;">Flat ₹{{ settings.flat_shipping_amount | default: 99 }} Delivery</strong><span style="color:var(--lm-muted);">Fast &amp; tracked across India</span></div>
           <div><strong style="display:block;">14-Day Returns</strong><span style="color:var(--lm-muted);">Easy exchange guarantee</span></div>
           <div><strong style="display:block;">1-Year Coating Warranty</strong><span style="color:var(--lm-muted);">Scratch &amp; glare protection</span></div>
           <div><strong style="display:block;">Jaipur Eye Lab</strong><span style="color:var(--lm-muted);">Precision 12-pt optometry</span></div>

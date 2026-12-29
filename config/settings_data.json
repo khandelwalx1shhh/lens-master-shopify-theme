@@ -12,7 +12,7 @@
     "color_gold": "#D4AF37",
     "color_gold_dark": "#9E7B47",
     "color_optical_blue": "#2563EB",
-    "free_shipping_threshold": 999,
+    "flat_shipping_amount": 99,
     "currency_symbol": "₹",
     "enable_cart_drawer": true,
     "enable_wishlist": true,

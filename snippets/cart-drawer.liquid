@@ -11,11 +11,8 @@
       </button>
     </div>
 
-    <div class="lm-shipping-meter">
-      <div data-meter-text>Add items to unlock Free Express Shipping</div>
-      <div class="lm-meter-track">
-        <div class="lm-meter-fill" data-meter-fill style="width:0%;"></div>
-      </div>
+    <div class="lm-shipping-meter" style="text-align:center;">
+      <div data-shipping-note>Flat <strong>₹{{ settings.flat_shipping_amount | default: 99 }}</strong> shipping on all orders across India — fast &amp; tracked</div>
     </div>
 
     <div class="lm-drawer-body" data-cart-items>

@@ -55,7 +55,7 @@
         moneyFormat: {{ shop.money_format | json }},
         currency: {{ cart.currency.iso_code | json }},
         currencySymbol: {{ settings.currency_symbol | default: '₹' | json }},
-        freeShippingThreshold: {{ settings.free_shipping_threshold | default: 999 | json }},
+        flatShippingAmount: {{ settings.flat_shipping_amount | default: 99 | json }},
         enableCartDrawer: {{ settings.enable_cart_drawer | json }},
         whatsappNumber: {{ settings.whatsapp_number | default: '919829230548' | json }},
         routes: {
