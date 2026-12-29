@@ -1,0 +1,125 @@
+{%- comment -%}
+  Lens & Prescription Selector Modal
+  Saves lens selection & prescription (OD/OS/PD) directly as native Shopify line item properties!
+{%- endcomment -%}
+<div id="lm-lens-modal" class="lm-overlay-root" aria-hidden="true">
+  <div class="lm-backdrop" data-close-lens-modal></div>
+  <div class="lm-modal-wrap">
+    <div class="lm-modal-card">
+      <div class="lm-drawer-head">
+        <div>
+          <span class="lm-eyebrow" style="margin:0;color:var(--lm-gold-dark);" data-lens-step-label>Custom Optical Lab • Step 1 of 2</span>
+          <h3 class="lm-serif" style="margin:2px 0 0;font-size:19px;font-weight:900;" data-lens-title>Select Your Precision Lenses</h3>
+        </div>
+        <button type="button" class="lm-icon-btn" data-close-lens-modal aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div style="padding:20px 22px;overflow-y:auto;flex:1;">
+        <!-- STEP 1: Lens Package -->
+        <div data-lens-step="1">
+          <p style="font-size:12px;color:var(--lm-muted);margin:0 0 14px;">
+            Each lens is digitally edged and verified to optical tolerance standards in our Jaipur lab.
+          </p>
+
+          <div class="lm-lens-option" data-lens-opt="frame-only" data-lens-name="Frame Only (Demo Lens)">
+            <div>
+              <strong style="font-size:14px;">Frame Only</strong>
+              <p style="font-size:12px;color:var(--lm-muted);margin:4px 0 0;">Standard demonstration lenses without prescription power.</p>
+            </div>
+            <strong style="font-size:13px;white-space:nowrap;">Included</strong>
+          </div>
+
+          <div class="lm-lens-option is-selected" data-lens-opt="blue-light" data-lens-name="Blue Light Filter (Computer)">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <strong style="font-size:14px;">Blue Light Filter (Computer)</strong>
+                <span class="lm-card-badge is-blue">Popular Deal</span>
+              </div>
+              <p style="font-size:12px;color:var(--lm-muted);margin:4px 0 0;">Blocks 98% of harmful 420nm blue rays with anti-reflective coating.</p>
+            </div>
+            <strong style="font-size:13px;white-space:nowrap;">+{{ settings.lens_blue_price | default: '₹600' }}</strong>
+          </div>
+
+          <div class="lm-lens-option" data-lens-opt="single-vision" data-lens-name="Single Vision Distance / Reading">
+            <div>
+              <strong style="font-size:14px;">Single Vision Distance / Reading</strong>
+              <p style="font-size:12px;color:var(--lm-muted);margin:4px 0 0;">1.56 Index thin optical resin with UV400 shield &amp; hydrophobic coat.</p>
+            </div>
+            <strong style="font-size:13px;white-space:nowrap;">+{{ settings.lens_sv_price | default: '₹999' }}</strong>
+          </div>
+
+          <div class="lm-lens-option" data-lens-opt="ultra-thin" data-lens-name="Ultra-Thin Premium Anti-Glare">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <strong style="font-size:14px;">Ultra-Thin Premium Anti-Glare</strong>
+                <span class="lm-card-badge is-sale">Optician's Pick</span>
+              </div>
+              <p style="font-size:12px;color:var(--lm-muted);margin:4px 0 0;">1.61 high-index featherlight lenses with 2-year coating warranty.</p>
+            </div>
+            <strong style="font-size:13px;white-space:nowrap;">+{{ settings.lens_thin_price | default: '₹1,499' }}</strong>
+          </div>
+
+          <p style="font-size:11px;color:var(--lm-muted);margin:10px 0 0;">
+            * Your chosen lens package is attached directly to your order note so our optometry team prepares the exact lenses before dispatch.
+          </p>
+        </div>
+
+        <!-- STEP 2: Prescription Entry -->
+        <div data-lens-step="2" class="lm-hidden">
+          <div class="lm-rx-tabs">
+            <button type="button" class="is-active" data-rx-tab="later">I'll Send Later</button>
+            <button type="button" data-rx-tab="manual">Enter Manually</button>
+            <button type="button" data-rx-tab="upload">WhatsApp Slip</button>
+          </div>
+
+          <div data-rx-panel="later" class="lm-panel" style="padding:20px;">
+            <strong style="font-size:14px;display:block;margin-bottom:6px;">✓ Provide Later via WhatsApp or Email</strong>
+            <p style="font-size:12px;color:var(--lm-muted);margin:0;">Place your order now. Our Jaipur optometry team will message you on WhatsApp to confirm your prescription before edging your lenses.</p>
+          </div>
+
+          <div data-rx-panel="manual" class="lm-panel lm-hidden" style="padding:20px;">
+            <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;margin:0 0 10px;">Right Eye (OD)</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;">
+              <div><label style="font-size:10px;font-weight:700;color:var(--lm-muted);">SPH</label><input class="lm-input" name="od_sph" placeholder="-1.25" value="0.00"></div>
+              <div><label style="font-size:10px;font-weight:700;color:var(--lm-muted);">CYL</label><input class="lm-input" name="od_cyl" placeholder="-0.50" value="0.00"></div>
+              <div><label style="font-size:10px;font-weight:700;color:var(--lm-muted);">AXIS</label><input class="lm-input" name="od_axis" placeholder="90" value="0"></div>
+            </div>
+            <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;margin:0 0 10px;">Left Eye (OS)</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;">
+              <div><label style="font-size:10px;font-weight:700;color:var(--lm-muted);">SPH</label><input class="lm-input" name="os_sph" placeholder="-1.00" value="0.00"></div>
+              <div><label style="font-size:10px;font-weight:700;color:var(--lm-muted);">CYL</label><input class="lm-input" name="os_cyl" placeholder="-0.25" value="0.00"></div>
+              <div><label style="font-size:10px;font-weight:700;color:var(--lm-muted);">AXIS</label><input class="lm-input" name="os_axis" placeholder="85" value="0"></div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <div>
+                <strong style="font-size:12px;display:block;">Pupillary Distance (PD)</strong>
+                <span style="font-size:11px;color:var(--lm-muted);">Average adult PD is 63 mm</span>
+              </div>
+              <input class="lm-input" name="rx_pd" value="63" style="width:90px;text-align:center;">
+            </div>
+          </div>
+
+          <div data-rx-panel="upload" class="lm-panel lm-hidden" style="padding:20px;text-align:center;">
+            <strong style="font-size:14px;display:block;margin-bottom:6px;">Share Prescription Photo on WhatsApp</strong>
+            <p style="font-size:12px;color:var(--lm-muted);margin:0 0 14px;">Enter your WhatsApp number below so our optician can verify your doctor's slip right after checkout.</p>
+            <input class="lm-input" name="rx_whatsapp_note" placeholder="+91 98765 43210">
+          </div>
+        </div>
+      </div>
+
+      <div class="lm-drawer-foot" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <div>
+          <span style="font-size:11px;color:var(--lm-muted);display:block;" data-lens-summary>Frame + Blue Light Filter</span>
+          <strong class="lm-serif" style="font-size:18px;">{{ product.price | money }}</strong>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="lm-btn lm-btn-secondary lm-hidden" data-lens-back style="padding:12px 18px;">Back</button>
+          <button type="button" class="lm-btn lm-btn-primary" data-lens-next>Continue to Rx →</button>
+          <button type="button" class="lm-btn lm-btn-primary lm-hidden" data-lens-finish>Add Customized Frame →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

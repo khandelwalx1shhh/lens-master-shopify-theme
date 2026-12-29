@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_obsidian | default: '#0A0A0A' }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+
+    {% render 'meta-tags' %}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://img.logo.dev" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300&display=swap" rel="stylesheet">
+
+    <style>
+      :root {
+        --lm-bg: {{ settings.color_background | default: '#FFFFFF' }};
+        --lm-surface: {{ settings.color_surface | default: '#F8F8F7' }};
+        --lm-sand: {{ settings.color_sand | default: '#F4F4F2' }};
+        --lm-border: {{ settings.color_border | default: '#E9E9E7' }};
+        --lm-obsidian: {{ settings.color_obsidian | default: '#0A0A0A' }};
+        --lm-muted: {{ settings.color_muted | default: '#71717A' }};
+        --lm-gold: {{ settings.color_gold | default: '#D4AF37' }};
+        --lm-gold-dark: {{ settings.color_gold_dark | default: '#9E7B47' }};
+        --lm-blue: {{ settings.color_optical_blue | default: '#2563EB' }};
+        --lm-font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+        --lm-font-sans: "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+        --lm-font-serif: var(--lm-font-display);
+        --lm-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+    </style>
+
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+
+    <script>
+      window.LM_CONFIG = {
+        moneyFormat: {{ shop.money_format | json }},
+        currency: {{ cart.currency.iso_code | json }},
+        currencySymbol: {{ settings.currency_symbol | default: '₹' | json }},
+        freeShippingThreshold: {{ settings.free_shipping_threshold | default: 999 | json }},
+        enableCartDrawer: {{ settings.enable_cart_drawer | json }},
+        whatsappNumber: {{ settings.whatsapp_number | default: '919829230548' | json }},
+        routes: {
+          root: {{ routes.root_url | json }},
+          cart: {{ routes.cart_url | json }},
+          cartAdd: {{ routes.cart_add_url | json }},
+          cartChange: {{ routes.cart_change_url | json }},
+          cartJson: '/cart.js',
+          search: {{ routes.search_url | json }},
+          predictiveSearch: '/search/suggest.json'
+        }
+      };
+    </script>
+  </head>
+
+  <body class="lm-body template-{{ template.name | handle }}">
+    <a class="lm-skip-link" href="#MainContent">Skip to content</a>
+
+    <div class="lm-sticky-top">
+      {% section 'announcement-bar' %}
+      {% section 'header' %}
+    </div>
+
+    <main id="MainContent" class="lm-main" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% section 'footer' %}
+
+    {% render 'cart-drawer' %}
+    {% render 'search-modal' %}
+    {% render 'whatsapp-floater' %}
+    {% render 'mobile-bottom-nav' %}
+
+    <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+  </body>
+</html>

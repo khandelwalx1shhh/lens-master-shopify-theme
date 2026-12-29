@@ -1,0 +1,73 @@
+<section class="lm-section">
+  <div class="lm-container">
+    <div class="lm-section-head">
+      <div>
+        <p class="lm-eyebrow">{{ section.settings.eyebrow }}</p>
+        <h2 class="lm-section-title">{{ section.settings.heading }}</h2>
+      </div>
+      <a href="{{ section.settings.view_all_link | default: '/collections/all' }}" class="lm-head-link">
+        View all
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+      </a>
+    </div>
+
+    <div class="lm-bento-grid">
+      {%- for block in section.blocks -%}
+        <a href="{{ block.settings.link | default: '/collections/all' }}" class="lm-bento-card {% if forloop.first %}is-featured{% endif %}" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            <img src="{{ block.settings.image | image_url: width: 1100 }}" alt="{{ block.settings.title | escape }}" loading="lazy">
+          {%- else -%}
+            <img src="{{ block.settings.asset_name | asset_url }}" alt="{{ block.settings.title | escape }}" loading="lazy">
+          {%- endif -%}
+          <div class="lm-bento-scrim"></div>
+          <div class="lm-bento-copy">
+            <small>{{ block.settings.eyebrow }}</small>
+            <h3>{{ block.settings.title }}</h3>
+            <span class="lm-bento-cta">
+              Shop now
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+            </span>
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections Bento Grid",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Shop" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Collections" },
+    { "type": "url", "id": "view_all_link", "label": "View all link" }
+  ],
+  "blocks": [
+    {
+      "type": "collection_card",
+      "name": "Collection Card",
+      "settings": [
+        { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Everyday clarity" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Prescription" },
+        { "type": "image_picker", "id": "image", "label": "Image (optional override)" },
+        { "type": "text", "id": "asset_name", "label": "Built-in theme asset filename", "default": "cat-prescription.jpg" },
+        { "type": "url", "id": "link", "label": "Link URL" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collections Bento Grid",
+      "blocks": [
+        { "type": "collection_card", "settings": { "eyebrow": "Everyday clarity", "title": "Prescription", "asset_name": "cat-prescription.jpg", "link": "/collections/eyeglasses" } },
+        { "type": "collection_card", "settings": { "eyebrow": "UV & polarized", "title": "Sunglasses", "asset_name": "cat-sunglasses.jpg", "link": "/collections/sunglasses" } },
+        { "type": "collection_card", "settings": { "eyebrow": "Screen relief", "title": "Blue Light", "asset_name": "cat-bluelight.jpg", "link": "/collections/computer-glasses" } },
+        { "type": "collection_card", "settings": { "eyebrow": "Daily & monthly", "title": "Contact Lenses", "asset_name": "cat-contacts.jpg", "link": "/collections/contact-lenses" } },
+        { "type": "collection_card", "settings": { "eyebrow": "Made to play", "title": "Kids", "asset_name": "cat-kids.jpg", "link": "/collections/kids" } },
+        { "type": "collection_card", "settings": { "eyebrow": "Performance", "title": "Sports", "asset_name": "cat-sports.jpg", "link": "/collections/sports" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

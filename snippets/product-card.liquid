@@ -1,0 +1,119 @@
+{%- comment -%}
+  Lens Master Product Card
+  Usage: {% render 'product-card', product: product %}
+{%- endcomment -%}
+{%- liquid
+  assign primary_img = product.featured_image
+  assign second_img = product.images[1]
+  assign first_variant = product.selected_or_first_available_variant
+  assign is_600 = false
+  if product.price == 60000
+    assign is_600 = true
+  endif
+  assign is_bestseller = false
+  if product.tags contains 'bestseller' or product.tags contains 'Bestseller'
+    assign is_bestseller = true
+  endif
+  assign frame_spec = ''
+  for tag in product.tags
+    if tag contains 'spec:'
+      assign frame_spec = tag | remove: 'spec:'
+    endif
+  endfor
+-%}
+
+<div class="lm-card">
+  <div class="lm-card-badges">
+    {%- if is_bestseller -%}
+      <span class="lm-card-badge">Jaipur Bestseller</span>
+    {%- endif -%}
+    {%- if is_600 -%}
+      <span class="lm-card-badge is-blue">₹600 Special</span>
+    {%- elsif product.compare_at_price > product.price -%}
+      {%- assign pct = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price -%}
+      <span class="lm-card-badge is-sale">{{ pct }}% Off</span>
+    {%- endif -%}
+  </div>
+
+  {%- if settings.enable_wishlist -%}
+    <button
+      type="button"
+      class="lm-wish-btn"
+      data-wish-toggle
+      data-wish-handle="{{ product.handle }}"
+      data-wish-title="{{ product.title | escape }}"
+      data-wish-price="{{ product.price | money }}"
+      data-wish-image="{% if primary_img %}{{ primary_img | image_url: width: 600 }}{% endif %}"
+      data-wish-url="{{ product.url }}"
+      aria-label="Save {{ product.title | escape }} to wishlist"
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+      </svg>
+    </button>
+  {%- endif -%}
+
+  <a href="{{ product.url }}" class="lm-card-media">
+    {%- if primary_img -%}
+      <img
+        class="is-primary"
+        src="{{ primary_img | image_url: width: 700 }}"
+        alt="{{ primary_img.alt | default: product.title | escape }}"
+        loading="lazy"
+        width="700"
+        height="525"
+      >
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'lm-placeholder-svg' }}
+    {%- endif -%}
+    {%- if second_img -%}
+      <img
+        class="is-hover"
+        src="{{ second_img | image_url: width: 700 }}"
+        alt="{{ second_img.alt | default: product.title | escape }}"
+        loading="lazy"
+        width="700"
+        height="525"
+      >
+    {%- endif -%}
+
+    {%- if frame_spec != blank -%}
+      <span class="lm-card-spec lm-glass-dark">{{ frame_spec }}</span>
+    {%- endif -%}
+  </a>
+
+  <div class="lm-card-body">
+    <div>
+      <div class="lm-card-meta">
+        <span>{{ product.type | default: 'Eyewear' }}</span>
+        <span class="lm-card-rating">
+          <span style="color:var(--lm-gold);">★</span> 4.9
+        </span>
+      </div>
+      <a href="{{ product.url }}" class="lm-card-title">{{ product.title }}</a>
+      <p class="lm-card-sub">
+        {%- if product.vendor != blank -%}
+          {{ product.vendor }}
+        {%- else -%}
+          Handcrafted Optical Frame
+        {%- endif -%}
+      </p>
+    </div>
+
+    <div class="lm-card-foot">
+      <div>
+        <span class="lm-price">{{ product.price | money }}</span>
+        {%- if product.compare_at_price > product.price -%}
+          <span class="lm-compare">{{ product.compare_at_price | money }}</span>
+        {%- endif -%}
+      </div>
+      {%- if first_variant.available -%}
+        <button type="button" class="lm-card-add" data-quick-add="{{ first_variant.id }}">
+          + Add
+        </button>
+      {%- else -%}
+        <span class="lm-card-add" style="opacity:0.5;">Sold Out</span>
+      {%- endif -%}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,55 @@
+<section class="lm-live-hero">
+  {%- if section.settings.image != blank -%}
+    <img src="{{ section.settings.image | image_url: width: 1800 }}" alt="{{ section.settings.image.alt | default: 'Premium eyewear' }}" class="lm-live-hero-img" loading="eager">
+  {%- else -%}
+    <img src="{{ 'hero-eyewear-desktop.jpg' | asset_url }}" alt="Premium eyewear" class="lm-live-hero-img" loading="eager">
+  {%- endif -%}
+  <div class="lm-live-hero-scrim"></div>
+
+  <div class="lm-live-hero-content">
+    <div class="lm-live-hero-inner">
+      <h1 class="lm-live-hero-h1">
+        {{ section.settings.heading_line1 }}<br>
+        <span>{{ section.settings.heading_line2 }}</span>
+      </h1>
+
+      <p class="lm-live-hero-sub">{{ section.settings.subtitle }}</p>
+
+      <a href="{{ section.settings.offer_link | default: '/collections/computer-glasses' }}" class="lm-offer-pill">
+        <span class="lm-offer-tag">Offer</span>
+        <span>{{ section.settings.offer_text }}</span>
+      </a>
+      <p class="lm-offer-terms">{{ section.settings.offer_terms }}</p>
+
+      <div class="lm-live-hero-actions">
+        <a href="{{ section.settings.cta_link | default: '/collections/all' }}" class="lm-hero-cta">
+          {{ section.settings.cta_label }}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+        </a>
+        <div class="lm-hero-rating">
+          <span class="lm-hero-stars">★★★★★</span>
+          <span>{{ section.settings.rating_text }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Banner (Live Match)",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Background eyewear photo (optional override)" },
+    { "type": "text", "id": "heading_line1", "label": "Heading line 1", "default": "Premium Eyewear & Optical Store" },
+    { "type": "text", "id": "heading_line2", "label": "Heading line 2 (italic)", "default": "in Jaipur" },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "See better. Look better. Precision-crafted optics, designer frames and prescription lenses from Jaipur's premier eyewear destination." },
+    { "type": "text", "id": "offer_text", "label": "Offer pill text", "default": "2 glasses with Blue Cut lenses @ ₹1,199" },
+    { "type": "text", "id": "offer_terms", "label": "Offer terms footnote", "default": "1 @ ₹849 · Power above ±4.00: 1 @ ₹1,049 (2 @ ₹1,599) · T&C apply" },
+    { "type": "url", "id": "offer_link", "label": "Offer pill link" },
+    { "type": "text", "id": "cta_label", "label": "CTA button label", "default": "Explore Collection" },
+    { "type": "url", "id": "cta_link", "label": "CTA button link" },
+    { "type": "text", "id": "rating_text", "label": "Rating text", "default": "4.9 · 700+ Google Reviews" }
+  ],
+  "presets": [{ "name": "Hero Banner (Live Match)" }]
+}
+{% endschema %}

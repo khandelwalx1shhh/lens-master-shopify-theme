@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-face-shape-finder",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

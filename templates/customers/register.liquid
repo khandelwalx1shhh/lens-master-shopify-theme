@@ -1,0 +1,35 @@
+<section class="lm-section" style="border-bottom:none;">
+  <div class="lm-container" style="max-width:460px;">
+    <div class="lm-panel">
+      <span class="lm-eyebrow lm-text-center">Join Lens Master</span>
+      <h1 class="lm-serif lm-text-center" style="font-size:28px;margin:0 0 22px;">Create Account</h1>
+      {% form 'create_customer' %}
+        {{ form.errors | default_errors }}
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div>
+              <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">First Name</label>
+              <input type="text" name="customer[first_name]" class="lm-input">
+            </div>
+            <div>
+              <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">Last Name</label>
+              <input type="text" name="customer[last_name]" class="lm-input">
+            </div>
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">Email</label>
+            <input type="email" name="customer[email]" class="lm-input" required>
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">Password</label>
+            <input type="password" name="customer[password]" class="lm-input" required>
+          </div>
+          <button type="submit" class="lm-btn lm-btn-primary" style="width:100%;">Create Account →</button>
+          <p class="lm-text-center" style="font-size:12px;color:var(--lm-muted);margin:6px 0 0;">
+            Already registered? <a href="{{ routes.account_login_url }}" style="color:var(--lm-obsidian);font-weight:700;text-decoration:underline;">Sign In</a>
+          </p>
+        </div>
+      {% endform %}
+    </div>
+  </div>
+</section>

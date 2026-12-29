@@ -1,0 +1,120 @@
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+<section style="background:var(--lm-bg);" data-lm-pdp>
+  <div class="lm-container">
+    <nav style="padding-top:20px;font-size:11px;color:var(--lm-muted);" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a> /
+      {%- if collection -%}<a href="{{ collection.url }}">{{ collection.title }}</a> /{%- endif -%}
+      <span style="color:var(--lm-obsidian);font-weight:600;">{{ product.title }}</span>
+    </nav>
+
+    <div class="lm-pdp-grid">
+      <div>
+        <div class="lm-pdp-main-img">
+          {%- if product.featured_image -%}
+            <img src="{{ product.featured_image | image_url: width: 1200 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" data-pdp-main-img>
+          {%- else -%}
+            {{ 'product-1' | placeholder_svg_tag }}
+          {%- endif -%}
+        </div>
+
+        {%- if product.images.size > 1 -%}
+          <div class="lm-pdp-thumbs">
+            {%- for img in product.images limit: 4 -%}
+              <button type="button" class="lm-pdp-thumb {% if forloop.first %}is-active{% endif %}" data-pdp-thumb data-src="{{ img | image_url: width: 1200 }}">
+                <img src="{{ img | image_url: width: 320 }}" alt="{{ img.alt | default: product.title | escape }}" loading="lazy">
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div>
+        <span class="lm-eyebrow" style="color:var(--lm-gold-dark);">{{ product.type | default: 'Eyewear' }} • {{ product.vendor }}</span>
+        <h1 class="lm-serif" style="font-size:clamp(28px,4vw,40px);font-weight:900;margin:0 0 10px;line-height:1.1;">{{ product.title }}</h1>
+
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;font-size:12px;">
+          <span style="color:var(--lm-gold);letter-spacing:1px;">★★★★★</span>
+          <strong>4.9</strong>
+          <span style="color:var(--lm-muted);">Verified Jaipur Customer Rating</span>
+        </div>
+
+        <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:20px;">
+          <strong class="lm-serif" style="font-size:28px;font-weight:800;" data-pdp-price>{{ current_variant.price | money }}</strong>
+          {%- if current_variant.compare_at_price > current_variant.price -%}
+            <span class="lm-mono" style="font-size:15px;color:var(--lm-muted);text-decoration:line-through;">{{ current_variant.compare_at_price | money }}</span>
+          {%- endif -%}
+          <span style="font-size:11px;font-weight:700;color:#047857;">Free Shipping above ₹{{ settings.free_shipping_threshold | default: 999 }}</span>
+        </div>
+
+        <div style="font-size:13px;color:var(--lm-muted);line-height:1.7;margin-bottom:24px;">
+          {{ product.description }}
+        </div>
+
+        {% form 'product', product, data-lm-product-form: 'true' %}
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+          <input type="hidden" name="quantity" value="1">
+
+          {%- unless product.has_only_default_variant -%}
+            <div style="margin-bottom:22px;">
+              <span style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;margin-bottom:10px;">Select Option / Finish</span>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                {%- for variant in product.variants -%}
+                  <button
+                    type="button"
+                    class="lm-variant-btn {% if variant.id == current_variant.id %}is-active{% endif %}"
+                    data-variant-btn
+                    data-variant-id="{{ variant.id }}"
+                    data-price="{{ variant.price | money }}"
+                    data-available="{{ variant.available }}"
+                  >
+                    {{ variant.title }}
+                  </button>
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endunless -%}
+
+          <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px;">
+            {%- if settings.enable_lens_selector -%}
+              <button type="button" class="lm-btn lm-btn-primary" style="width:100%;padding:16px;" data-open-lens-modal>
+                Select Lenses &amp; Prescription Power →
+              </button>
+            {%- endif -%}
+            <button type="submit" class="lm-btn {% if settings.enable_lens_selector %}lm-btn-secondary{% else %}lm-btn-primary{% endif %}" style="width:100%;padding:15px;" data-pdp-submit {% unless current_variant.available %}disabled{% endunless %}>
+              {%- if current_variant.available -%}Add Frame Only to Bag{%- else -%}Sold Out{%- endif -%}
+            </button>
+          </div>
+        {% endform %}
+
+        <div class="lm-panel" style="padding:18px;font-size:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div><strong style="display:block;">Free Express Shipping</strong><span style="color:var(--lm-muted);">Orders above ₹{{ settings.free_shipping_threshold | default: 999 }}</span></div>
+          <div><strong style="display:block;">14-Day Returns</strong><span style="color:var(--lm-muted);">Easy exchange guarantee</span></div>
+          <div><strong style="display:block;">1-Year Coating Warranty</strong><span style="color:var(--lm-muted);">Scratch &amp; glare protection</span></div>
+          <div><strong style="display:block;">Jaipur Eye Lab</strong><span style="color:var(--lm-muted);">Precision 12-pt optometry</span></div>
+        </div>
+      </div>
+    </div>
+
+    {%- if recommendations.performed and recommendations.products_count > 0 -%}
+      <div style="padding:48px 0;border-top:1px solid var(--lm-border);">
+        <h2 class="lm-section-title" style="font-size:28px;margin-bottom:28px;">You May Also Like</h2>
+        <div class="lm-product-grid">
+          {%- for prod in recommendations.products limit: 4 -%}
+            {% render 'product-card', product: prod %}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{%- if settings.enable_lens_selector -%}
+  {% render 'lens-selector-modal', product: product %}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product Page",
+  "settings": []
+}
+{% endschema %}

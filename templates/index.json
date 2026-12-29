@@ -1,0 +1,64 @@
+{
+  "sections": {
+    "live_hero": {
+      "type": "live-hero",
+      "settings": {}
+    },
+    "live_collections": {
+      "type": "live-collections",
+      "blocks": {
+        "c1": { "type": "collection_card", "settings": { "eyebrow": "Everyday clarity", "title": "Prescription", "asset_name": "cat-prescription.jpg", "link": "/collections/eyeglasses" } },
+        "c2": { "type": "collection_card", "settings": { "eyebrow": "UV & polarized", "title": "Sunglasses", "asset_name": "cat-sunglasses.jpg", "link": "/collections/sunglasses" } },
+        "c3": { "type": "collection_card", "settings": { "eyebrow": "Screen relief", "title": "Blue Light", "asset_name": "cat-bluelight.jpg", "link": "/collections/computer-glasses" } },
+        "c4": { "type": "collection_card", "settings": { "eyebrow": "Daily & monthly", "title": "Contact Lenses", "asset_name": "cat-contacts.jpg", "link": "/collections/contact-lenses" } },
+        "c5": { "type": "collection_card", "settings": { "eyebrow": "Made to play", "title": "Kids", "asset_name": "cat-kids.jpg", "link": "/collections/kids" } },
+        "c6": { "type": "collection_card", "settings": { "eyebrow": "Performance", "title": "Sports", "asset_name": "cat-sports.jpg", "link": "/collections/sports" } }
+      },
+      "block_order": ["c1", "c2", "c3", "c4", "c5", "c6"],
+      "settings": {}
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Featured",
+        "heading": "New this season",
+        "products_to_show": 4
+      }
+    },
+    "featured_offer_banner": {
+      "type": "featured-offer-banner",
+      "settings": {}
+    },
+    "brands_grid": {
+      "type": "brands-grid",
+      "blocks": {
+        "b1": { "type": "brand", "settings": { "name": "Ray-Ban", "logo_url": "https://img.logo.dev/ray-ban.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404", "link": "/collections/all?q=Ray-Ban" } },
+        "b2": { "type": "brand", "settings": { "name": "Gucci", "logo_url": "https://img.logo.dev/gucci.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404", "link": "/collections/all?q=Gucci" } },
+        "b3": { "type": "brand", "settings": { "name": "Oakley", "logo_url": "https://img.logo.dev/oakley.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404", "link": "/collections/all?q=Oakley" } },
+        "b4": { "type": "brand", "settings": { "name": "Tom Ford", "logo_url": "https://img.logo.dev/tomford.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404", "link": "/collections/all?q=Tom+Ford" } },
+        "b5": { "type": "brand", "settings": { "name": "Vogue", "logo_url": "https://img.logo.dev/vogue-eyewear.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404", "link": "/collections/all?q=Vogue" } },
+        "b6": { "type": "brand", "settings": { "name": "Carrera", "logo_url": "https://img.logo.dev/carreraworld.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404", "link": "/collections/all?q=Carrera" } },
+        "b7": { "type": "brand", "settings": { "name": "Calvin Klein", "logo_url": "https://img.logo.dev/calvinklein.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404", "link": "/collections/all?q=Calvin+Klein" } },
+        "b8": { "type": "brand", "settings": { "name": "Prada", "logo_url": "https://img.logo.dev/prada.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404", "link": "/collections/all?q=Prada" } },
+        "b9": { "type": "brand", "settings": { "name": "Armani", "logo_url": "https://img.logo.dev/armani.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404", "link": "/collections/all?q=Armani" } },
+        "b10": { "type": "brand", "settings": { "name": "Burberry", "logo_url": "https://img.logo.dev/burberry.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404", "link": "/collections/all?q=Burberry" } },
+        "b11": { "type": "brand", "settings": { "name": "Michael Kors", "logo_url": "https://img.logo.dev/michaelkors.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404", "link": "/collections/all?q=Michael+Kors" } },
+        "b12": { "type": "brand", "settings": { "name": "Dolce & Gabbana", "logo_url": "https://img.logo.dev/dolcegabbana.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404", "link": "/collections/all?q=Dolce+Gabbana" } }
+      },
+      "block_order": ["b1","b2","b3","b4","b5","b6","b7","b8","b9","b10","b11","b12"],
+      "settings": {}
+    },
+    "live_store_visit": {
+      "type": "live-store-visit",
+      "settings": {}
+    }
+  },
+  "order": [
+    "live_hero",
+    "live_collections",
+    "featured_collection",
+    "featured_offer_banner",
+    "brands_grid",
+    "live_store_visit"
+  ]
+}

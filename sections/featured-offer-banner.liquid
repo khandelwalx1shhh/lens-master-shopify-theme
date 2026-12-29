@@ -1,0 +1,31 @@
+<section class="lm-section">
+  <div class="lm-container">
+    <div class="lm-offer-banner">
+      <p class="lm-eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2>
+        {{ section.settings.heading_line1 }}<br>
+        <span>{{ section.settings.heading_line2 }}</span>
+      </h2>
+      <p class="lm-offer-copy">{{ section.settings.description }}</p>
+      <a href="{{ section.settings.cta_link | default: '/collections/all' }}" class="lm-offer-cta">
+        {{ section.settings.cta_label }}
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Offer Banner",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Featured Offer" },
+    { "type": "text", "id": "heading_line1", "label": "Heading line 1", "default": "Pay for the higher." },
+    { "type": "text", "id": "heading_line2", "label": "Heading line 2 (italic)", "default": "Get the other free." },
+    { "type": "textarea", "id": "description", "label": "Description", "default": "On every frame + lens combination. Two pieces, one price. Ends this month." },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Shop the offer" },
+    { "type": "url", "id": "cta_link", "label": "Button URL" }
+  ],
+  "presets": [{ "name": "Featured Offer Banner" }]
+}
+{% endschema %}

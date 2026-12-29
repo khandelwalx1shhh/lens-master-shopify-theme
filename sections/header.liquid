@@ -1,0 +1,91 @@
+{%- assign nav_menu = linklists[section.settings.menu] -%}
+<header class="lm-header" data-lm-header>
+  <div class="lm-header-inner">
+    <button type="button" class="lm-icon-btn lm-mobile-menu-trigger" data-open-mobile-menu aria-label="Menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg>
+    </button>
+
+    <a href="{{ routes.root_url }}" class="lm-logo">
+      {%- if settings.logo != blank -%}
+        <img src="{{ settings.logo | image_url: width: 320 }}" alt="{{ shop.name }}" style="width:{{ settings.logo_width | default: 150 }}px;height:auto;">
+      {%- else -%}
+        <span class="lm-logo-bold">{{ settings.brand_name | default: 'LENS' }}</span>
+        <span class="lm-logo-light">{{ settings.brand_name_light | default: 'MASTER' }}</span>
+      {%- endif -%}
+    </a>
+
+    <nav class="lm-nav" aria-label="Main navigation">
+      {%- if nav_menu != blank and nav_menu.links.size > 0 -%}
+        {%- for link in nav_menu.links -%}
+          <a href="{{ link.url }}" class="lm-nav-link {% if link.active %}is-active{% endif %}">{{ link.title }}</a>
+        {%- endfor -%}
+      {%- else -%}
+        <a href="{{ routes.all_products_collection_url }}" class="lm-nav-link {% if request.page_type == 'index' %}is-active{% endif %}">Shop</a>
+        <a href="/collections/eyeglasses" class="lm-nav-link">Frames</a>
+        <a href="/collections/sunglasses" class="lm-nav-link">Sunglasses</a>
+        <a href="/collections/contact-lenses" class="lm-nav-link">Contact Lenses</a>
+        <a href="/collections/computer-glasses" class="lm-nav-link">Blue Light</a>
+        <a href="/collections/premium" class="lm-nav-link">Brands</a>
+      {%- endif -%}
+    </nav>
+
+    <div class="lm-header-actions">
+      <button type="button" class="lm-icon-btn" data-open-search aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+      </button>
+
+      <a href="{{ routes.account_url }}" class="lm-icon-btn lm-hide-mobile" aria-label="Account">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      </a>
+
+      <a href="{{ routes.cart_url }}" class="lm-icon-btn" data-open-cart aria-label="Cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        <span class="lm-badge-count {% if cart.item_count == 0 %}is-empty{% endif %}" data-cart-count>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div id="lm-mobile-drawer" class="lm-mobile-drawer" aria-hidden="true">
+  <div class="lm-backdrop" data-close-mobile-menu></div>
+  <div class="lm-mobile-panel">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--lm-border);">
+        <span class="lm-logo"><span class="lm-logo-bold">{{ settings.brand_name | default: 'LENS' }}</span><span class="lm-logo-light">{{ settings.brand_name_light | default: 'MASTER' }}</span></span>
+        <button type="button" class="lm-icon-btn" data-close-mobile-menu aria-label="Close">&times;</button>
+      </div>
+      <div class="lm-mobile-nav-list">
+        {%- if nav_menu != blank and nav_menu.links.size > 0 -%}
+          {%- for link in nav_menu.links -%}
+            <a href="{{ link.url }}">{{ link.title }}</a>
+          {%- endfor -%}
+        {%- else -%}
+          <a href="{{ routes.all_products_collection_url }}">Shop</a>
+          <a href="/collections/eyeglasses">Frames</a>
+          <a href="/collections/sunglasses">Sunglasses</a>
+          <a href="/collections/contact-lenses">Contact Lenses</a>
+          <a href="/collections/computer-glasses">Blue Light</a>
+          <a href="/collections/premium">Brands</a>
+        {%- endif -%}
+        <div style="padding-top:16px;border-top:1px solid var(--lm-border);display:flex;flex-direction:column;gap:12px;">
+          <a href="/pages/store" style="color:var(--lm-muted);font-size:14px;">Book Appointment</a>
+          <a href="/pages/track-order" style="color:var(--lm-muted);font-size:14px;">Order Status Lookup</a>
+          <a href="{{ routes.account_url }}" style="color:var(--lm-muted);font-size:14px;">Account</a>
+        </div>
+      </div>
+    </div>
+    <div style="font-size:12px;color:var(--lm-muted);border-top:1px solid var(--lm-border);padding-top:14px;">
+      <div>{{ settings.store_phone }}</div>
+      <div>{{ settings.store_hours }}</div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Navigation menu", "default": "main-menu" }
+  ]
+}
+{% endschema %}

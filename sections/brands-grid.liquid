@@ -1,0 +1,60 @@
+<section class="lm-section">
+  <div class="lm-container">
+    <p class="lm-eyebrow lm-text-center">{{ section.settings.eyebrow }}</p>
+    <div class="lm-brands-grid">
+      {%- for block in section.blocks -%}
+        <a href="{{ block.settings.link | default: '/collections/all' }}" class="lm-brand-card" {{ block.shopify_attributes }}>
+          <span class="lm-brand-logo-wrap">
+            {%- if block.settings.logo != blank -%}
+              <img src="{{ block.settings.logo | image_url: width: 260 }}" alt="{{ block.settings.name }} logo" loading="lazy">
+            {%- elsif block.settings.logo_url != blank -%}
+              <img src="{{ block.settings.logo_url }}" alt="{{ block.settings.name }} logo" loading="lazy" onerror="this.style.display='none'">
+            {%- endif -%}
+          </span>
+          <span class="lm-brand-name">{{ block.settings.name }}</span>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brands Grid",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The houses we carry" }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Brand",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Brand name", "default": "Ray-Ban" },
+        { "type": "image_picker", "id": "logo", "label": "Logo image (optional)" },
+        { "type": "text", "id": "logo_url", "label": "Logo URL" },
+        { "type": "url", "id": "link", "label": "Collection link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brands Grid",
+      "blocks": [
+        { "type": "brand", "settings": { "name": "Ray-Ban", "logo_url": "https://img.logo.dev/ray-ban.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404" } },
+        { "type": "brand", "settings": { "name": "Gucci", "logo_url": "https://img.logo.dev/gucci.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404" } },
+        { "type": "brand", "settings": { "name": "Oakley", "logo_url": "https://img.logo.dev/oakley.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404" } },
+        { "type": "brand", "settings": { "name": "Tom Ford", "logo_url": "https://img.logo.dev/tomford.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404" } },
+        { "type": "brand", "settings": { "name": "Vogue", "logo_url": "https://img.logo.dev/vogue-eyewear.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404" } },
+        { "type": "brand", "settings": { "name": "Carrera", "logo_url": "https://img.logo.dev/carreraworld.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404" } },
+        { "type": "brand", "settings": { "name": "Calvin Klein", "logo_url": "https://img.logo.dev/calvinklein.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404" } },
+        { "type": "brand", "settings": { "name": "Prada", "logo_url": "https://img.logo.dev/prada.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404" } },
+        { "type": "brand", "settings": { "name": "Armani", "logo_url": "https://img.logo.dev/armani.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404" } },
+        { "type": "brand", "settings": { "name": "Burberry", "logo_url": "https://img.logo.dev/burberry.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404" } },
+        { "type": "brand", "settings": { "name": "Michael Kors", "logo_url": "https://img.logo.dev/michaelkors.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404" } },
+        { "type": "brand", "settings": { "name": "Dolce & Gabbana", "logo_url": "https://img.logo.dev/dolcegabbana.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

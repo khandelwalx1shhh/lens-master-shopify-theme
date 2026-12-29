@@ -1,0 +1,30 @@
+<section class="lm-section" style="border-bottom:none;" data-lm-quiz>
+  <div class="lm-container" style="max-width:860px;">
+    <div class="lm-text-center" style="margin-bottom:36px;">
+      <span class="lm-pill" style="background:var(--lm-gold-light);color:var(--lm-gold-dark);border-color:transparent;margin-bottom:14px;">✦ AI-Inspired Style Architecture</span>
+      <h1 class="lm-section-title">Face-Shape Finder</h1>
+      <p style="font-size:13px;color:var(--lm-muted);margin:10px auto 0;max-width:520px;">
+        Answer 3 quick architectural questions to unveil the exact silhouettes tailored for your facial geometry.
+      </p>
+    </div>
+
+    <div class="lm-panel" data-quiz-question-box></div>
+
+    <div class="lm-panel lm-text-center lm-hidden" data-quiz-result-box>
+      <span class="lm-eyebrow" style="color:var(--lm-gold-dark);">Your Architectural Profile</span>
+      <h2 class="lm-section-title" data-result-shape>Oval Face Silhouette</h2>
+      <p style="font-size:14px;color:var(--lm-muted);max-width:560px;margin:14px auto 26px;line-height:1.65;" data-result-desc></p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
+        <a href="/collections/eyeglasses" class="lm-btn lm-btn-primary" data-result-cta>Shop Recommended Frames →</a>
+        <button type="button" class="lm-btn lm-btn-secondary" data-quiz-reset>Retake Quiz</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Face Shape Finder",
+  "settings": []
+}
+{% endschema %}

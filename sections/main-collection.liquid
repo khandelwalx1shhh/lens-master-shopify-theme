@@ -1,0 +1,63 @@
+{% paginate collection.products by 16 %}
+<section>
+  <div class="lm-col-hero">
+    <div class="lm-container">
+      <span class="lm-eyebrow" style="color:var(--lm-gold);">Lens Master Collection</span>
+      <h1 class="lm-section-title" style="color:#fff;">{{ collection.title }}</h1>
+      {%- if collection.description != blank -%}
+        <p style="font-size:14px;color:#d6d3d1;max-width:600px;margin:12px 0 0;line-height:1.65;">{{ collection.description }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="lm-container" style="padding-bottom:72px;">
+    <div class="lm-col-toolbar">
+      <div class="lm-filter-chips">
+        <a href="{{ collection.url }}" class="lm-chip {% unless current_tags %}is-active{% endunless %}">All ({{ collection.products_count }})</a>
+        {%- for tag in collection.all_tags limit: 8 -%}
+          {%- unless tag contains 'spec:' -%}
+            <a href="{{ collection.url }}/{{ tag | handle }}" class="lm-chip {% if current_tags contains tag %}is-active{% endif %}">{{ tag }}</a>
+          {%- endunless -%}
+        {%- endfor -%}
+      </div>
+
+      <form method="get" style="display:flex;align-items:center;gap:8px;">
+        <label for="lm-sort" style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--lm-muted);">Sort:</label>
+        <select id="lm-sort" name="sort_by" class="lm-input" style="width:auto;padding:8px 12px;font-size:12px;" onchange="this.form.submit()">
+          {%- assign current_sort = collection.sort_by | default: collection.default_sort_by -%}
+          {%- for option in collection.sort_options -%}
+            <option value="{{ option.value }}" {% if option.value == current_sort %}selected{% endif %}>{{ option.name }}</option>
+          {%- endfor -%}
+        </select>
+      </form>
+    </div>
+
+    {%- if collection.products.size > 0 -%}
+      <div class="lm-product-grid">
+        {%- for product in collection.products -%}
+          {% render 'product-card', product: product %}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <div class="lm-panel lm-text-center" style="padding:64px 24px;">
+        <h2 class="lm-serif" style="margin:0 0 8px;">No frames in this collection yet</h2>
+        <p style="font-size:13px;color:var(--lm-muted);margin:0 0 20px;">Add products or import <code>lens-master-products.csv</code> in Shopify Admin.</p>
+        <a href="{{ routes.all_products_collection_url }}" class="lm-btn lm-btn-primary">View All Eyewear</a>
+      </div>
+    {%- endif -%}
+
+    {%- if paginate.pages > 1 -%}
+      <div style="display:flex;justify-content:center;gap:10px;margin-top:44px;font-size:13px;font-weight:700;">
+        {{ paginate | default_pagination }}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+{% endpaginate %}
+
+{% schema %}
+{
+  "name": "Collection Grid",
+  "settings": []
+}
+{% endschema %}

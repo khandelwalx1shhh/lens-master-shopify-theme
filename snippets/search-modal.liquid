@@ -1,0 +1,37 @@
+<div id="lm-search-modal" class="lm-overlay-root" aria-hidden="true">
+  <div class="lm-backdrop" data-close-search></div>
+  <div class="lm-modal-wrap">
+    <div class="lm-modal-card" style="max-width:600px;">
+      <div class="lm-drawer-head">
+        <div>
+          <span class="lm-eyebrow" style="margin:0;">Predictive Catalog Search</span>
+          <h3 class="lm-serif" style="margin:2px 0 0;font-size:18px;font-weight:900;">Search Eyewear</h3>
+        </div>
+        <button type="button" class="lm-icon-btn" data-close-search aria-label="Close search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div style="padding:20px 22px;overflow-y:auto;">
+        <form action="{{ routes.search_url }}" method="get" style="display:flex;gap:8px;margin-bottom:14px;">
+          <input
+            type="search"
+            name="q"
+            class="lm-input"
+            data-search-input
+            placeholder="Search cat-eye, titanium, aviator, blue light..."
+            autocomplete="off"
+          >
+          <button type="submit" class="lm-btn lm-btn-primary" style="padding:10px 20px;">Search</button>
+        </form>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;">
+          <a href="{{ routes.search_url }}?q=blue+light" class="lm-chip">Blue Light</a>
+          <a href="{{ routes.search_url }}?q=titanium" class="lm-chip">Titanium</a>
+          <a href="{{ routes.search_url }}?q=cat-eye" class="lm-chip">Cat-Eye</a>
+          <a href="{{ routes.search_url }}?q=aviator" class="lm-chip">Aviator</a>
+          <a href="{{ routes.search_url }}?q=wayfarer" class="lm-chip">Wayfarer</a>
+        </div>
+        <div data-search-results></div>
+      </div>
+    </div>
+  </div>
+</div>

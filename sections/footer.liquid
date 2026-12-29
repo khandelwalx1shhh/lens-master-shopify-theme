@@ -1,0 +1,72 @@
+<footer class="lm-footer">
+  <div class="lm-container">
+    <div class="lm-footer-grid">
+      <div>
+        <div style="display:inline-flex;align-items:baseline;gap:4px;">
+          <span style="font-family:var(--lm-font-display);font-size:20px;font-weight:600;letter-spacing:-0.02em;color:#fff;">{{ settings.brand_name | default: 'LENS' }}</span>
+          <span style="font-family:var(--lm-font-display);font-size:20px;font-weight:300;letter-spacing:0.2em;color:rgba(255,255,255,0.65);">{{ settings.brand_name_light | default: 'MASTER' }}</span>
+        </div>
+        <p style="font-size:14px;color:rgba(255,255,255,0.65);max-width:320px;line-height:1.6;margin:12px 0 18px;">
+          {{ settings.brand_tagline | default: "Premium frames. Precision lenses. Jaipur's flagship optical store since 2023." }}
+        </p>
+        <div style="font-size:13px;color:rgba(255,255,255,0.75);display:flex;flex-direction:column;gap:6px;">
+          <span>{{ settings.store_address | default: 'B-51, Lal Kothi Shopping Centre, Jaipur 302015' }}</span>
+          <span><a href="tel:{{ settings.store_phone | replace: ' ', '' }}">{{ settings.store_phone | default: '+91 98292 30548' }}</a></span>
+          <span><a href="tel:{{ settings.store_phone_alt | replace: '-', '' }}">{{ settings.store_phone_alt | default: '0141-4112904' }}</a></span>
+          <span><a href="mailto:{{ settings.store_email | default: 'support@lensmaster.in' }}">{{ settings.store_email | default: 'support@lensmaster.in' }}</a></span>
+        </div>
+      </div>
+
+      <div>
+        <h5>Shop</h5>
+        <ul>
+          <li><a href="{{ routes.all_products_collection_url }}">All Frames</a></li>
+          <li><a href="/collections/sunglasses">Sunglasses</a></li>
+          <li><a href="/collections/computer-glasses">Blue Light</a></li>
+          <li><a href="/collections/contact-lenses">Contact Lenses</a></li>
+          <li><a href="/collections/kids">Kids Collection</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5>Company</h5>
+        <ul>
+          <li><a href="/pages/store">About Lens Master</a></li>
+          <li><a href="/pages/store">Lens Master Jaipur</a></li>
+          <li><a href="/pages/store">Our Store Showroom</a></li>
+          <li><a href="/pages/store">Opticians in Jaipur</a></li>
+          <li><a href="/collections/premium">Featured Brands</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5>Support &amp; Legal</h5>
+        <ul>
+          <li><a href="/pages/store">Book Appointment</a></li>
+          <li><a href="/pages/store">Contact &amp; Directions</a></li>
+          <li><a href="/policies/privacy-policy">Privacy Policy</a></li>
+          <li><a href="/policies/terms-of-service">Terms &amp; Conditions</a></li>
+          <li><a href="/pages/track-order">Order Status Lookup</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="lm-footer-bottom">
+      <span>© {{ 'now' | date: '%Y' }} {{ section.settings.copyright_name }}. All rights reserved.</span>
+      <div style="display:flex;gap:12px;">
+        <a href="/policies/privacy-policy">Privacy Policy</a>
+        <span>·</span>
+        <a href="/policies/terms-of-service">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "text", "id": "copyright_name", "label": "Copyright owner", "default": "Lens Master by The Swadesh" }
+  ]
+}
+{% endschema %}

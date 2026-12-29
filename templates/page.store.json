@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-store-page",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

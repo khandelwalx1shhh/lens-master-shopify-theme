@@ -1,0 +1,39 @@
+<div id="lm-cart-drawer" class="lm-overlay-root" aria-hidden="true">
+  <div class="lm-backdrop" data-close-cart></div>
+  <aside class="lm-drawer-panel" role="dialog" aria-label="Shopping Bag">
+    <div class="lm-drawer-head">
+      <div>
+        <span class="lm-eyebrow" style="margin:0 0 2px;">Lens Master Bag</span>
+        <h3 class="lm-serif" style="margin:0;font-size:20px;font-weight:900;">Your Optical Bag</h3>
+      </div>
+      <button type="button" class="lm-icon-btn" data-close-cart aria-label="Close bag">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <div class="lm-shipping-meter">
+      <div data-meter-text>Add items to unlock Free Express Shipping</div>
+      <div class="lm-meter-track">
+        <div class="lm-meter-fill" data-meter-fill style="width:0%;"></div>
+      </div>
+    </div>
+
+    <div class="lm-drawer-body" data-cart-items>
+      <p style="font-size:13px;color:var(--lm-muted);text-align:center;padding:40px 0;">Loading your bag...</p>
+    </div>
+
+    <div class="lm-drawer-foot" data-cart-foot>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
+        <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--lm-muted);">Subtotal</span>
+        <strong class="lm-serif" style="font-size:22px;" data-cart-subtotal>{{ cart.total_price | money }}</strong>
+      </div>
+      <p style="font-size:11px;color:var(--lm-muted);margin:0 0 14px;">Taxes &amp; custom lens options confirmed at checkout. UPI, Cards &amp; COD accepted.</p>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <a href="{{ routes.cart_url }}" class="lm-btn lm-btn-secondary" style="width:100%;">View Full Bag</a>
+        <form action="{{ routes.cart_url }}" method="post">
+          <button type="submit" name="checkout" class="lm-btn lm-btn-primary" style="width:100%;">Proceed to Checkout →</button>
+        </form>
+      </div>
+    </div>
+  </aside>
+</div>

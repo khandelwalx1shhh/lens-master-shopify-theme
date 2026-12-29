@@ -1,0 +1,45 @@
+{%- assign target_collection = collections[section.settings.collection] | default: collections.all -%}
+<section class="lm-section">
+  <div class="lm-container">
+    <div class="lm-section-head">
+      <div>
+        <p class="lm-eyebrow">{{ section.settings.eyebrow }}</p>
+        <h2 class="lm-section-title">{{ section.settings.heading }}</h2>
+      </div>
+      <a href="{{ target_collection.url | default: '/collections/all' }}" class="lm-head-link">
+        All
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+      </a>
+    </div>
+
+    <div class="lm-product-grid">
+      {%- for product in target_collection.products limit: section.settings.products_to_show -%}
+        {% render 'product-card', product: product %}
+      {%- else -%}
+        {%- for i in (1..4) -%}
+          <div class="lm-card">
+            <div class="lm-card-media">{{ 'product-' | append: i | placeholder_svg_tag }}</div>
+            <div class="lm-card-body">
+              <strong class="lm-card-title">Lens Master Frame {{ i }}</strong>
+              <p class="lm-card-sub">Import lens-master-products.csv in Shopify Admin</p>
+              <div class="lm-card-foot"><span class="lm-price">₹849</span></div>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Products",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Featured" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "New this season" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "products_to_show", "min": 4, "max": 12, "step": 4, "label": "Products to show", "default": 4 }
+  ],
+  "presets": [{ "name": "Featured Products" }]
+}
+{% endschema %}

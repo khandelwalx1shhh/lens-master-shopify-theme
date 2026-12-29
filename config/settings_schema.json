@@ -1,0 +1,62 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Lens Master (Exact Live Match)",
+    "theme_version": "2.0.0",
+    "theme_author": "Lens Master by The Swadesh",
+    "theme_documentation_url": "https://lensmaster.in",
+    "theme_support_url": "https://lensmaster.in"
+  },
+  {
+    "name": "Brand Identity",
+    "settings": [
+      { "type": "text", "id": "brand_name", "label": "Logo first word (semibold)", "default": "LENS" },
+      { "type": "text", "id": "brand_name_light", "label": "Logo second word (light wide)", "default": "MASTER" },
+      { "type": "text", "id": "brand_tagline", "label": "Tagline", "default": "Premium frames. Precision lenses. Jaipur's flagship optical store since 2023." },
+      { "type": "image_picker", "id": "logo", "label": "Custom logo image (optional)" },
+      { "type": "range", "id": "logo_width", "min": 80, "max": 240, "step": 10, "unit": "px", "label": "Logo width", "default": 150 },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon image" }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "color", "id": "color_background", "label": "Background", "default": "#FFFFFF" },
+      { "type": "color", "id": "color_surface", "label": "Surface", "default": "#F8F8F7" },
+      { "type": "color", "id": "color_sand", "label": "Muted / subtle card bg", "default": "#F4F4F2" },
+      { "type": "color", "id": "color_border", "label": "Border", "default": "#E9E9E7" },
+      { "type": "color", "id": "color_obsidian", "label": "Primary dark / text", "default": "#0A0A0A" },
+      { "type": "color", "id": "color_muted", "label": "Muted text", "default": "#71717A" },
+      { "type": "color", "id": "color_gold", "label": "Gold accent", "default": "#D4AF37" },
+      { "type": "color", "id": "color_gold_dark", "label": "Gold dark", "default": "#9E7B47" },
+      { "type": "color", "id": "color_optical_blue", "label": "Accent blue", "default": "#2563EB" }
+    ]
+  },
+  {
+    "name": "Commerce & Features",
+    "settings": [
+      { "type": "number", "id": "free_shipping_threshold", "label": "Free shipping threshold", "default": 999 },
+      { "type": "text", "id": "currency_symbol", "label": "Currency symbol", "default": "₹" },
+      { "type": "checkbox", "id": "enable_cart_drawer", "label": "Enable slide-out cart drawer", "default": true },
+      { "type": "checkbox", "id": "enable_wishlist", "label": "Enable wishlist heart buttons", "default": true },
+      { "type": "checkbox", "id": "enable_lens_selector", "label": "Enable Lens & Prescription Selector modal", "default": true },
+      { "type": "text", "id": "lens_blue_price", "label": "Blue Light add-on label", "default": "₹600" },
+      { "type": "text", "id": "lens_sv_price", "label": "Single Vision add-on label", "default": "₹999" },
+      { "type": "text", "id": "lens_thin_price", "label": "Ultra-Thin Anti-Glare label", "default": "₹1,499" }
+    ]
+  },
+  {
+    "name": "Store & Contact",
+    "settings": [
+      { "type": "text", "id": "store_address", "label": "Address", "default": "B-51, Lal Kothi Shopping Centre, Laxmi Colony, Lalkothi, Jaipur, Rajasthan 302015" },
+      { "type": "text", "id": "store_hours", "label": "Opening hours", "default": "Mon–Sat 10:30 AM – 9:00 PM · Sun 10:30 AM – 7:00 PM" },
+      { "type": "text", "id": "store_phone", "label": "Primary phone", "default": "+91 98292 30548" },
+      { "type": "text", "id": "store_phone_alt", "label": "Landline phone", "default": "0141-4112904" },
+      { "type": "text", "id": "store_email", "label": "Support email", "default": "support@lensmaster.in" },
+      { "type": "text", "id": "whatsapp_number", "label": "WhatsApp number (digits only)", "default": "919829230548" },
+      { "type": "url", "id": "google_maps_url", "label": "Google Maps directions URL" },
+      { "type": "checkbox", "id": "enable_whatsapp_floater", "label": "Show floating WhatsApp concierge", "default": true },
+      { "type": "checkbox", "id": "enable_mobile_bottom_nav", "label": "Show mobile bottom dock", "default": false }
+    ]
+  }
+]

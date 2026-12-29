@@ -1,0 +1,63 @@
+<section class="lm-section" style="border-bottom:none;">
+  <div class="lm-container">
+    <div class="lm-store-grid" style="align-items:flex-start;">
+      <div>
+        <span class="lm-eyebrow">📍 Lalkothi Flagship • Jaipur</span>
+        <h1 class="lm-section-title">Visit us in Jaipur.</h1>
+        <p style="font-size:15px;color:var(--lm-muted);line-height:1.65;margin:14px 0 24px;">
+          Try on any frame and take home lenses cut to your prescription — all in one visit. Rated 4.9 by 700+ happy customers.
+        </p>
+
+        <div class="lm-panel" style="margin-bottom:22px;display:flex;flex-direction:column;gap:12px;font-size:14px;">
+          <div><strong>Address</strong><br><span style="color:var(--lm-muted);">{{ settings.store_address }}</span></div>
+          <div><strong>Opening Hours</strong><br><span style="color:var(--lm-muted);">{{ settings.store_hours }}</span></div>
+          <div><strong>Telephone</strong><br><span style="color:var(--lm-muted);">{{ settings.store_phone }} · {{ settings.store_phone_alt }}</span></div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="{{ settings.google_maps_url | default: 'https://maps.google.com/?q=MI+Road+Jaipur' }}" target="_blank" rel="noopener" class="lm-btn lm-btn-primary">Get Directions</a>
+          <a href="https://wa.me/{{ settings.whatsapp_number | default: '919876543210' }}?text=Hi%20Lens%20Master%2C%20I'd%20like%20to%20book%20a%20free%20eye%20test." target="_blank" rel="noopener" class="lm-btn lm-btn-emerald">Book on WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="lm-panel">
+        <span class="lm-eyebrow" style="color:var(--lm-gold-dark);">Priority Lounge Booking</span>
+        <h2 class="lm-serif" style="font-size:24px;margin:0 0 18px;">Reserve Complimentary Eye Test</h2>
+        {% form 'contact' %}
+          {% if form.posted_successfully? %}
+            <div style="padding:14px;border-radius:12px;background:#ecfdf5;color:#065f46;font-size:13px;font-weight:600;margin-bottom:14px;">
+              ✓ Thank you! Our Jaipur flagship team will confirm your appointment shortly.
+            </div>
+          {% endif %}
+          {{ form.errors | default_errors }}
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div>
+              <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">Full Name</label>
+              <input type="text" name="contact[name]" class="lm-input" required placeholder="Your name">
+            </div>
+            <div>
+              <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">Email</label>
+              <input type="email" name="contact[email]" class="lm-input" required placeholder="you@example.com">
+            </div>
+            <div>
+              <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">Phone / WhatsApp</label>
+              <input type="tel" name="contact[phone]" class="lm-input" placeholder="+91 98765 43210">
+            </div>
+            <div>
+              <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">Preferred Date &amp; Notes</label>
+              <textarea name="contact[body]" rows="3" class="lm-input" placeholder="e.g. Saturday 4 PM, interested in blue light glasses & eye test."></textarea>
+            </div>
+            <button type="submit" class="lm-btn lm-btn-primary" style="width:100%;">Request Appointment →</button>
+          </div>
+        {% endform %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Store Visit Page",
+  "settings": []
+}
+{% endschema %}

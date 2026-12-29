@@ -1,0 +1,38 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Skip to content",
+      "close": "Close",
+      "menu": "Menu",
+      "search": "Search"
+    },
+    "search": {
+      "placeholder": "Search eyeglasses, sunglasses, cat-eye, titanium...",
+      "no_results": "No frames matched your search.",
+      "view_all": "View all results"
+    },
+    "cart": {
+      "title": "Your Optical Bag",
+      "empty": "Your bag is currently empty.",
+      "continue_shopping": "Explore Eyeglasses",
+      "subtotal": "Subtotal",
+      "checkout": "Proceed to Checkout",
+      "free_shipping_unlocked": "Congratulations! Free Express Shipping unlocked.",
+      "free_shipping_remaining": "Add {{ amount }} more for Free Express Shipping"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to Bag",
+      "sold_out": "Sold Out",
+      "unavailable": "Unavailable",
+      "select_lenses": "Select Lenses & Power",
+      "frame_only": "Buy Frame Only"
+    }
+  },
+  "customer": {
+    "log_in": "Sign In",
+    "register": "Create Account",
+    "orders": "Order History"
+  }
+}

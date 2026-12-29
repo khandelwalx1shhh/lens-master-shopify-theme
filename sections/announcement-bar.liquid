@@ -1,0 +1,51 @@
+<div class="lm-announcement" data-lm-announcement>
+  <div class="lm-announcement-desktop">
+    {%- for block in section.blocks -%}
+      <span class="lm-announcement-slide {% if forloop.first %}is-active{% endif %}" data-slide {{ block.shopify_attributes }}>
+        {{ block.settings.text }}
+      </span>
+    {%- else -%}
+      <span class="lm-announcement-slide is-active" data-slide>Pay for the higher-priced frame or lens — get the other FREE</span>
+    {%- endfor -%}
+  </div>
+
+  <div class="lm-announcement-mobile">
+    <div class="lm-marquee-track">
+      {%- for pass in (1..2) -%}
+        {%- for block in section.blocks -%}
+          <span class="lm-marquee-item">
+            <span class="lm-marquee-dot"></span>
+            {{ block.settings.text }}
+          </span>
+        {%- endfor -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "announcement",
+      "name": "Message",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Pay for the higher-priced frame or lens — get the other FREE" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement Bar",
+      "blocks": [
+        { "type": "announcement", "settings": { "text": "Pay for the higher-priced frame or lens — get the other FREE" } },
+        { "type": "announcement", "settings": { "text": "Computer & Blue Light Glasses starting at ₹600" } },
+        { "type": "announcement", "settings": { "text": "100% Authentic Products — Guaranteed" } },
+        { "type": "announcement", "settings": { "text": "Flat ₹99 delivery across India — fast & tracked" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
