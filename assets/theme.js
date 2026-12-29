@@ -448,7 +448,7 @@
   if (lensModal) {
     let currentStep = 1;
     let selectedLens = { id: 'blue-cut', name: 'Blue Cut (Computer)' };
-    let rxMethod = 'later';
+    let rxMethod = 'manual';
 
     const step1 = lensModal.querySelector('[data-lens-step="1"]');
     const step2 = lensModal.querySelector('[data-lens-step="2"]');

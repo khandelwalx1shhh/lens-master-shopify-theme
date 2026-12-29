@@ -69,17 +69,12 @@
         <!-- STEP 2: Prescription Entry -->
         <div data-lens-step="2" class="lm-hidden">
           <div class="lm-rx-tabs">
-            <button type="button" class="is-active" data-rx-tab="later">I'll Send Later</button>
-            <button type="button" data-rx-tab="manual">Enter Manually</button>
+            <button type="button" class="is-active" data-rx-tab="manual">Enter Manually</button>
             <button type="button" data-rx-tab="upload">WhatsApp Slip</button>
+            <button type="button" data-rx-tab="later">I'll Send Later</button>
           </div>
 
-          <div data-rx-panel="later" class="lm-panel" style="padding:20px;">
-            <strong style="font-size:14px;display:block;margin-bottom:6px;">✓ Provide Later via WhatsApp or Email</strong>
-            <p style="font-size:12px;color:var(--lm-muted);margin:0;">Place your order now. Our Jaipur optometry team will message you on WhatsApp to confirm your prescription before edging your lenses.</p>
-          </div>
-
-          <div data-rx-panel="manual" class="lm-panel lm-hidden" style="padding:20px;">
+          <div data-rx-panel="manual" class="lm-panel" style="padding:20px;">
             <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;margin:0 0 10px;">Right Eye (OD)</p>
             <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;">
               <div><label style="font-size:10px;font-weight:700;color:var(--lm-muted);">SPH</label><input class="lm-input" name="od_sph" placeholder="-1.25" value="0.00"></div>
@@ -105,6 +100,11 @@
             <strong style="font-size:14px;display:block;margin-bottom:6px;">Share Prescription Photo on WhatsApp</strong>
             <p style="font-size:12px;color:var(--lm-muted);margin:0 0 14px;">Enter your WhatsApp number below so our optician can verify your doctor's slip right after checkout.</p>
             <input class="lm-input" name="rx_whatsapp_note" placeholder="+91 98292 30548">
+          </div>
+
+          <div data-rx-panel="later" class="lm-panel lm-hidden" style="padding:20px;">
+            <strong style="font-size:14px;display:block;margin-bottom:6px;">✓ Provide Later via WhatsApp or Email</strong>
+            <p style="font-size:12px;color:var(--lm-muted);margin:0;">Place your order now. Our Jaipur optometry team will message you on WhatsApp to confirm your prescription before edging your lenses.</p>
           </div>
         </div>
       </div>
