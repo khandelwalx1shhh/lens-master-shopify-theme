@@ -1,0 +1,40 @@
+<section class="lm-section">
+  <div class="lm-container lm-store-grid">
+    <div>
+      <p class="lm-eyebrow">Lens Master Jaipur</p>
+      <h1 class="lm-section-title" style="margin-top:12px;">Jaipur’s premier eyewear destination.</h1>
+      <p style="margin:20px 0 0;font-size:16px;color:var(--lm-muted);line-height:1.7;">
+        Located at B-51, Lal Kothi Shopping Centre in the heart of Jaipur, Lens Master by The Swadesh offers designer prescription eyeglasses, UV &amp; polarized sunglasses, blue light computer glasses starting at ₹600, contact lenses, kids frames, and sports eyewear.
+      </p>
+
+      <div class="lm-panel" style="margin-top:24px;display:flex;flex-direction:column;gap:10px;font-size:14px;">
+        <div><strong>Address</strong><br><span style="color:var(--lm-muted);">{{ settings.store_address }}</span></div>
+        <div><strong>Hours</strong><br><span style="color:var(--lm-muted);">{{ settings.store_hours }}</span></div>
+        <div><strong>Phone</strong><br><span style="color:var(--lm-muted);">{{ settings.store_phone }} · {{ settings.store_phone_alt }}</span></div>
+        <div><strong>Email</strong><br><span style="color:var(--lm-muted);">{{ settings.store_email }}</span></div>
+      </div>
+
+      <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:10px;">
+        <a href="{{ settings.google_maps_url }}" target="_blank" rel="noopener noreferrer" class="lm-btn lm-btn-primary">Get directions</a>
+        <a href="tel:{{ settings.store_phone | replace: ' ', '' }}" class="lm-btn lm-btn-secondary">{{ settings.store_phone }}</a>
+      </div>
+    </div>
+
+    <div class="lm-store-map">
+      <iframe
+        title="Lens Master Jaipur"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3558.6612118691983!2d75.7974784751439!3d26.882502861388712!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396db556a3ee8345%3A0x13b84cb242512f90!2sLENS%20MASTER%20BY%20The%20Swadesh!5e0!3m2!1sen!2sin!4v1787390998396!5m2!1sen!2sin"
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"
+      ></iframe>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lens Master Jaipur Page",
+  "settings": []
+}
+{% endschema %}

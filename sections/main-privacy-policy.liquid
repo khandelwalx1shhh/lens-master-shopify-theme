@@ -1,0 +1,28 @@
+<section class="lm-section">
+  <div class="lm-container" style="max-width:820px;">
+    <p class="lm-eyebrow">Legal</p>
+    <h1 class="lm-section-title" style="margin:12px 0 28px;">Privacy Policy</h1>
+    <div class="lm-panel" style="font-size:14px;line-height:1.75;color:#27272a;display:flex;flex-direction:column;gap:16px;">
+      {%- if page.content != blank -%}
+        {{ page.content }}
+      {%- else -%}
+        <p style="margin:0;">Lens Master by The Swadesh respects your privacy. This policy explains how we collect, use, and safeguard your information when you browse or purchase from our store.</p>
+        <h3 style="margin:8px 0 0;font-size:16px;">1. Information We Collect</h3>
+        <p style="margin:0;color:var(--lm-muted);">When you place an order or contact us, we collect your name, shipping address, phone number, email, and any optical prescription details you voluntarily share to fulfill your eyewear order.</p>
+        <h3 style="margin:8px 0 0;font-size:16px;">2. How We Use Your Information</h3>
+        <p style="margin:0;color:var(--lm-muted);">We use your information strictly to process and ship orders, verify custom prescription lenses, provide customer support, and prevent fraud. We never sell your personal data to third parties.</p>
+        <h3 style="margin:8px 0 0;font-size:16px;">3. Payments &amp; Security</h3>
+        <p style="margin:0;color:var(--lm-muted);">Payments are processed securely through encrypted payment gateways. Lens Master does not store your raw card or UPI PIN details.</p>
+        <h3 style="margin:8px 0 0;font-size:16px;">4. Contact Us</h3>
+        <p style="margin:0;color:var(--lm-muted);">For privacy inquiries, email <a href="mailto:{{ settings.store_email }}" style="text-decoration:underline;">{{ settings.store_email }}</a> or visit us at {{ settings.store_address }}.</p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Privacy Policy Page",
+  "settings": []
+}
+{% endschema %}

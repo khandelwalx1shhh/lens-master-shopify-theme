@@ -15,41 +15,20 @@
         </div>
 
         <div style="display:flex;flex-wrap:wrap;gap:10px;">
-          <a href="{{ settings.google_maps_url | default: 'https://maps.google.com/?q=MI+Road+Jaipur' }}" target="_blank" rel="noopener" class="lm-btn lm-btn-primary">Get Directions</a>
-          <a href="https://wa.me/{{ settings.whatsapp_number | default: '919876543210' }}?text=Hi%20Lens%20Master%2C%20I'd%20like%20to%20book%20a%20free%20eye%20test." target="_blank" rel="noopener" class="lm-btn lm-btn-emerald">Book on WhatsApp</a>
+          <a href="{{ settings.google_maps_url }}" target="_blank" rel="noopener" class="lm-btn lm-btn-primary">Get Directions</a>
+          <a href="/pages/contact" class="lm-btn lm-btn-secondary">Contact Us</a>
+          <a href="https://wa.me/{{ settings.whatsapp_number | default: '919829230548' }}" target="_blank" rel="noopener" class="lm-btn lm-btn-emerald">WhatsApp Us</a>
         </div>
       </div>
 
-      <div class="lm-panel">
-        <span class="lm-eyebrow" style="color:var(--lm-gold-dark);">Priority Lounge Booking</span>
-        <h2 class="lm-serif" style="font-size:24px;margin:0 0 18px;">Reserve Complimentary Eye Test</h2>
-        {% form 'contact' %}
-          {% if form.posted_successfully? %}
-            <div style="padding:14px;border-radius:12px;background:#ecfdf5;color:#065f46;font-size:13px;font-weight:600;margin-bottom:14px;">
-              ✓ Thank you! Our Jaipur flagship team will confirm your appointment shortly.
-            </div>
-          {% endif %}
-          {{ form.errors | default_errors }}
-          <div style="display:flex;flex-direction:column;gap:12px;">
-            <div>
-              <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">Full Name</label>
-              <input type="text" name="contact[name]" class="lm-input" required placeholder="Your name">
-            </div>
-            <div>
-              <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">Email</label>
-              <input type="email" name="contact[email]" class="lm-input" required placeholder="you@example.com">
-            </div>
-            <div>
-              <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">Phone / WhatsApp</label>
-              <input type="tel" name="contact[phone]" class="lm-input" placeholder="+91 98765 43210">
-            </div>
-            <div>
-              <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">Preferred Date &amp; Notes</label>
-              <textarea name="contact[body]" rows="3" class="lm-input" placeholder="e.g. Saturday 4 PM, interested in blue light glasses & eye test."></textarea>
-            </div>
-            <button type="submit" class="lm-btn lm-btn-primary" style="width:100%;">Request Appointment →</button>
-          </div>
-        {% endform %}
+      <div class="lm-store-map">
+        <iframe
+          title="Lens Master Jaipur Showroom"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3558.6612118691983!2d75.7974784751439!3d26.882502861388712!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396db556a3ee8345%3A0x13b84cb242512f90!2sLENS%20MASTER%20BY%20The%20Swadesh!5e0!3m2!1sen!2sin!4v1787390998396!5m2!1sen!2sin"
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
       </div>
     </div>
   </div>

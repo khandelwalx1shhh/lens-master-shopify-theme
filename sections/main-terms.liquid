@@ -1,0 +1,28 @@
+<section class="lm-section">
+  <div class="lm-container" style="max-width:820px;">
+    <p class="lm-eyebrow">Legal</p>
+    <h1 class="lm-section-title" style="margin:12px 0 28px;">Terms &amp; Conditions</h1>
+    <div class="lm-panel" style="font-size:14px;line-height:1.75;color:#27272a;display:flex;flex-direction:column;gap:16px;">
+      {%- if page.content != blank -%}
+        {{ page.content }}
+      {%- else -%}
+        <p style="margin:0;">Welcome to Lens Master by The Swadesh. By accessing or purchasing from our online store, you agree to the following terms and conditions.</p>
+        <h3 style="margin:8px 0 0;font-size:16px;">1. Products &amp; Authenticity</h3>
+        <p style="margin:0;color:var(--lm-muted);">All frames, sunglasses, contact lenses, and optical accessories sold by Lens Master are 100% authentic. Promotional offers (including Blue Cut combo pricing) are subject to applicable power ranges and stock availability.</p>
+        <h3 style="margin:8px 0 0;font-size:16px;">2. Prescription Orders</h3>
+        <p style="margin:0;color:var(--lm-muted);">Custom prescription lenses are cut specifically to the power values you submit or share with our optical team. Please verify your OD/OS/PD carefully before confirming your order.</p>
+        <h3 style="margin:8px 0 0;font-size:16px;">3. Shipping &amp; Delivery</h3>
+        <p style="margin:0;color:var(--lm-muted);">We offer flat ₹99 tracked delivery across India (or free shipping where promoted at checkout). Dispatch timelines vary for custom-surfaced lenses.</p>
+        <h3 style="margin:8px 0 0;font-size:16px;">4. Returns &amp; Exchanges</h3>
+        <p style="margin:0;color:var(--lm-muted);">Unused frames in original condition and packaging may be exchanged or returned per our store policy. Reach out to <a href="mailto:{{ settings.store_email }}" style="text-decoration:underline;">{{ settings.store_email }}</a> or {{ settings.store_phone }} for assistance.</p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Terms Page",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "main": { "type": "main-jaipur", "settings": {} }
+  },
+  "order": ["main"]
+}

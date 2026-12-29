@@ -1,0 +1,25 @@
+{
+  "sections": {
+    "header": { "type": "main-brands-header", "settings": {} },
+    "brands": {
+      "type": "brands-grid",
+      "blocks": {
+        "b1": { "type": "brand", "settings": { "name": "Ray-Ban", "logo_url": "https://img.logo.dev/ray-ban.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404", "link": "/collections/all?q=Ray-Ban" } },
+        "b2": { "type": "brand", "settings": { "name": "Gucci", "logo_url": "https://img.logo.dev/gucci.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404", "link": "/collections/all?q=Gucci" } },
+        "b3": { "type": "brand", "settings": { "name": "Oakley", "logo_url": "https://img.logo.dev/oakley.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404", "link": "/collections/all?q=Oakley" } },
+        "b4": { "type": "brand", "settings": { "name": "Tom Ford", "logo_url": "https://img.logo.dev/tomford.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404", "link": "/collections/all?q=Tom+Ford" } },
+        "b5": { "type": "brand", "settings": { "name": "Vogue", "logo_url": "https://img.logo.dev/vogue-eyewear.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404", "link": "/collections/all?q=Vogue" } },
+        "b6": { "type": "brand", "settings": { "name": "Carrera", "logo_url": "https://img.logo.dev/carreraworld.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404", "link": "/collections/all?q=Carrera" } },
+        "b7": { "type": "brand", "settings": { "name": "Calvin Klein", "logo_url": "https://img.logo.dev/calvinklein.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404", "link": "/collections/all?q=Calvin+Klein" } },
+        "b8": { "type": "brand", "settings": { "name": "Prada", "logo_url": "https://img.logo.dev/prada.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404", "link": "/collections/all?q=Prada" } },
+        "b9": { "type": "brand", "settings": { "name": "Armani", "logo_url": "https://img.logo.dev/armani.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404", "link": "/collections/all?q=Armani" } },
+        "b10": { "type": "brand", "settings": { "name": "Burberry", "logo_url": "https://img.logo.dev/burberry.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404", "link": "/collections/all?q=Burberry" } },
+        "b11": { "type": "brand", "settings": { "name": "Michael Kors", "logo_url": "https://img.logo.dev/michaelkors.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404", "link": "/collections/all?q=Michael+Kors" } },
+        "b12": { "type": "brand", "settings": { "name": "Dolce & Gabbana", "logo_url": "https://img.logo.dev/dolcegabbana.com?token=pk_OBL_Zh95TwizXFjE8hL3pA&size=200&format=png&retina=true&fallback=404", "link": "/collections/all?q=Dolce+Gabbana" } }
+      },
+      "block_order": ["b1","b2","b3","b4","b5","b6","b7","b8","b9","b10","b11","b12"],
+      "settings": { "eyebrow": "Authorized Designer Collections" }
+    }
+  },
+  "order": ["header", "brands"]
+}

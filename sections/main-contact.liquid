@@ -1,0 +1,74 @@
+<section class="lm-section">
+  <div class="lm-container">
+    <div class="lm-store-grid" style="align-items:flex-start;">
+      <div>
+        <p class="lm-eyebrow">Contact &amp; Directions</p>
+        <h1 class="lm-section-title" style="margin-top:12px;">Get in touch.</h1>
+        <p style="margin:16px 0 24px;font-size:15px;color:var(--lm-muted);line-height:1.65;">
+          Questions about frames, lenses, sizing, or an existing order? Reach our Jaipur team directly by phone, email, or WhatsApp.
+        </p>
+
+        <div class="lm-panel" style="display:flex;flex-direction:column;gap:14px;font-size:14px;margin-bottom:22px;">
+          <div><strong>Showroom Address</strong><br><span style="color:var(--lm-muted);">{{ settings.store_address }}</span></div>
+          <div><strong>Opening Hours</strong><br><span style="color:var(--lm-muted);">{{ settings.store_hours }}</span></div>
+          <div><strong>Phone</strong><br><span style="color:var(--lm-muted);"><a href="tel:{{ settings.store_phone | replace: ' ', '' }}">{{ settings.store_phone }}</a> · <a href="tel:{{ settings.store_phone_alt | replace: '-', '' }}">{{ settings.store_phone_alt }}</a></span></div>
+          <div><strong>Email</strong><br><a href="mailto:{{ settings.store_email }}" style="color:var(--lm-muted);">{{ settings.store_email }}</a></div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;">
+          <a href="{{ settings.google_maps_url }}" target="_blank" rel="noopener noreferrer" class="lm-btn lm-btn-primary">Get directions</a>
+          <a href="https://wa.me/{{ settings.whatsapp_number | default: '919829230548' }}" target="_blank" rel="noopener noreferrer" class="lm-btn lm-btn-emerald">WhatsApp Us</a>
+        </div>
+      </div>
+
+      <div class="lm-panel">
+        <p class="lm-eyebrow">Send a Message</p>
+        <h2 class="lm-display" style="font-size:24px;font-weight:300;margin:8px 0 18px;">How can we help?</h2>
+        {% form 'contact' %}
+          {% if form.posted_successfully? %}
+            <div style="padding:14px;border-radius:12px;background:#ecfdf5;color:#065f46;font-size:13px;font-weight:500;margin-bottom:14px;">
+              ✓ Thank you! We received your message and will reply shortly.
+            </div>
+          {% endif %}
+          {{ form.errors | default_errors }}
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div>
+              <label style="display:block;font-size:12px;font-weight:500;margin-bottom:4px;">Full Name</label>
+              <input type="text" name="contact[name]" class="lm-input" required placeholder="Your name">
+            </div>
+            <div>
+              <label style="display:block;font-size:12px;font-weight:500;margin-bottom:4px;">Email</label>
+              <input type="email" name="contact[email]" class="lm-input" required placeholder="you@example.com">
+            </div>
+            <div>
+              <label style="display:block;font-size:12px;font-weight:500;margin-bottom:4px;">Phone</label>
+              <input type="tel" name="contact[phone]" class="lm-input" placeholder="+91 98292 30548">
+            </div>
+            <div>
+              <label style="display:block;font-size:12px;font-weight:500;margin-bottom:4px;">Message</label>
+              <textarea name="contact[body]" rows="4" class="lm-input" required placeholder="Tell us what you need help with..."></textarea>
+            </div>
+            <button type="submit" class="lm-btn lm-btn-primary" style="width:100%;">Send Message</button>
+          </div>
+        {% endform %}
+      </div>
+    </div>
+
+    <div class="lm-store-map" style="margin-top:40px;aspect-ratio:21/9;max-height:420px;">
+      <iframe
+        title="Lens Master Jaipur Map"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3558.6612118691983!2d75.7974784751439!3d26.882502861388712!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396db556a3ee8345%3A0x13b84cb242512f90!2sLENS%20MASTER%20BY%20The%20Swadesh!5e0!3m2!1sen!2sin!4v1787390998396!5m2!1sen!2sin"
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"
+      ></iframe>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact Page",
+  "settings": []
+}
+{% endschema %}
