@@ -40,9 +40,14 @@
       </div>
     {%- else -%}
       <div class="lm-panel lm-text-center" style="padding:64px 24px;">
-        <h2 class="lm-serif" style="margin:0 0 8px;">No frames in this collection yet</h2>
-        <p style="font-size:13px;color:var(--lm-muted);margin:0 0 20px;">Add products or import <code>lens-master-products.csv</code> in Shopify Admin.</p>
-        <a href="{{ routes.all_products_collection_url }}" class="lm-btn lm-btn-primary">View All Eyewear</a>
+        <h2 class="lm-display" style="font-size:26px;font-weight:300;margin:0 0 8px;">New styles arriving soon</h2>
+        <p style="font-size:14px;color:var(--lm-muted);margin:0 0 22px;max-width:420px;margin-left:auto;margin-right:auto;">
+          We are updating this collection with our latest frames. Browse all eyewear or visit our Jaipur showroom.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+          <a href="{{ routes.all_products_collection_url }}" class="lm-btn lm-btn-primary">View All Eyewear</a>
+          <a href="/pages/contact" class="lm-btn lm-btn-secondary">Contact Us</a>
+        </div>
       </div>
     {%- endif -%}
 

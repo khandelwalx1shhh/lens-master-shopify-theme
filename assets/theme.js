@@ -9,7 +9,7 @@
   const cfg = window.LM_CONFIG || {
     currencySymbol: '₹',
     freeShippingThreshold: 999,
-    whatsappNumber: '919876543210',
+    whatsappNumber: '919829230548',
     routes: {
       cartAdd: '/cart/add.js',
       cartChange: '/cart/change.js',
@@ -297,13 +297,30 @@
     });
   }
 
+  function showToast(message) {
+    let el = document.getElementById('lm-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'lm-toast';
+      el.className = 'lm-toast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      document.body.appendChild(el);
+    }
+    el.textContent = message;
+    el.classList.add('is-visible');
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.remove('is-visible'), 3600);
+  }
+
   async function refreshCart() {
     try {
       const res = await fetch(cfg.routes.cartJson, { headers: { Accept: 'application/json' } });
+      if (!res.ok) return;
       const cart = await res.json();
       renderCart(cart);
-    } catch (e) {
-      console.error('Cart refresh failed', e);
+    } catch (_) {
+      /* Silent fail to avoid exposing internal errors to shoppers */
     }
   }
 
@@ -402,8 +419,7 @@
       body: JSON.stringify(payload)
     });
     if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      alert(err.description || 'Could not add item to bag. Please try again.');
+      showToast('This item is currently unavailable. Please try again shortly.');
       return false;
     }
     openCartDrawer();
@@ -616,8 +632,8 @@
           '</a>'
         ).join('') +
         '<a href="' + cfg.routes.search + '?q=' + encodeURIComponent(q) + '" class="lm-head-link" style="display:inline-block;margin-top:8px;">View all results →</a>';
-      } catch (e) {
-        console.error('Search error', e);
+      } catch (_) {
+        if (searchResults) searchResults.innerHTML = '<p style="font-size:13px;color:var(--lm-muted);padding:16px 0;">Unable to load suggestions right now. Press Search to view results.</p>';
       }
     }, 240);
   });
@@ -693,19 +709,27 @@
   document.querySelectorAll('[data-wa-intent]').forEach((b) => {
     b.addEventListener('click', () => {
       const msg = encodeURIComponent(b.dataset.waIntent || 'Hi Lens Master!');
-      window.open('https://wa.me/' + (cfg.whatsappNumber || '919876543210') + '?text=' + msg, '_blank', 'noopener');
+      window.open('https://wa.me/' + (cfg.whatsappNumber || '919829230548') + '?text=' + msg, '_blank', 'noopener');
       waPopover?.classList.remove('is-open');
     });
   });
 
-  /* ---------- TRACK ORDER SIMULATOR ---------- */
+  /* ---------- ORDER STATUS LOOKUP ---------- */
   document.querySelectorAll('[data-lm-tracker]').forEach((wrap) => {
     const form = wrap.querySelector('form');
-    const outId = wrap.querySelector('[data-track-id]');
+    const msg = wrap.querySelector('[data-track-message]');
+    const waLink = wrap.querySelector('[data-track-wa]');
     form?.addEventListener('submit', (e) => {
       e.preventDefault();
       const val = form.querySelector('input')?.value.trim();
-      if (val && outId) outId.textContent = val.toUpperCase();
+      if (!val) return;
+      const clean = val.toUpperCase();
+      if (msg) {
+        msg.innerHTML = 'Tap <strong>Ask on WhatsApp</strong> below for a live update on order <strong>' + escapeHtml(clean) + '</strong>, or sign in to view your full order history.';
+      }
+      if (waLink) {
+        waLink.href = 'https://wa.me/' + (cfg.whatsappNumber || '919829230548') + '?text=' + encodeURIComponent('Hi Lens Master, please share a live status update for order ' + clean + '.');
+      }
     });
   });
 

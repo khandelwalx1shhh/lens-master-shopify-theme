@@ -8,7 +8,7 @@
             {%- if block.settings.logo != blank -%}
               <img src="{{ block.settings.logo | image_url: width: 260 }}" alt="{{ block.settings.name }} logo" loading="lazy">
             {%- elsif block.settings.logo_url != blank -%}
-              <img src="{{ block.settings.logo_url }}" alt="{{ block.settings.name }} logo" loading="lazy" onerror="this.style.display='none'">
+              <img src="{{ block.settings.logo_url }}" alt="{{ block.settings.name }} logo" loading="lazy" onerror="this.parentElement.style.display='none'">
             {%- endif -%}
           </span>
           <span class="lm-brand-name">{{ block.settings.name }}</span>

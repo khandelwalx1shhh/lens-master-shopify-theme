@@ -1,11 +1,14 @@
 <section class="lm-section" style="border-bottom:none;">
   <div class="lm-container lm-text-center" style="padding:48px 0;">
-    <span class="lm-eyebrow">Error 404</span>
-    <h1 class="lm-section-title">Page Not Found</h1>
-    <p style="font-size:14px;color:var(--lm-muted);margin:14px auto 28px;max-width:420px;">
-      The frame or page you were looking for may have moved. Explore our curated collections below.
+    <p class="lm-eyebrow">Lens Master</p>
+    <h1 class="lm-section-title" style="margin-top:12px;">We couldn't find that page</h1>
+    <p style="font-size:14px;color:var(--lm-muted);margin:14px auto 28px;max-width:420px;line-height:1.65;">
+      This page may have been moved or is no longer available. Explore our latest eyewear collections below.
     </p>
-    <a href="{{ routes.all_products_collection_url }}" class="lm-btn lm-btn-primary">Explore All Eyewear →</a>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+      <a href="{{ routes.root_url }}" class="lm-btn lm-btn-primary">Back to Home</a>
+      <a href="{{ routes.all_products_collection_url }}" class="lm-btn lm-btn-secondary">Explore Eyewear</a>
+    </div>
   </div>
 </section>
 
