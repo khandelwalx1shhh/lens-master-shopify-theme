@@ -447,7 +447,7 @@
   const lensModal = document.getElementById('lm-lens-modal');
   if (lensModal) {
     let currentStep = 1;
-    let selectedLens = { id: 'blue-light', name: 'Blue Light Filter (Computer)' };
+    let selectedLens = { id: 'blue-cut', name: 'Blue Cut (Computer)' };
     let rxMethod = 'later';
 
     const step1 = lensModal.querySelector('[data-lens-step="1"]');

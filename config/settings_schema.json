@@ -40,7 +40,7 @@
       { "type": "checkbox", "id": "enable_cart_drawer", "label": "Enable slide-out cart drawer", "default": true },
       { "type": "checkbox", "id": "enable_wishlist", "label": "Enable wishlist heart buttons", "default": true },
       { "type": "checkbox", "id": "enable_lens_selector", "label": "Enable Lens & Prescription Selector modal", "default": true },
-      { "type": "text", "id": "lens_blue_price", "label": "Blue Cut lens label", "default": "Included" },
+      { "type": "text", "id": "lens_blue_price", "label": "Blue Light Filter add-on label", "default": "₹600" },
       { "type": "text", "id": "lens_sv_price", "label": "Single Vision add-on label", "default": "₹999" },
       { "type": "text", "id": "lens_thin_price", "label": "Ultra-Thin Anti-Glare label", "default": "₹1,499" }
     ]

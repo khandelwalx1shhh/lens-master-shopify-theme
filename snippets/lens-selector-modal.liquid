@@ -23,15 +23,15 @@
             Each lens is digitally edged and verified to optical tolerance standards in our Jaipur lab.
           </p>
 
-          <div class="lm-lens-option" data-lens-opt="frame-only" data-lens-name="Frame Only (Demo Lens)">
+          <div class="lm-lens-option is-selected" data-lens-opt="blue-cut" data-lens-name="Blue Cut (Computer)">
             <div>
-              <strong style="font-size:14px;">Frame Only</strong>
-              <p style="font-size:12px;color:var(--lm-muted);margin:4px 0 0;">Standard demonstration lenses without prescription power.</p>
+              <strong style="font-size:14px;">Blue Cut (Computer)</strong>
+              <p style="font-size:12px;color:var(--lm-muted);margin:4px 0 0;">Everyday blue cut lenses for comfortable screen viewing.</p>
             </div>
             <strong style="font-size:13px;white-space:nowrap;">Included</strong>
           </div>
 
-          <div class="lm-lens-option is-selected" data-lens-opt="blue-light" data-lens-name="Blue Light Filter (Computer)">
+          <div class="lm-lens-option" data-lens-opt="blue-light" data-lens-name="Blue Light Filter (Computer)">
             <div>
               <div style="display:flex;align-items:center;gap:8px;">
                 <strong style="font-size:14px;">Blue Light Filter (Computer)</strong>
@@ -39,7 +39,7 @@
               </div>
               <p style="font-size:12px;color:var(--lm-muted);margin:4px 0 0;">Blocks 98% of harmful 420nm blue rays with anti-reflective coating.</p>
             </div>
-            <strong style="font-size:13px;white-space:nowrap;">{{ settings.lens_blue_price | default: 'Included' }}</strong>
+            <strong style="font-size:13px;white-space:nowrap;">+{{ settings.lens_blue_price | default: '₹600' }}</strong>
           </div>
 
           <div class="lm-lens-option" data-lens-opt="single-vision" data-lens-name="Single Vision Distance / Reading">
@@ -111,7 +111,7 @@
 
       <div class="lm-drawer-foot" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
         <div>
-          <span style="font-size:11px;color:var(--lm-muted);display:block;" data-lens-summary>Frame + Blue Light Filter</span>
+          <span style="font-size:11px;color:var(--lm-muted);display:block;" data-lens-summary>Frame + Blue Cut (Computer)</span>
           <strong class="lm-serif" style="font-size:18px;">{{ product.price | money }}</strong>
         </div>
         <div style="display:flex;gap:8px;">
