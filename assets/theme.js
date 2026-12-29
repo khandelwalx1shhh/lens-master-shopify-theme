@@ -458,6 +458,27 @@
     const btnNext = lensModal.querySelector('[data-lens-next]');
     const btnFinish = lensModal.querySelector('[data-lens-finish]');
     const summaryLabel = lensModal.querySelector('[data-lens-summary]');
+    const priceEl = lensModal.querySelector('[data-lens-price]');
+    const highPowerNote = lensModal.querySelector('[data-high-power-note]');
+    const basePriceCents = Number(priceEl?.dataset.basePrice || 0);
+
+    function isHighPower() {
+      const vals = ['od_sph', 'od_cyl', 'os_sph', 'os_cyl'].map((n) =>
+        Math.abs(parseFloat(lensModal.querySelector('[name="' + n + '"]')?.value || '0') || 0)
+      );
+      return vals.some((v) => v > 4.0);
+    }
+
+    function updatePowerPricing() {
+      const high = rxMethod === 'manual' && isHighPower();
+      if (highPowerNote) highPowerNote.classList.toggle('lm-hidden', !high);
+      if (priceEl && basePriceCents > 0) {
+        priceEl.textContent = formatMoney(basePriceCents + (high ? 20000 : 0));
+      }
+      if (summaryLabel) {
+        summaryLabel.textContent = 'Frame + ' + selectedLens.name + (high ? ' · Power above ±4.00 (+₹200)' : '');
+      }
+    }
 
     function syncStep() {
       const isFrameOnly = selectedLens.id === 'frame-only';
@@ -468,8 +489,12 @@
       if (btnBack) btnBack.classList.toggle('lm-hidden', currentStep === 1);
       if (btnNext) btnNext.classList.toggle('lm-hidden', currentStep !== 1 || isFrameOnly);
       if (btnFinish) btnFinish.classList.toggle('lm-hidden', currentStep === 1 && !isFrameOnly);
-      if (summaryLabel) summaryLabel.textContent = 'Frame + ' + selectedLens.name;
+      updatePowerPricing();
     }
+
+    ['od_sph', 'od_cyl', 'os_sph', 'os_cyl'].forEach((n) => {
+      lensModal.querySelector('[name="' + n + '"]')?.addEventListener('change', updatePowerPricing);
+    });
 
     document.querySelectorAll('[data-open-lens-modal]').forEach((b) =>
       b.addEventListener('click', () => {
@@ -503,6 +528,7 @@
         lensModal.querySelectorAll('[data-rx-panel]').forEach((p) => {
           p.classList.toggle('lm-hidden', p.dataset.rxPanel !== rxMethod);
         });
+        updatePowerPricing();
       });
     });
 
@@ -529,6 +555,11 @@
           props['Right Eye (OD)'] = 'SPH ' + odSph + ' / CYL ' + odCyl + ' / AXIS ' + odAxis;
           props['Left Eye (OS)'] = 'SPH ' + osSph + ' / CYL ' + osCyl + ' / AXIS ' + osAxis;
           props['PD (mm)'] = pd;
+          if (isHighPower()) {
+            props['Power Tier'] = 'Above ±4.00 (+₹200 — 1 @ ₹1,049 / 2 @ ₹1,599)';
+          } else {
+            props['Power Tier'] = 'Up to ±4.00 (1 @ ₹849 / 2 @ ₹1,199)';
+          }
         } else if (rxMethod === 'upload') {
           const note = lensModal.querySelector('[name="rx_whatsapp_note"]')?.value || '';
           props['Prescription'] = 'Send Slip on WhatsApp (' + (note || 'Pending') + ')';
