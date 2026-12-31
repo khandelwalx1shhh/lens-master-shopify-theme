@@ -639,7 +639,10 @@
       const axis = lensModal.querySelector('[name="' + prefix + '_axis"]');
       if (sph) sph.value = m[1];
       if (cyl) cyl.value = m[2];
-      if (axis) axis.value = m[3];
+      if (axis) {
+        axis.value = m[3];
+        axis.dataset.lastValid = m[3];
+      }
     }
 
     copyBagBtn?.addEventListener('click', () => {
@@ -697,31 +700,36 @@
       lensModal.querySelector('[name="' + n + '"]')?.addEventListener('change', updatePowerPricing);
     });
 
-    // Strictly restrict AXIS values to integers between 0 and 180
-    function clampAxisInput(el) {
-      if (!el) return;
-      const raw = el.value.trim();
-      if (raw === '') return;
-      let num = parseInt(raw, 10);
-      if (isNaN(num) || num < 0) num = 0;
-      if (num > 180) {
-        num = 180;
-        showToast('AXIS must be between 0 and 180.');
-      }
-      el.value = String(num);
+    // Strictly restrict AXIS values to integers between 0 and 180 (reject invalid input, do not auto-clamp to 180)
+    function isValidAxis(raw) {
+      if (raw === '') return true;
+      if (!/^\d+$/.test(raw)) return false;
+      const num = parseInt(raw, 10);
+      return num >= 0 && num <= 180;
     }
     ['od_axis', 'os_axis'].forEach((n) => {
       const el = lensModal.querySelector('[name="' + n + '"]');
       if (!el) return;
+      el.dataset.lastValid = el.value || '0';
       el.addEventListener('keydown', (e) => {
         if (e.key === '-' || e.key === '+' || e.key === '.' || e.key === 'e' || e.key === 'E') {
           e.preventDefault();
         }
       });
-      el.addEventListener('input', () => clampAxisInput(el));
+      el.addEventListener('input', () => {
+        const raw = el.value.trim();
+        if (isValidAxis(raw)) {
+          el.dataset.lastValid = raw;
+        } else {
+          el.value = el.dataset.lastValid || '0';
+          showToast('Please enter an AXIS value between 0 and 180.');
+        }
+      });
       el.addEventListener('blur', () => {
-        if (el.value.trim() === '') el.value = '0';
-        else clampAxisInput(el);
+        if (el.value.trim() === '') {
+          el.value = '0';
+          el.dataset.lastValid = '0';
+        }
       });
     });
 
@@ -787,12 +795,10 @@
           const osSph = lensModal.querySelector('[name="os_sph"]')?.value || '0.00';
           const osCyl = lensModal.querySelector('[name="os_cyl"]')?.value || '0.00';
           const osAxisEl = lensModal.querySelector('[name="os_axis"]');
-          clampAxisInput(odAxisEl);
-          clampAxisInput(osAxisEl);
           const odAxis = odAxisEl?.value.trim() || '0';
           const osAxis = osAxisEl?.value.trim() || '0';
-          if (Number(odAxis) < 0 || Number(odAxis) > 180 || Number(osAxis) < 0 || Number(osAxis) > 180) {
-            showToast('AXIS must be between 0 and 180.');
+          if (!isValidAxis(odAxis) || !isValidAxis(osAxis)) {
+            showToast('Please enter an AXIS value between 0 and 180.');
             return;
           }
           const pd = lensModal.querySelector('[name="rx_pd"]')?.value || '63';
