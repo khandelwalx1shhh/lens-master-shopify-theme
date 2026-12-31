@@ -697,6 +697,34 @@
       lensModal.querySelector('[name="' + n + '"]')?.addEventListener('change', updatePowerPricing);
     });
 
+    // Strictly restrict AXIS values to integers between 0 and 180
+    function clampAxisInput(el) {
+      if (!el) return;
+      const raw = el.value.trim();
+      if (raw === '') return;
+      let num = parseInt(raw, 10);
+      if (isNaN(num) || num < 0) num = 0;
+      if (num > 180) {
+        num = 180;
+        showToast('AXIS must be between 0 and 180.');
+      }
+      el.value = String(num);
+    }
+    ['od_axis', 'os_axis'].forEach((n) => {
+      const el = lensModal.querySelector('[name="' + n + '"]');
+      if (!el) return;
+      el.addEventListener('keydown', (e) => {
+        if (e.key === '-' || e.key === '+' || e.key === '.' || e.key === 'e' || e.key === 'E') {
+          e.preventDefault();
+        }
+      });
+      el.addEventListener('input', () => clampAxisInput(el));
+      el.addEventListener('blur', () => {
+        if (el.value.trim() === '') el.value = '0';
+        else clampAxisInput(el);
+      });
+    });
+
     document.querySelectorAll('[data-open-lens-modal]').forEach((b) =>
       b.addEventListener('click', () => {
         isPromoMode = b.dataset.isPromo === 'true';
@@ -755,10 +783,18 @@
         } else if (rxMethod === 'manual') {
           const odSph = lensModal.querySelector('[name="od_sph"]')?.value || '0.00';
           const odCyl = lensModal.querySelector('[name="od_cyl"]')?.value || '0.00';
-          const odAxis = lensModal.querySelector('[name="od_axis"]')?.value || '0';
+          const odAxisEl = lensModal.querySelector('[name="od_axis"]');
           const osSph = lensModal.querySelector('[name="os_sph"]')?.value || '0.00';
           const osCyl = lensModal.querySelector('[name="os_cyl"]')?.value || '0.00';
-          const osAxis = lensModal.querySelector('[name="os_axis"]')?.value || '0';
+          const osAxisEl = lensModal.querySelector('[name="os_axis"]');
+          clampAxisInput(odAxisEl);
+          clampAxisInput(osAxisEl);
+          const odAxis = odAxisEl?.value.trim() || '0';
+          const osAxis = osAxisEl?.value.trim() || '0';
+          if (Number(odAxis) < 0 || Number(odAxis) > 180 || Number(osAxis) < 0 || Number(osAxis) > 180) {
+            showToast('AXIS must be between 0 and 180.');
+            return;
+          }
           const pd = lensModal.querySelector('[name="rx_pd"]')?.value || '63';
           props['Right Eye (OD)'] = 'SPH ' + odSph + ' / CYL ' + odCyl + ' / AXIS ' + odAxis;
           props['Left Eye (OS)'] = 'SPH ' + osSph + ' / CYL ' + osCyl + ' / AXIS ' + osAxis;
