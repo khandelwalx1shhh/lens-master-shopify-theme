@@ -32,9 +32,7 @@
       <p style="font-size:11px;color:var(--lm-muted);margin:0 0 14px;">Taxes &amp; custom lens options confirmed at checkout. UPI, Cards &amp; COD accepted.</p>
       <div style="display:flex;flex-direction:column;gap:8px;">
         <a href="{{ routes.cart_url }}" class="lm-btn lm-btn-secondary" style="width:100%;">View Full Bag</a>
-        <form action="{{ routes.cart_url }}" method="post">
-          <button type="submit" name="checkout" class="lm-btn lm-btn-primary" style="width:100%;">Proceed to Checkout →</button>
-        </form>
+        <a href="/checkout" class="lm-btn lm-btn-primary" style="width:100%;" data-checkout-btn>Proceed to Checkout →</a>
       </div>
     </div>
   </aside>
