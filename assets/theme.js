@@ -341,6 +341,7 @@
     // Bundle pricing math on ₹849 / ₹850 glasses:
     // Standard (SPH <= ±4.00 & CYL <= ±2.00): 1 @ ₹849, 2 @ ₹1,199
     // High Power (SPH > ±4.00 or CYL > ±2.00): 1 @ ₹1,050, 2 @ ₹1,599
+    // IMPORTANT: Offer ONLY applies when both glasses have the SAME power!
     function isPromoFrame(item) {
       const p = Number(item.original_price);
       return p >= 84000 && p <= 86000;
@@ -349,30 +350,65 @@
       const tier = (item.properties && item.properties['Power Tier']) || '';
       return tier.indexOf('High Power') === 0 || tier.indexOf('Above') === 0;
     }
+    function getPowerSignature(item) {
+      const props = item.properties || {};
+      const od = props['Right Eye (OD)'] || '';
+      const os = props['Left Eye (OS)'] || '';
+      const pd = props['PD (mm)'] || '';
+      if (od || os) return (od + '|' + os + '|' + pd).trim();
+      return ''; // Pending WhatsApp / Send later — grouped as same pending tier
+    }
 
-    let stdQty = 0;
-    let hpQty = 0;
-    let stdRawCents = 0;
-    let hpRawCents = 0;
+    // Group promo units by power signature so only MATCHING powers pair up
+    const promoUnits = [];
     items.forEach((item) => {
       if (!isPromoFrame(item)) return;
       const q = Number(item.quantity);
-      if (isHighPowerItem(item)) { hpQty += q; hpRawCents += Number(item.original_line_price); }
-      else { stdQty += q; stdRawCents += Number(item.original_line_price); }
+      const hp = isHighPowerItem(item);
+      const sig = getPowerSignature(item);
+      for (let i = 0; i < q; i++) {
+        promoUnits.push({ hp, sig, price: Number(item.original_price) });
+      }
     });
 
-    const stdPairs = Math.floor(stdQty / 2);
-    const stdRem = stdQty % 2;
-    const stdTargetCents = (stdPairs * 119900) + (stdRem * (stdRawCents > 0 ? Math.round(stdRawCents / stdQty) : 84900));
+    const sigGroups = {};
+    promoUnits.forEach((u) => {
+      const key = (u.hp ? 'HP:' : 'STD:') + (u.sig || 'PENDING');
+      if (!sigGroups[key]) sigGroups[key] = [];
+      sigGroups[key].push(u);
+    });
 
-    const hpPairs = Math.floor(hpQty / 2);
-    const hpRem = hpQty % 2;
-    const hpTargetCents = (hpPairs * 159900) + (hpRem * 105000);
+    let stdPairs = 0;
+    let hpPairs = 0;
+    let stdQty = 0;
+    let hpQty = 0;
+    let stdRawCents = 0;
+    let promoTotalCents = 0;
+    let distinctManualSigs = new Set();
 
+    Object.entries(sigGroups).forEach(([key, group]) => {
+      const isHp = key.startsWith('HP:');
+      const sig = key.replace(/^(HP|STD):/, '');
+      if (sig !== 'PENDING') distinctManualSigs.add(sig);
+
+      const pairs = Math.floor(group.length / 2);
+      const rem = group.length % 2;
+      if (isHp) {
+        hpQty += group.length;
+        hpPairs += pairs;
+        promoTotalCents += (pairs * 159900) + (rem * 105000);
+      } else {
+        stdQty += group.length;
+        stdPairs += pairs;
+        stdRawCents += group.reduce((s, u) => s + u.price, 0);
+        const remPrice = rem > 0 ? group[group.length - 1].price : 84900;
+        promoTotalCents += (pairs * 119900) + (rem * remPrice);
+      }
+    });
+
+    const hasPowerMismatch = promoUnits.length >= 2 && distinctManualSigs.size > 1 && (stdPairs + hpPairs) === 0;
     const otherCents = items.reduce((sum, item) => sum + (isPromoFrame(item) ? 0 : Number(item.final_line_price)), 0);
-    const promoTotalCents = stdTargetCents + hpTargetCents;
-    const promoRawCents = stdRawCents + hpRawCents;
-    const effectiveTotal = (stdQty + hpQty) > 0 ? Math.max(0, promoTotalCents + otherCents) : total;
+    const effectiveTotal = promoUnits.length > 0 ? Math.max(0, promoTotalCents + otherCents) : total;
     const bundleSavingsCents = Math.max(0, (stdRawCents + (hpQty * 105000)) - promoTotalCents);
     const totalPairs = stdPairs + hpPairs;
 
@@ -389,26 +425,32 @@
       }
     }
     if (bundleBanner) {
-      if (hpQty > 0 && hpQty % 2 === 1) {
+      if (hasPowerMismatch) {
+        bundleBanner.classList.remove('lm-hidden');
+        bundleBanner.style.background = '#fef2f2';
+        bundleBanner.style.border = '1px solid #fecaca';
+        bundleBanner.style.color = '#991b1b';
+        bundleBanner.innerHTML = '<strong>Different powers detected:</strong> Offer only applies when both glasses have the <strong>same power</strong>.';
+      } else if (hpQty > 0 && hpQty % 2 === 1 && totalPairs === 0) {
         bundleBanner.classList.remove('lm-hidden');
         bundleBanner.style.background = '#fefce8';
         bundleBanner.style.border = '1px solid #fde68a';
         bundleBanner.style.color = '#854d0e';
-        bundleBanner.innerHTML = 'High-power rate applied (<strong>₹1,050</strong>). Add <strong>1 more</strong> to get <strong>2 @ ₹1,599</strong> (Save ₹501)!';
-      } else if (stdQty > 0 && stdQty % 2 === 1) {
+        bundleBanner.innerHTML = 'High-power rate applied (<strong>₹1,050</strong>). Add <strong>1 more frame with the same power</strong> for <strong>2 @ ₹1,599</strong>!';
+      } else if (stdQty > 0 && stdQty % 2 === 1 && totalPairs === 0) {
         bundleBanner.classList.remove('lm-hidden');
         bundleBanner.style.background = '#fefce8';
         bundleBanner.style.border = '1px solid #fde68a';
         bundleBanner.style.color = '#854d0e';
-        bundleBanner.innerHTML = 'Add <strong>1 more ₹849/₹850 frame</strong> (same or different!) to get <strong>2 @ ₹1,199</strong>! <a href="/collections/all" style="text-decoration:underline;font-weight:700;color:#854d0e;display:inline-block;margin-left:4px;">Pick 2nd frame →</a>';
+        bundleBanner.innerHTML = 'Add <strong>1 more ₹849/₹850 frame with the same power</strong> to get <strong>2 @ ₹1,199</strong>! <a href="/collections/all" style="text-decoration:underline;font-weight:700;color:#854d0e;display:inline-block;margin-left:4px;">Browse frames →</a>';
       } else if (totalPairs > 0) {
         bundleBanner.classList.remove('lm-hidden');
         bundleBanner.style.background = '#ecfdf5';
         bundleBanner.style.border = '1px solid #a7f3d0';
         bundleBanner.style.color = '#065f46';
         bundleBanner.innerHTML = hpPairs > 0 && stdPairs === 0
-          ? '✓ High-power bundle unlocked: <strong>' + (hpPairs * 2) + ' glasses @ ' + formatMoney(hpPairs * 159900) + '</strong>!'
-          : '✓ Bundle unlocked: <strong>' + (totalPairs * 2) + ' glasses</strong> (You save ' + formatMoney(bundleSavingsCents) + '!)';
+          ? '✓ High-power bundle unlocked: <strong>' + (hpPairs * 2) + ' glasses @ ' + formatMoney(hpPairs * 159900) + '</strong> (Same power)!'
+          : '✓ Bundle unlocked: <strong>' + (totalPairs * 2) + ' glasses</strong> — Save ' + formatMoney(bundleSavingsCents) + ' (Same power)!';
       } else {
         bundleBanner.classList.add('lm-hidden');
       }
@@ -545,146 +587,14 @@
     });
   });
 
-  /* ---------- INLINE PROMO FORM (₹849 / ₹850 GLASSES — BLUE CUT INCLUDED + MIX & MATCH) ---------- */
-  document.querySelectorAll('[data-lm-promo-form]').forEach((promoWrap) => {
-    let bundleQty = 1;
-    let inlineRx = 'manual';
-    let secondVariantId = null;
-
-    const qtyBtns = promoWrap.querySelectorAll('[data-bundle-qty]');
-    const samePowerNote = promoWrap.querySelector('[data-same-power-note]');
-    const secondPicker = promoWrap.querySelector('[data-second-frame-picker]');
-    const secondBtns = promoWrap.querySelectorAll('[data-second-variant]');
-    const secondSelectedName = promoWrap.querySelector('[data-second-selected-name]');
-    const price1El = promoWrap.querySelector('[data-bundle-price-1]');
-    const price2El = promoWrap.querySelector('[data-bundle-price-2]');
-    const saveBadge = promoWrap.querySelector('[data-bundle-save-badge]');
-    const hpNote = promoWrap.querySelector('[data-inline-high-power-note]');
-    const addBtn = promoWrap.querySelector('[data-inline-add-btn]');
-
-    const formEl = promoWrap.closest('form') || document.querySelector('[data-lm-product-form]');
-    const primaryDefaultId = formEl?.querySelector('[name="id"]')?.value || '';
-    secondVariantId = primaryDefaultId;
-
-    secondBtns.forEach((sb) => {
-      sb.addEventListener('click', () => {
-        secondVariantId = sb.dataset.secondVariant;
-        secondBtns.forEach((x) => { x.style.border = '1px solid var(--lm-border)'; });
-        sb.style.border = '2px solid var(--lm-obsidian)';
-        if (secondSelectedName) secondSelectedName.textContent = sb.dataset.secondTitle || 'Selected Frame';
-      });
-    });
-
-    function isInlineHP() {
-      const odSph = Math.abs(parseFloat(promoWrap.querySelector('[name="inline_od_sph"]')?.value || '0') || 0);
-      const osSph = Math.abs(parseFloat(promoWrap.querySelector('[name="inline_os_sph"]')?.value || '0') || 0);
-      const odCyl = Math.abs(parseFloat(promoWrap.querySelector('[name="inline_od_cyl"]')?.value || '0') || 0);
-      const osCyl = Math.abs(parseFloat(promoWrap.querySelector('[name="inline_os_cyl"]')?.value || '0') || 0);
-      return odSph > 4.0 || osSph > 4.0 || odCyl > 2.0 || osCyl > 2.0;
-    }
-
-    function syncInline() {
-      const hp = inlineRx === 'manual' && isInlineHP();
-      const baseCents = Number(promoWrap.dataset.basePrice || 84900);
-      const single = hp ? 105000 : baseCents;
-      const pair = hp ? 159900 : 119900;
-      const save = Math.max(0, (single * 2) - pair);
-
-      if (price1El) price1El.textContent = formatMoney(single);
-      if (price2El) price2El.textContent = formatMoney(pair);
-      if (saveBadge) saveBadge.textContent = 'Save ' + formatMoney(save);
-      if (hpNote) hpNote.classList.toggle('lm-hidden', !hp);
-      if (samePowerNote) samePowerNote.classList.toggle('lm-hidden', bundleQty !== 2);
-      if (secondPicker) secondPicker.classList.toggle('lm-hidden', bundleQty !== 2);
-
-      qtyBtns.forEach((b) => {
-        const active = Number(b.dataset.bundleQty) === bundleQty;
-        b.style.border = active ? '2px solid var(--lm-obsidian)' : '1.5px solid var(--lm-border)';
-      });
-
-      if (addBtn) {
-        addBtn.textContent = bundleQty === 2
-          ? 'Add Both Glasses to Bag — ' + formatMoney(pair)
-          : 'Add 1 Pair to Bag — ' + formatMoney(single);
-      }
-    }
-
-    qtyBtns.forEach((b) =>
-      b.addEventListener('click', () => {
-        bundleQty = Number(b.dataset.bundleQty) || 1;
-        syncInline();
-      })
-    );
-
-    promoWrap.querySelectorAll('[data-inline-rx-tab]').forEach((tab) => {
-      tab.addEventListener('click', () => {
-        inlineRx = tab.dataset.inlineRxTab;
-        promoWrap.querySelectorAll('[data-inline-rx-tab]').forEach((t) => t.classList.remove('is-active'));
-        tab.classList.add('is-active');
-        promoWrap.querySelectorAll('[data-inline-rx-panel]').forEach((p) => {
-          p.classList.toggle('lm-hidden', p.dataset.inlineRxPanel !== inlineRx);
-        });
-        syncInline();
-      });
-    });
-
-    ['inline_od_sph', 'inline_od_cyl', 'inline_os_sph', 'inline_os_cyl'].forEach((n) => {
-      promoWrap.querySelector('[name="' + n + '"]')?.addEventListener('change', syncInline);
-    });
-
-    addBtn?.addEventListener('click', async () => {
-      const variantId = formEl?.querySelector('[name="id"]')?.value;
-      if (!variantId) return;
-
-      const props = { 'Lens Package': 'Blue Cut (Included)' };
-      if (bundleQty === 2) {
-        props['Bundle Power'] = 'Same power for both glasses';
-      }
-
-      if (inlineRx === 'manual') {
-        const odSph = promoWrap.querySelector('[name="inline_od_sph"]')?.value || '0.00';
-        const odCyl = promoWrap.querySelector('[name="inline_od_cyl"]')?.value || '0.00';
-        const odAxis = promoWrap.querySelector('[name="inline_od_axis"]')?.value || '0';
-        const osSph = promoWrap.querySelector('[name="inline_os_sph"]')?.value || '0.00';
-        const osCyl = promoWrap.querySelector('[name="inline_os_cyl"]')?.value || '0.00';
-        const osAxis = promoWrap.querySelector('[name="inline_os_axis"]')?.value || '0';
-        const pd = promoWrap.querySelector('[name="inline_rx_pd"]')?.value || '63';
-        props['Right Eye (OD)'] = 'SPH ' + odSph + ' / CYL ' + odCyl + ' / AXIS ' + odAxis;
-        props['Left Eye (OS)'] = 'SPH ' + osSph + ' / CYL ' + osCyl + ' / AXIS ' + osAxis;
-        props['PD (mm)'] = pd;
-        props['Power Tier'] = isInlineHP()
-          ? 'High Power (SPH > ±4.00 or CYL > ±2.00 — 1 @ ₹1,050 / 2 @ ₹1,599)'
-          : 'Standard (≤ ±4.00 SPH & ≤ ±2.00 CYL — 1 @ ₹849 / 2 @ ₹1,199)';
-      } else if (inlineRx === 'upload') {
-        const wa = promoWrap.querySelector('[name="inline_rx_whatsapp"]')?.value || 'Pending';
-        props['Prescription'] = 'WhatsApp Slip (' + wa + ')';
-      } else {
-        props['Prescription'] = 'Will share via WhatsApp / Email';
-      }
-
-      addBtn.disabled = true;
-      if (bundleQty === 2 && secondVariantId && String(secondVariantId) !== String(variantId)) {
-        await addToCart({
-          items: [
-            { id: Number(variantId), quantity: 1, properties: props },
-            { id: Number(secondVariantId), quantity: 1, properties: props }
-          ]
-        });
-      } else {
-        await addToCart({ id: Number(variantId), quantity: bundleQty, properties: props });
-      }
-      addBtn.disabled = false;
-    });
-
-    syncInline();
-  });
-
   /* ---------- LENS & PRESCRIPTION SELECTOR MODAL ---------- */
   const lensModal = document.getElementById('lm-lens-modal');
   if (lensModal) {
     let currentStep = 1;
+    let isPromoMode = false;
     let selectedLens = { id: 'blue-cut', name: 'Blue Cut (Computer)' };
     let rxMethod = 'manual';
+    let lastBagRx = null;
 
     const step1 = lensModal.querySelector('[data-lens-step="1"]');
     const step2 = lensModal.querySelector('[data-lens-step="2"]');
@@ -696,7 +606,51 @@
     const summaryLabel = lensModal.querySelector('[data-lens-summary]');
     const priceEl = lensModal.querySelector('[data-lens-price]');
     const highPowerNote = lensModal.querySelector('[data-high-power-note]');
+    const promoBlueBadge = lensModal.querySelector('[data-promo-blue-badge]');
+    const copyBagWrap = lensModal.querySelector('[data-copy-bag-rx-wrap]');
+    const copyBagBtn = lensModal.querySelector('[data-copy-bag-rx]');
     const basePriceCents = Number(priceEl?.dataset.basePrice || 0);
+
+    async function checkBagRx() {
+      try {
+        const res = await fetch(cfg.routes.cartJson, { headers: { Accept: 'application/json' } });
+        if (!res.ok) return;
+        const cart = await res.json();
+        const rxItem = (cart.items || []).find((it) => it.properties && it.properties['Right Eye (OD)'] && it.properties['Left Eye (OS)']);
+        if (rxItem) {
+          lastBagRx = {
+            od: rxItem.properties['Right Eye (OD)'],
+            os: rxItem.properties['Left Eye (OS)'],
+            pd: rxItem.properties['PD (mm)'] || '63'
+          };
+          copyBagWrap?.classList.remove('lm-hidden');
+        } else {
+          lastBagRx = null;
+          copyBagWrap?.classList.add('lm-hidden');
+        }
+      } catch (_) { /* silent */ }
+    }
+
+    function applyEyeString(prefix, str) {
+      const m = String(str || '').match(/SPH\s+([+\-\d.]+)\s*\/\s*CYL\s+([+\-\d.]+)\s*\/\s*AXIS\s+(\d+)/i);
+      if (!m) return;
+      const sph = lensModal.querySelector('[name="' + prefix + '_sph"]');
+      const cyl = lensModal.querySelector('[name="' + prefix + '_cyl"]');
+      const axis = lensModal.querySelector('[name="' + prefix + '_axis"]');
+      if (sph) sph.value = m[1];
+      if (cyl) cyl.value = m[2];
+      if (axis) axis.value = m[3];
+    }
+
+    copyBagBtn?.addEventListener('click', () => {
+      if (!lastBagRx) return;
+      applyEyeString('od', lastBagRx.od);
+      applyEyeString('os', lastBagRx.os);
+      const pd = lensModal.querySelector('[name="rx_pd"]');
+      if (pd) pd.value = lastBagRx.pd;
+      updatePowerPricing();
+      showToast('Copied same power from your bag!');
+    });
 
     function isHighPower() {
       const odSph = Math.abs(parseFloat(lensModal.querySelector('[name="od_sph"]')?.value || '0') || 0);
@@ -710,7 +664,7 @@
       const high = rxMethod === 'manual' && isHighPower();
       if (highPowerNote) highPowerNote.classList.toggle('lm-hidden', !high);
       if (priceEl && basePriceCents > 0) {
-        const isPromoBase = basePriceCents === 84900 || basePriceCents === 85000;
+        const isPromoBase = basePriceCents >= 84000 && basePriceCents <= 86000;
         const displayCents = high ? (isPromoBase ? 105000 : basePriceCents + 20000) : basePriceCents;
         priceEl.textContent = formatMoney(displayCents);
       }
@@ -720,14 +674,22 @@
     }
 
     function syncStep() {
-      const isFrameOnly = selectedLens.id === 'frame-only';
-      if (step1) step1.classList.toggle('lm-hidden', currentStep !== 1);
-      if (step2) step2.classList.toggle('lm-hidden', currentStep !== 2);
-      if (stepLabel) stepLabel.textContent = 'Custom Optical Lab • Step ' + currentStep + ' of ' + (isFrameOnly ? 1 : 2);
-      if (titleEl) titleEl.textContent = currentStep === 1 ? 'Select Your Precision Lenses' : 'Prescription Power Verification';
-      if (btnBack) btnBack.classList.toggle('lm-hidden', currentStep === 1);
-      if (btnNext) btnNext.classList.toggle('lm-hidden', currentStep !== 1 || isFrameOnly);
-      if (btnFinish) btnFinish.classList.toggle('lm-hidden', currentStep === 1 && !isFrameOnly);
+      if (step1) step1.classList.toggle('lm-hidden', isPromoMode || currentStep !== 1);
+      if (step2) step2.classList.toggle('lm-hidden', !isPromoMode && currentStep !== 2);
+      if (promoBlueBadge) promoBlueBadge.classList.toggle('lm-hidden', !isPromoMode);
+      if (stepLabel) {
+        stepLabel.textContent = isPromoMode
+          ? 'Blue Cut Lens Included • Enter Power'
+          : 'Custom Optical Lab • Step ' + currentStep + ' of 2';
+      }
+      if (titleEl) {
+        titleEl.textContent = (isPromoMode || currentStep === 2)
+          ? 'Enter Your Prescription Power'
+          : 'Select Your Precision Lenses';
+      }
+      if (btnBack) btnBack.classList.toggle('lm-hidden', isPromoMode || currentStep === 1);
+      if (btnNext) btnNext.classList.toggle('lm-hidden', isPromoMode || currentStep !== 1);
+      if (btnFinish) btnFinish.classList.toggle('lm-hidden', !isPromoMode && currentStep === 1);
       updatePowerPricing();
     }
 
@@ -737,10 +699,17 @@
 
     document.querySelectorAll('[data-open-lens-modal]').forEach((b) =>
       b.addEventListener('click', () => {
-        currentStep = 1;
+        isPromoMode = b.dataset.isPromo === 'true';
+        if (isPromoMode) {
+          selectedLens = { id: 'blue-cut', name: 'Blue Cut (Included)' };
+          currentStep = 2;
+        } else {
+          currentStep = 1;
+        }
         lensModal.classList.add('is-open');
         document.body.style.overflow = 'hidden';
         syncStep();
+        checkBagRx();
       })
     );
     lensModal.querySelectorAll('[data-close-lens-modal]').forEach((b) =>

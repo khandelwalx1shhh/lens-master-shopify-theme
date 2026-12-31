@@ -82,18 +82,30 @@
             {%- assign is_promo_849 = true -%}
           {%- endif -%}
 
-          {%- if is_promo_849 -%}
-            {% render 'promo-849-inline-form', product: product, current_variant: current_variant %}
-          {%- else -%}
-            <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px;">
-              <button type="button" class="lm-btn lm-btn-primary" style="width:100%;padding:16px;" data-open-lens-modal>
-                Enter Power &amp; Select Lenses →
-              </button>
-              <button type="submit" class="lm-btn lm-btn-secondary" style="width:100%;padding:15px;" data-pdp-submit {% unless current_variant.available %}disabled{% endunless %}>
-                {%- if current_variant.available -%}Add Frame Only to Bag{%- else -%}Sold Out{%- endif -%}
-              </button>
-            </div>
-          {%- endif -%}
+          <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:22px;">
+            <button
+              type="button"
+              class="lm-btn lm-btn-primary"
+              style="width:100%;padding:16px;font-size:15px;"
+              data-open-lens-modal
+              data-is-promo="{% if is_promo_849 %}true{% else %}false{% endif %}"
+              {% unless current_variant.available %}disabled{% endunless %}
+            >
+              {%- if current_variant.available -%}Add to Cart{%- else -%}Sold Out{%- endif -%}
+            </button>
+
+            {%- if is_promo_849 -%}
+              <div style="padding:12px 14px;border-radius:12px;background:var(--lm-surface);border:1px solid var(--lm-border);font-size:12px;line-height:1.55;color:var(--lm-obsidian);">
+                <strong style="color:#065f46;">✓ Blue Cut Lenses Included by Default</strong><br>
+                <span style="color:var(--lm-muted);">1 Pair @ <strong>₹849</strong> · 2 Pairs @ <strong>₹1,199</strong> · Power above ±4.00 SPH or ±2.00 CYL: 1 @ ₹1,050 (2 @ ₹1,599)</span><br>
+                <strong style="font-size:11px;">Note: Bundle offer is only applicable when both glasses have the same power.</strong>
+              </div>
+            {%- else -%}
+              <div style="padding:10px 14px;border-radius:12px;background:var(--lm-surface);border:1px solid var(--lm-border);font-size:11px;color:var(--lm-muted);">
+                <strong>Note:</strong> Bundle offer is only applicable when both glasses have the same power.
+              </div>
+            {%- endif -%}
+          </div>
         {% endform %}
 
         <div class="lm-panel" style="padding:18px;font-size:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
