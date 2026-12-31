@@ -563,31 +563,44 @@ button { cursor: pointer; }
   font-size: 9px; background: rgba(0,0,0,0.68); color: #fff;
 }
 .lm-card-body {
-  padding: 14px; display: flex; flex-direction: column; flex: 1; justify-content: space-between;
+  padding: 12px; display: flex; flex-direction: column; flex: 1; justify-content: space-between;
 }
+@media (min-width: 640px) { .lm-card-body { padding: 14px; } }
 .lm-card-meta {
   display: flex; justify-content: space-between; font-size: 10px; text-transform: uppercase;
   letter-spacing: 0.08em; color: var(--lm-muted); margin-bottom: 4px;
 }
 .lm-card-rating { font-weight: 600; color: var(--lm-obsidian); }
 .lm-card-title {
-  font-size: 14px; font-weight: 500; color: var(--lm-obsidian);
+  font-size: 13px; font-weight: 500; color: var(--lm-obsidian);
   display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
 }
+@media (min-width: 640px) { .lm-card-title { font-size: 14px; } }
 .lm-card-sub {
-  font-size: 12px; color: var(--lm-muted); margin: 2px 0 0;
+  font-size: 11px; color: var(--lm-muted); margin: 2px 0 0;
   display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
 }
+@media (min-width: 640px) { .lm-card-sub { font-size: 12px; } }
 .lm-card-foot {
-  margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--lm-border);
-  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--lm-border);
+  display: flex; flex-direction: column; align-items: stretch; gap: 8px;
 }
-.lm-price { font-size: 15px; font-weight: 600; color: var(--lm-obsidian); }
-.lm-compare { font-size: 11px; color: var(--lm-muted); text-decoration: line-through; margin-left: 4px; }
+@media (min-width: 640px) {
+  .lm-card-foot {
+    margin-top: 12px; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px;
+  }
+}
+.lm-price { font-size: 14px; font-weight: 600; color: var(--lm-obsidian); white-space: nowrap; }
+@media (min-width: 640px) { .lm-price { font-size: 15px; } }
+.lm-compare { font-size: 11px; color: var(--lm-muted); text-decoration: line-through; margin-left: 4px; white-space: nowrap; }
 .lm-card-add {
-  padding: 6px 12px; border-radius: 999px; border: 1px solid var(--lm-border);
-  background: #fff; color: var(--lm-obsidian); font-size: 11px; font-weight: 500;
+  padding: 9px 14px; border-radius: 999px; border: 1px solid var(--lm-border);
+  background: #fff; color: var(--lm-obsidian); font-size: 12px; font-weight: 600;
+  text-align: center; white-space: nowrap; width: 100%; display: block;
   transition: all 0.2s;
+}
+@media (min-width: 640px) {
+  .lm-card-add { width: auto; padding: 7px 14px; font-size: 11px; display: inline-flex; align-items: center; justify-content: center; }
 }
 .lm-card-add:hover { background: var(--lm-obsidian); color: #fff; border-color: var(--lm-obsidian); }
 
