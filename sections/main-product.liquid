@@ -75,7 +75,10 @@
           {%- endunless -%}
 
           {%- assign is_promo_849 = false -%}
-          {%- if current_variant.price == 84900 or current_variant.price == 85000 -%}
+          {%- assign p_tags_down = product.tags | join: ',' | downcase -%}
+          {%- if current_variant.price >= 84000 and current_variant.price <= 86000 -%}
+            {%- assign is_promo_849 = true -%}
+          {%- elsif p_tags_down contains 'blue-cut' or p_tags_down contains '849' or p_tags_down contains 'bundle-849' -%}
             {%- assign is_promo_849 = true -%}
           {%- endif -%}
 
@@ -83,12 +86,10 @@
             {% render 'promo-849-inline-form', product: product, current_variant: current_variant %}
           {%- else -%}
             <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px;">
-              {%- if settings.enable_lens_selector -%}
-                <button type="button" class="lm-btn lm-btn-primary" style="width:100%;padding:16px;" data-open-lens-modal>
-                  Select Lenses &amp; Prescription Power →
-                </button>
-              {%- endif -%}
-              <button type="submit" class="lm-btn {% if settings.enable_lens_selector %}lm-btn-secondary{% else %}lm-btn-primary{% endif %}" style="width:100%;padding:15px;" data-pdp-submit {% unless current_variant.available %}disabled{% endunless %}>
+              <button type="button" class="lm-btn lm-btn-primary" style="width:100%;padding:16px;" data-open-lens-modal>
+                Enter Power &amp; Select Lenses →
+              </button>
+              <button type="submit" class="lm-btn lm-btn-secondary" style="width:100%;padding:15px;" data-pdp-submit {% unless current_variant.available %}disabled{% endunless %}>
                 {%- if current_variant.available -%}Add Frame Only to Bag{%- else -%}Sold Out{%- endif -%}
               </button>
             </div>
@@ -117,9 +118,7 @@
   </div>
 </section>
 
-{%- if settings.enable_lens_selector -%}
-  {% render 'lens-selector-modal', product: product %}
-{%- endif -%}
+{% render 'lens-selector-modal', product: product %}
 
 {% schema %}
 {
