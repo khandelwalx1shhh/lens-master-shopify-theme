@@ -540,6 +540,113 @@
     });
   });
 
+  /* ---------- INLINE PROMO FORM (₹849 / ₹850 GLASSES — BLUE CUT INCLUDED) ---------- */
+  document.querySelectorAll('[data-lm-promo-form]').forEach((promoWrap) => {
+    let bundleQty = 1;
+    let inlineRx = 'manual';
+
+    const qtyBtns = promoWrap.querySelectorAll('[data-bundle-qty]');
+    const samePowerNote = promoWrap.querySelector('[data-same-power-note]');
+    const price1El = promoWrap.querySelector('[data-bundle-price-1]');
+    const price2El = promoWrap.querySelector('[data-bundle-price-2]');
+    const saveBadge = promoWrap.querySelector('[data-bundle-save-badge]');
+    const hpNote = promoWrap.querySelector('[data-inline-high-power-note]');
+    const addBtn = promoWrap.querySelector('[data-inline-add-btn]');
+
+    function isInlineHP() {
+      const odSph = Math.abs(parseFloat(promoWrap.querySelector('[name="inline_od_sph"]')?.value || '0') || 0);
+      const osSph = Math.abs(parseFloat(promoWrap.querySelector('[name="inline_os_sph"]')?.value || '0') || 0);
+      const odCyl = Math.abs(parseFloat(promoWrap.querySelector('[name="inline_od_cyl"]')?.value || '0') || 0);
+      const osCyl = Math.abs(parseFloat(promoWrap.querySelector('[name="inline_os_cyl"]')?.value || '0') || 0);
+      return odSph > 4.0 || osSph > 4.0 || odCyl > 2.0 || osCyl > 2.0;
+    }
+
+    function syncInline() {
+      const hp = inlineRx === 'manual' && isInlineHP();
+      const single = hp ? 105000 : 84900;
+      const pair = hp ? 159900 : 119900;
+      const save = (single * 2) - pair;
+
+      if (price1El) price1El.textContent = formatMoney(single);
+      if (price2El) price2El.textContent = formatMoney(pair);
+      if (saveBadge) saveBadge.textContent = 'Save ' + formatMoney(save);
+      if (hpNote) hpNote.classList.toggle('lm-hidden', !hp);
+      if (samePowerNote) samePowerNote.classList.toggle('lm-hidden', bundleQty !== 2);
+
+      qtyBtns.forEach((b) => {
+        const active = Number(b.dataset.bundleQty) === bundleQty;
+        b.style.border = active ? '2px solid var(--lm-obsidian)' : '1.5px solid var(--lm-border)';
+      });
+
+      if (addBtn) {
+        addBtn.textContent = bundleQty === 2
+          ? 'Add 2 Pairs Bundle to Bag — ' + formatMoney(pair)
+          : 'Add 1 Pair to Bag — ' + formatMoney(single);
+      }
+    }
+
+    qtyBtns.forEach((b) =>
+      b.addEventListener('click', () => {
+        bundleQty = Number(b.dataset.bundleQty) || 1;
+        syncInline();
+      })
+    );
+
+    promoWrap.querySelectorAll('[data-inline-rx-tab]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        inlineRx = tab.dataset.inlineRxTab;
+        promoWrap.querySelectorAll('[data-inline-rx-tab]').forEach((t) => t.classList.remove('is-active'));
+        tab.classList.add('is-active');
+        promoWrap.querySelectorAll('[data-inline-rx-panel]').forEach((p) => {
+          p.classList.toggle('lm-hidden', p.dataset.inlineRxPanel !== inlineRx);
+        });
+        syncInline();
+      });
+    });
+
+    ['inline_od_sph', 'inline_od_cyl', 'inline_os_sph', 'inline_os_cyl'].forEach((n) => {
+      promoWrap.querySelector('[name="' + n + '"]')?.addEventListener('change', syncInline);
+    });
+
+    addBtn?.addEventListener('click', async () => {
+      const form = promoWrap.closest('form') || document.querySelector('[data-lm-product-form]');
+      const variantId = form?.querySelector('[name="id"]')?.value;
+      if (!variantId) return;
+
+      const props = { 'Lens Package': 'Blue Cut (Included)' };
+      if (bundleQty === 2) {
+        props['Bundle Power'] = 'Same power for both glasses';
+      }
+
+      if (inlineRx === 'manual') {
+        const odSph = promoWrap.querySelector('[name="inline_od_sph"]')?.value || '0.00';
+        const odCyl = promoWrap.querySelector('[name="inline_od_cyl"]')?.value || '0.00';
+        const odAxis = promoWrap.querySelector('[name="inline_od_axis"]')?.value || '0';
+        const osSph = promoWrap.querySelector('[name="inline_os_sph"]')?.value || '0.00';
+        const osCyl = promoWrap.querySelector('[name="inline_os_cyl"]')?.value || '0.00';
+        const osAxis = promoWrap.querySelector('[name="inline_os_axis"]')?.value || '0';
+        const pd = promoWrap.querySelector('[name="inline_rx_pd"]')?.value || '63';
+        props['Right Eye (OD)'] = 'SPH ' + odSph + ' / CYL ' + odCyl + ' / AXIS ' + odAxis;
+        props['Left Eye (OS)'] = 'SPH ' + osSph + ' / CYL ' + osCyl + ' / AXIS ' + osAxis;
+        props['PD (mm)'] = pd;
+        props['Power Tier'] = isInlineHP()
+          ? 'High Power (SPH > ±4.00 or CYL > ±2.00 — 1 @ ₹1,050 / 2 @ ₹1,599)'
+          : 'Standard (≤ ±4.00 SPH & ≤ ±2.00 CYL — 1 @ ₹849 / 2 @ ₹1,199)';
+      } else if (inlineRx === 'upload') {
+        const wa = promoWrap.querySelector('[name="inline_rx_whatsapp"]')?.value || 'Pending';
+        props['Prescription'] = 'WhatsApp Slip (' + wa + ')';
+      } else {
+        props['Prescription'] = 'Will share via WhatsApp / Email';
+      }
+
+      addBtn.disabled = true;
+      await addToCart({ id: Number(variantId), quantity: bundleQty, properties: props });
+      addBtn.disabled = false;
+    });
+
+    syncInline();
+  });
+
   /* ---------- LENS & PRESCRIPTION SELECTOR MODAL ---------- */
   const lensModal = document.getElementById('lm-lens-modal');
   if (lensModal) {

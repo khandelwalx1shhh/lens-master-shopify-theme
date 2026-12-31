@@ -74,16 +74,25 @@
             </div>
           {%- endunless -%}
 
-          <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px;">
-            {%- if settings.enable_lens_selector -%}
-              <button type="button" class="lm-btn lm-btn-primary" style="width:100%;padding:16px;" data-open-lens-modal>
-                Select Lenses &amp; Prescription Power →
+          {%- assign is_promo_849 = false -%}
+          {%- if current_variant.price == 84900 or current_variant.price == 85000 -%}
+            {%- assign is_promo_849 = true -%}
+          {%- endif -%}
+
+          {%- if is_promo_849 -%}
+            {% render 'promo-849-inline-form', product: product, current_variant: current_variant %}
+          {%- else -%}
+            <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px;">
+              {%- if settings.enable_lens_selector -%}
+                <button type="button" class="lm-btn lm-btn-primary" style="width:100%;padding:16px;" data-open-lens-modal>
+                  Select Lenses &amp; Prescription Power →
+                </button>
+              {%- endif -%}
+              <button type="submit" class="lm-btn {% if settings.enable_lens_selector %}lm-btn-secondary{% else %}lm-btn-primary{% endif %}" style="width:100%;padding:15px;" data-pdp-submit {% unless current_variant.available %}disabled{% endunless %}>
+                {%- if current_variant.available -%}Add Frame Only to Bag{%- else -%}Sold Out{%- endif -%}
               </button>
-            {%- endif -%}
-            <button type="submit" class="lm-btn {% if settings.enable_lens_selector %}lm-btn-secondary{% else %}lm-btn-primary{% endif %}" style="width:100%;padding:15px;" data-pdp-submit {% unless current_variant.available %}disabled{% endunless %}>
-              {%- if current_variant.available -%}Add Frame Only to Bag{%- else -%}Sold Out{%- endif -%}
-            </button>
-          </div>
+            </div>
+          {%- endif -%}
         {% endform %}
 
         <div class="lm-panel" style="padding:18px;font-size:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
