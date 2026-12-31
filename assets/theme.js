@@ -454,6 +454,10 @@
         const linePriceHtml = lineStrike > 0
           ? '<span style="font-size:11px;color:var(--lm-muted);text-decoration:line-through;margin-right:6px;">' + formatMoney(lineStrike) + '</span><strong style="font-family:var(--lm-font-display);font-size:14px;color:#047857;">' + formatMoney(lineDisplayPrice) + '</strong>'
           : '<strong style="font-family:var(--lm-font-display);font-size:14px;">' + formatMoney(lineDisplayPrice) + '</strong>';
+        const hasRx = item.properties && (item.properties['Right Eye (OD)'] || item.properties['Prescription']);
+        const rxLinkHtml = hasRx
+          ? ''
+          : '<a href="' + escapeHtml(item.url) + '" class="lm-prop-tag" style="color:var(--lm-obsidian);font-weight:600;text-decoration:underline;margin-top:4px;">+ Add prescription power →</a>';
         return (
           '<div class="lm-cart-item">' +
             '<img src="' + escapeHtml(item.image || '') + '" alt="' + escapeHtml(item.product_title) + '">' +
@@ -464,6 +468,7 @@
               '</div>' +
               (item.variant_title ? '<span class="lm-prop-tag">' + escapeHtml(item.variant_title) + '</span>' : '') +
               props +
+              rxLinkHtml +
               '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">' +
                 '<div class="lm-qty-ctrl">' +
                   '<button type="button" data-cart-qty="' + (index + 1) + '" data-next="' + (item.quantity - 1) + '">−</button>' +

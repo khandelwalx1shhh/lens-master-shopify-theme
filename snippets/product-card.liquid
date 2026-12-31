@@ -10,6 +10,13 @@
   if product.price == 60000
     assign is_600 = true
   endif
+  assign is_849 = false
+  assign p_tags_down = product.tags | join: ',' | downcase
+  if product.price >= 84000 and product.price <= 86000
+    assign is_849 = true
+  elsif p_tags_down contains 'blue-cut' or p_tags_down contains '849' or p_tags_down contains 'bundle-849'
+    assign is_849 = true
+  endif
   assign is_bestseller = false
   if product.tags contains 'bestseller' or product.tags contains 'Bestseller'
     assign is_bestseller = true
@@ -29,6 +36,8 @@
     {%- endif -%}
     {%- if is_600 -%}
       <span class="lm-card-badge is-blue">₹600 Special</span>
+    {%- elsif is_849 -%}
+      <span class="lm-card-badge is-blue">2 @ ₹1,199</span>
     {%- elsif product.compare_at_price > product.price -%}
       {%- assign pct = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price -%}
       <span class="lm-card-badge is-sale">{{ pct }}% Off</span>
@@ -108,9 +117,15 @@
         {%- endif -%}
       </div>
       {%- if first_variant.available -%}
-        <button type="button" class="lm-card-add" data-quick-add="{{ first_variant.id }}">
-          + Add
-        </button>
+        {%- if is_849 -%}
+          <a href="{{ product.url }}" class="lm-card-add" style="background:var(--lm-obsidian);color:#fff;border-color:var(--lm-obsidian);">
+            Enter Power
+          </a>
+        {%- else -%}
+          <a href="{{ product.url }}" class="lm-card-add">
+            Select Power
+          </a>
+        {%- endif -%}
       {%- else -%}
         <span class="lm-card-add" style="opacity:0.5;">Sold Out</span>
       {%- endif -%}
