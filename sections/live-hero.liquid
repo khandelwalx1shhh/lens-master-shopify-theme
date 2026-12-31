@@ -15,7 +15,7 @@
 
       <p class="lm-live-hero-sub">{{ section.settings.subtitle }}</p>
 
-      <a href="{{ section.settings.offer_link | default: '/collections/computer-glasses' }}" class="lm-offer-pill">
+      <a href="{{ section.settings.offer_link | default: routes.all_products_collection_url }}" class="lm-offer-pill">
         <span class="lm-offer-tag">Offer</span>
         <span>{{ section.settings.offer_text }}</span>
       </a>
