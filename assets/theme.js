@@ -331,11 +331,45 @@
     const body = cartDrawer.querySelector('[data-cart-items]');
     const subtotalEl = cartDrawer.querySelector('[data-cart-subtotal]');
     const foot = cartDrawer.querySelector('[data-cart-foot]');
+    const bundleBanner = cartDrawer.querySelector('[data-bundle-banner]');
+    const bundleRow = cartDrawer.querySelector('[data-bundle-discount-row]');
+    const bundleVal = cartDrawer.querySelector('[data-bundle-discount-val]');
+    const items = cart.items || [];
     const total = Number(cart.total_price) || 0;
+    const shopifyDiscount = Number(cart.total_discount) || 0;
 
-    if (subtotalEl) subtotalEl.textContent = formatMoney(total);
+    // 2 for ₹1,199 bundle math on ₹849 glasses (₹1,698 - ₹1,199 = ₹499 off per pair of 2)
+    const qty849 = items.reduce((sum, item) => sum + ((Number(item.original_price) === 84900) ? Number(item.quantity) : 0), 0);
+    const bundlePairs = Math.floor(qty849 / 2);
+    const bundleDiscountCents = bundlePairs * 49900;
+    const extraDiscountCents = Math.max(0, bundleDiscountCents - shopifyDiscount);
+    const effectiveTotal = Math.max(0, total - extraDiscountCents);
 
-    if (!cart.items || cart.items.length === 0) {
+    if (bundleRow && bundleVal) {
+      bundleRow.classList.toggle('lm-hidden', bundlePairs === 0);
+      if (bundlePairs > 0) bundleVal.textContent = '−' + formatMoney(bundleDiscountCents);
+    }
+    if (bundleBanner) {
+      if (qty849 > 0 && qty849 % 2 === 1) {
+        bundleBanner.classList.remove('lm-hidden');
+        bundleBanner.style.background = '#fefce8';
+        bundleBanner.style.border = '1px solid #fde68a';
+        bundleBanner.style.color = '#854d0e';
+        bundleBanner.innerHTML = 'Add <strong>1 more ₹849 pair</strong> to get <strong>2 @ ₹1,199</strong> (Save ₹499)!';
+      } else if (bundlePairs > 0) {
+        bundleBanner.classList.remove('lm-hidden');
+        bundleBanner.style.background = '#ecfdf5';
+        bundleBanner.style.border = '1px solid #a7f3d0';
+        bundleBanner.style.color = '#065f46';
+        bundleBanner.innerHTML = '✓ Bundle unlocked: <strong>' + (bundlePairs * 2) + ' glasses @ ' + formatMoney(bundlePairs * 119900) + '</strong> (You save ' + formatMoney(bundleDiscountCents) + '!)';
+      } else {
+        bundleBanner.classList.add('lm-hidden');
+      }
+    }
+
+    if (subtotalEl) subtotalEl.textContent = formatMoney(effectiveTotal);
+
+    if (items.length === 0) {
       if (body) {
         body.innerHTML =
           '<div style="text-align:center;padding:60px 16px;">' +
@@ -350,13 +384,21 @@
 
     if (foot) foot.classList.remove('lm-hidden');
     if (body) {
-      body.innerHTML = cart.items.map((item, index) => {
+      body.innerHTML = items.map((item, index) => {
         const props = item.properties
           ? Object.entries(item.properties)
               .filter(([k, v]) => v && !k.startsWith('_'))
               .map(([k, v]) => '<span class="lm-prop-tag"><strong>' + escapeHtml(k) + ':</strong> ' + escapeHtml(v) + '</span>')
               .join('')
           : '';
+        const is849 = Number(item.original_price) === 84900;
+        const linePairs = is849 ? Math.floor(Number(item.quantity) / 2) : 0;
+        const lineDisplayPrice = linePairs > 0 && shopifyDiscount === 0
+          ? Number(item.final_line_price) - (linePairs * 49900)
+          : Number(item.final_line_price);
+        const linePriceHtml = linePairs > 0
+          ? '<span style="font-size:11px;color:var(--lm-muted);text-decoration:line-through;margin-right:6px;">' + formatMoney(item.original_line_price) + '</span><strong style="font-family:var(--lm-font-display);font-size:14px;color:#047857;">' + formatMoney(lineDisplayPrice) + '</strong>'
+          : '<strong style="font-family:var(--lm-font-display);font-size:14px;">' + formatMoney(item.final_line_price) + '</strong>';
         return (
           '<div class="lm-cart-item">' +
             '<img src="' + escapeHtml(item.image || '') + '" alt="' + escapeHtml(item.product_title) + '">' +
@@ -373,7 +415,7 @@
                   '<span>' + item.quantity + '</span>' +
                   '<button type="button" data-cart-qty="' + (index + 1) + '" data-next="' + (item.quantity + 1) + '">+</button>' +
                 '</div>' +
-                '<strong style="font-family:var(--lm-font-serif);font-size:14px;">' + formatMoney(item.final_line_price) + '</strong>' +
+                '<div>' + linePriceHtml + '</div>' +
               '</div>' +
             '</div>' +
           '</div>'

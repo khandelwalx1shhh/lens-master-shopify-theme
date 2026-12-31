@@ -20,6 +20,11 @@
     </div>
 
     <div class="lm-drawer-foot" data-cart-foot>
+      <div data-bundle-banner class="lm-hidden" style="margin-bottom:10px;padding:9px 12px;border-radius:10px;font-size:12px;line-height:1.4;"></div>
+      <div data-bundle-discount-row class="lm-hidden" style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;font-size:13px;color:#047857;font-weight:600;">
+        <span>2 Glasses @ ₹1,199 Offer</span>
+        <span data-bundle-discount-val>−₹499</span>
+      </div>
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
         <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--lm-muted);">Subtotal</span>
         <strong class="lm-serif" style="font-size:22px;" data-cart-subtotal>{{ cart.total_price | money }}</strong>
