@@ -585,11 +585,12 @@
 
     function syncInline() {
       const hp = inlineRx === 'manual' && isInlineHP();
-      const single = hp ? 105000 : 85000;
+      const baseCents = Number(promoWrap.dataset.basePrice || 84900);
+      const single = hp ? 105000 : baseCents;
       const pair = hp ? 159900 : 119900;
-      const save = (single * 2) - pair;
+      const save = Math.max(0, (single * 2) - pair);
 
-      if (price1El) price1El.textContent = formatMoney(hp ? 105000 : 84900);
+      if (price1El) price1El.textContent = formatMoney(single);
       if (price2El) price2El.textContent = formatMoney(pair);
       if (saveBadge) saveBadge.textContent = 'Save ' + formatMoney(save);
       if (hpNote) hpNote.classList.toggle('lm-hidden', !hp);
@@ -604,7 +605,7 @@
       if (addBtn) {
         addBtn.textContent = bundleQty === 2
           ? 'Add Both Glasses to Bag — ' + formatMoney(pair)
-          : 'Add 1 Pair to Bag — ' + formatMoney(hp ? 105000 : 84900);
+          : 'Add 1 Pair to Bag — ' + formatMoney(single);
       }
     }
 
