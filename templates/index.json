@@ -9,7 +9,7 @@
       "blocks": {
         "c1": { "type": "collection_card", "settings": { "eyebrow": "Everyday clarity", "title": "Prescription", "asset_name": "cat-prescription.jpg", "link": "/collections/eyeglasses" } },
         "c2": { "type": "collection_card", "settings": { "eyebrow": "UV & polarized", "title": "Sunglasses", "asset_name": "cat-sunglasses.jpg", "link": "/collections/sunglasses" } },
-        "c3": { "type": "collection_card", "settings": { "eyebrow": "Screen relief", "title": "Blue Light", "asset_name": "cat-bluelight.jpg", "link": "/collections/computer-glasses" } },
+        "c3": { "type": "collection_card", "settings": { "eyebrow": "Screen relief", "title": "Blue Light", "asset_name": "cat-bluelight.jpg", "link": "/collections/all" } },
         "c4": { "type": "collection_card", "settings": { "eyebrow": "Daily & monthly", "title": "Contact Lenses", "asset_name": "cat-contacts.jpg", "link": "/collections/contact-lenses" } },
         "c5": { "type": "collection_card", "settings": { "eyebrow": "Made to play", "title": "Kids", "asset_name": "cat-kids.jpg", "link": "/collections/kids" } },
         "c6": { "type": "collection_card", "settings": { "eyebrow": "Performance", "title": "Sports", "asset_name": "cat-sports.jpg", "link": "/collections/sports" } }

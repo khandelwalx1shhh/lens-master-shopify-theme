@@ -17,14 +17,19 @@
     <nav class="lm-nav" aria-label="Main navigation">
       {%- if nav_menu != blank and nav_menu.links.size > 0 -%}
         {%- for link in nav_menu.links -%}
-          <a href="{{ link.url }}" class="lm-nav-link {% if link.active %}is-active{% endif %}">{{ link.title }}</a>
+          {%- assign link_url = link.url -%}
+          {%- assign link_title_down = link.title | downcase -%}
+          {%- if link_title_down contains 'blue light' or link_url contains '/collections/computer-glasses' -%}
+            {%- assign link_url = routes.all_products_collection_url -%}
+          {%- endif -%}
+          <a href="{{ link_url }}" class="lm-nav-link {% if link.active %}is-active{% endif %}">{{ link.title }}</a>
         {%- endfor -%}
       {%- else -%}
         <a href="{{ routes.all_products_collection_url }}" class="lm-nav-link {% if request.page_type == 'index' %}is-active{% endif %}">Shop</a>
         <a href="/collections/eyeglasses" class="lm-nav-link">Frames</a>
         <a href="/collections/sunglasses" class="lm-nav-link">Sunglasses</a>
         <a href="/collections/contact-lenses" class="lm-nav-link">Contact Lenses</a>
-        <a href="/collections/computer-glasses" class="lm-nav-link">Blue Light</a>
+        <a href="{{ routes.all_products_collection_url }}" class="lm-nav-link">Blue Light</a>
         <a href="/pages/brands" class="lm-nav-link">Brands</a>
       {%- endif -%}
     </nav>
@@ -57,14 +62,19 @@
       <div class="lm-mobile-nav-list">
         {%- if nav_menu != blank and nav_menu.links.size > 0 -%}
           {%- for link in nav_menu.links -%}
-            <a href="{{ link.url }}">{{ link.title }}</a>
+            {%- assign m_url = link.url -%}
+            {%- assign m_title_down = link.title | downcase -%}
+            {%- if m_title_down contains 'blue light' or m_url contains '/collections/computer-glasses' -%}
+              {%- assign m_url = routes.all_products_collection_url -%}
+            {%- endif -%}
+            <a href="{{ m_url }}">{{ link.title }}</a>
           {%- endfor -%}
         {%- else -%}
           <a href="{{ routes.all_products_collection_url }}">Shop</a>
           <a href="/collections/eyeglasses">Frames</a>
           <a href="/collections/sunglasses">Sunglasses</a>
           <a href="/collections/contact-lenses">Contact Lenses</a>
-          <a href="/collections/computer-glasses">Blue Light</a>
+          <a href="{{ routes.all_products_collection_url }}">Blue Light</a>
           <a href="/pages/brands">Brands</a>
         {%- endif -%}
         <div style="padding-top:16px;border-top:1px solid var(--lm-border);display:flex;flex-direction:column;gap:12px;">
