@@ -20,12 +20,6 @@
             assign col_handle = card_url | split: '/collections/' | last | split: '?' | first | split: '/' | first
           endif
           assign target_col = collections[col_handle]
-          assign live_count = 0
-          if col_handle == 'all'
-            assign live_count = collections.all.products_count
-          elsif target_col != blank
-            assign live_count = target_col.products_count
-          endif
         -%}
         <a href="{{ card_url }}" class="lm-bento-card {% if forloop.first %}is-featured{% endif %}" {{ block.shopify_attributes }}>
           {%- if block.settings.image != blank -%}
@@ -37,10 +31,7 @@
           {%- endif -%}
           <div class="lm-bento-scrim"></div>
           <div class="lm-bento-copy">
-            <small>
-              {{ block.settings.eyebrow }}
-              {%- if live_count > 0 %} · {{ live_count }}{% endif -%}
-            </small>
+            <small>{{ block.settings.eyebrow }}</small>
             <h3>{{ block.settings.title }}</h3>
             <span class="lm-bento-cta">
               Shop now
