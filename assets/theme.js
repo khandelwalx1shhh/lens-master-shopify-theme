@@ -338,30 +338,77 @@
     const total = Number(cart.total_price) || 0;
     const shopifyDiscount = Number(cart.total_discount) || 0;
 
-    // 2 for ₹1,199 bundle math on ₹849 glasses (₹1,698 - ₹1,199 = ₹499 off per pair of 2)
-    const qty849 = items.reduce((sum, item) => sum + ((Number(item.original_price) === 84900) ? Number(item.quantity) : 0), 0);
-    const bundlePairs = Math.floor(qty849 / 2);
-    const bundleDiscountCents = bundlePairs * 49900;
-    const extraDiscountCents = Math.max(0, bundleDiscountCents - shopifyDiscount);
-    const effectiveTotal = Math.max(0, total - extraDiscountCents);
+    // Bundle pricing math on ₹849 / ₹850 glasses:
+    // Standard (SPH <= ±4.00 & CYL <= ±2.00): 1 @ ₹849, 2 @ ₹1,199
+    // High Power (SPH > ±4.00 or CYL > ±2.00): 1 @ ₹1,050, 2 @ ₹1,599
+    function isPromoFrame(item) {
+      const p = Number(item.original_price);
+      return p === 84900 || p === 85000;
+    }
+    function isHighPowerItem(item) {
+      const tier = (item.properties && item.properties['Power Tier']) || '';
+      return tier.indexOf('High Power') === 0 || tier.indexOf('Above') === 0;
+    }
+
+    let stdQty = 0;
+    let hpQty = 0;
+    let stdRawCents = 0;
+    let hpRawCents = 0;
+    items.forEach((item) => {
+      if (!isPromoFrame(item)) return;
+      const q = Number(item.quantity);
+      if (isHighPowerItem(item)) { hpQty += q; hpRawCents += Number(item.original_line_price); }
+      else { stdQty += q; stdRawCents += Number(item.original_line_price); }
+    });
+
+    const stdPairs = Math.floor(stdQty / 2);
+    const stdRem = stdQty % 2;
+    const stdTargetCents = (stdPairs * 119900) + (stdRem * (stdRawCents > 0 ? Math.round(stdRawCents / stdQty) : 84900));
+
+    const hpPairs = Math.floor(hpQty / 2);
+    const hpRem = hpQty % 2;
+    const hpTargetCents = (hpPairs * 159900) + (hpRem * 105000);
+
+    const otherCents = items.reduce((sum, item) => sum + (isPromoFrame(item) ? 0 : Number(item.final_line_price)), 0);
+    const promoTotalCents = stdTargetCents + hpTargetCents;
+    const promoRawCents = stdRawCents + hpRawCents;
+    const effectiveTotal = (stdQty + hpQty) > 0 ? Math.max(0, promoTotalCents + otherCents) : total;
+    const bundleSavingsCents = Math.max(0, (stdQty * 84900 + hpQty * 105000) - promoTotalCents);
+    const totalPairs = stdPairs + hpPairs;
 
     if (bundleRow && bundleVal) {
-      bundleRow.classList.toggle('lm-hidden', bundlePairs === 0);
-      if (bundlePairs > 0) bundleVal.textContent = '−' + formatMoney(bundleDiscountCents);
+      const labelSpan = bundleRow.querySelector('span:first-child');
+      bundleRow.classList.toggle('lm-hidden', totalPairs === 0);
+      if (totalPairs > 0) {
+        if (labelSpan) {
+          labelSpan.textContent = hpPairs > 0 && stdPairs === 0
+            ? 'High-Power Bundle (2 @ ₹1,599)'
+            : (stdPairs > 0 && hpPairs === 0 ? '2 Glasses @ ₹1,199 Offer' : 'Bundle Offer Savings');
+        }
+        bundleVal.textContent = '−' + formatMoney(bundleSavingsCents);
+      }
     }
     if (bundleBanner) {
-      if (qty849 > 0 && qty849 % 2 === 1) {
+      if (hpQty > 0 && hpQty % 2 === 1) {
+        bundleBanner.classList.remove('lm-hidden');
+        bundleBanner.style.background = '#fefce8';
+        bundleBanner.style.border = '1px solid #fde68a';
+        bundleBanner.style.color = '#854d0e';
+        bundleBanner.innerHTML = 'High-power rate applied (<strong>₹1,050</strong>). Add <strong>1 more</strong> to get <strong>2 @ ₹1,599</strong> (Save ₹501)!';
+      } else if (stdQty > 0 && stdQty % 2 === 1) {
         bundleBanner.classList.remove('lm-hidden');
         bundleBanner.style.background = '#fefce8';
         bundleBanner.style.border = '1px solid #fde68a';
         bundleBanner.style.color = '#854d0e';
         bundleBanner.innerHTML = 'Add <strong>1 more ₹849 pair</strong> to get <strong>2 @ ₹1,199</strong> (Save ₹499)!';
-      } else if (bundlePairs > 0) {
+      } else if (totalPairs > 0) {
         bundleBanner.classList.remove('lm-hidden');
         bundleBanner.style.background = '#ecfdf5';
         bundleBanner.style.border = '1px solid #a7f3d0';
         bundleBanner.style.color = '#065f46';
-        bundleBanner.innerHTML = '✓ Bundle unlocked: <strong>' + (bundlePairs * 2) + ' glasses @ ' + formatMoney(bundlePairs * 119900) + '</strong> (You save ' + formatMoney(bundleDiscountCents) + '!)';
+        bundleBanner.innerHTML = hpPairs > 0 && stdPairs === 0
+          ? '✓ High-power bundle unlocked: <strong>' + (hpPairs * 2) + ' glasses @ ' + formatMoney(hpPairs * 159900) + '</strong>!'
+          : '✓ Bundle unlocked: <strong>' + (totalPairs * 2) + ' glasses</strong> (You save ' + formatMoney(bundleSavingsCents) + '!)';
       } else {
         bundleBanner.classList.add('lm-hidden');
       }
@@ -391,14 +438,22 @@
               .map(([k, v]) => '<span class="lm-prop-tag"><strong>' + escapeHtml(k) + ':</strong> ' + escapeHtml(v) + '</span>')
               .join('')
           : '';
-        const is849 = Number(item.original_price) === 84900;
-        const linePairs = is849 ? Math.floor(Number(item.quantity) / 2) : 0;
-        const lineDisplayPrice = linePairs > 0 && shopifyDiscount === 0
-          ? Number(item.final_line_price) - (linePairs * 49900)
-          : Number(item.final_line_price);
-        const linePriceHtml = linePairs > 0
-          ? '<span style="font-size:11px;color:var(--lm-muted);text-decoration:line-through;margin-right:6px;">' + formatMoney(item.original_line_price) + '</span><strong style="font-family:var(--lm-font-display);font-size:14px;color:#047857;">' + formatMoney(lineDisplayPrice) + '</strong>'
-          : '<strong style="font-family:var(--lm-font-display);font-size:14px;">' + formatMoney(item.final_line_price) + '</strong>';
+        const promo = isPromoFrame(item);
+        const hp = promo && isHighPowerItem(item);
+        const lineQty = Number(item.quantity);
+        const linePairs = promo ? Math.floor(lineQty / 2) : 0;
+        let lineDisplayPrice = Number(item.final_line_price);
+        let lineStrike = 0;
+        if (hp) {
+          lineDisplayPrice = (linePairs * 159900) + ((lineQty % 2) * 105000);
+          if (linePairs > 0) lineStrike = lineQty * 105000;
+        } else if (promo && linePairs > 0) {
+          lineDisplayPrice = (linePairs * 119900) + ((lineQty % 2) * Number(item.original_price));
+          lineStrike = Number(item.original_line_price);
+        }
+        const linePriceHtml = lineStrike > 0
+          ? '<span style="font-size:11px;color:var(--lm-muted);text-decoration:line-through;margin-right:6px;">' + formatMoney(lineStrike) + '</span><strong style="font-family:var(--lm-font-display);font-size:14px;color:#047857;">' + formatMoney(lineDisplayPrice) + '</strong>'
+          : '<strong style="font-family:var(--lm-font-display);font-size:14px;">' + formatMoney(lineDisplayPrice) + '</strong>';
         return (
           '<div class="lm-cart-item">' +
             '<img src="' + escapeHtml(item.image || '') + '" alt="' + escapeHtml(item.product_title) + '">' +
@@ -505,20 +560,23 @@
     const basePriceCents = Number(priceEl?.dataset.basePrice || 0);
 
     function isHighPower() {
-      const vals = ['od_sph', 'od_cyl', 'os_sph', 'os_cyl'].map((n) =>
-        Math.abs(parseFloat(lensModal.querySelector('[name="' + n + '"]')?.value || '0') || 0)
-      );
-      return vals.some((v) => v > 4.0);
+      const odSph = Math.abs(parseFloat(lensModal.querySelector('[name="od_sph"]')?.value || '0') || 0);
+      const osSph = Math.abs(parseFloat(lensModal.querySelector('[name="os_sph"]')?.value || '0') || 0);
+      const odCyl = Math.abs(parseFloat(lensModal.querySelector('[name="od_cyl"]')?.value || '0') || 0);
+      const osCyl = Math.abs(parseFloat(lensModal.querySelector('[name="os_cyl"]')?.value || '0') || 0);
+      return odSph > 4.0 || osSph > 4.0 || odCyl > 2.0 || osCyl > 2.0;
     }
 
     function updatePowerPricing() {
       const high = rxMethod === 'manual' && isHighPower();
       if (highPowerNote) highPowerNote.classList.toggle('lm-hidden', !high);
       if (priceEl && basePriceCents > 0) {
-        priceEl.textContent = formatMoney(basePriceCents + (high ? 20000 : 0));
+        const isPromoBase = basePriceCents === 84900 || basePriceCents === 85000;
+        const displayCents = high ? (isPromoBase ? 105000 : basePriceCents + 20000) : basePriceCents;
+        priceEl.textContent = formatMoney(displayCents);
       }
       if (summaryLabel) {
-        summaryLabel.textContent = 'Frame + ' + selectedLens.name + (high ? ' · Power above ±4.00 (+₹200)' : '');
+        summaryLabel.textContent = 'Frame + ' + selectedLens.name + (high ? ' · High Power (1 @ ₹1,050 / 2 @ ₹1,599)' : '');
       }
     }
 
@@ -598,9 +656,9 @@
           props['Left Eye (OS)'] = 'SPH ' + osSph + ' / CYL ' + osCyl + ' / AXIS ' + osAxis;
           props['PD (mm)'] = pd;
           if (isHighPower()) {
-            props['Power Tier'] = 'Above ±4.00 (+₹200 — 1 @ ₹1,049 / 2 @ ₹1,599)';
+            props['Power Tier'] = 'High Power (SPH > ±4.00 or CYL > ±2.00 — 1 @ ₹1,050 / 2 @ ₹1,599)';
           } else {
-            props['Power Tier'] = 'Up to ±4.00 (1 @ ₹849 / 2 @ ₹1,199)';
+            props['Power Tier'] = 'Standard (≤ ±4.00 SPH & ≤ ±2.00 CYL — 1 @ ₹849 / 2 @ ₹1,199)';
           }
         } else if (rxMethod === 'upload') {
           const note = lensModal.querySelector('[name="rx_whatsapp_note"]')?.value || '';
