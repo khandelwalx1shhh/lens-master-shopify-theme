@@ -117,15 +117,9 @@
         {%- endif -%}
       </div>
       {%- if first_variant.available -%}
-        {%- if is_849 -%}
-          <a href="{{ product.url }}" class="lm-card-add" style="background:var(--lm-obsidian);color:#fff;border-color:var(--lm-obsidian);">
-            Enter Power
-          </a>
-        {%- else -%}
-          <a href="{{ product.url }}" class="lm-card-add">
-            Select Power
-          </a>
-        {%- endif -%}
+        <a href="{{ product.url }}" class="lm-card-add" style="background:var(--lm-obsidian);color:#fff;border-color:var(--lm-obsidian);">
+          Buy Now
+        </a>
       {%- else -%}
         <span class="lm-card-add" style="opacity:0.5;">Sold Out</span>
       {%- endif -%}
