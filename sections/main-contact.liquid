@@ -12,7 +12,6 @@
           <div><strong>Showroom Address</strong><br><span style="color:var(--lm-muted);">{{ settings.store_address }}</span></div>
           <div><strong>Opening Hours</strong><br><span style="color:var(--lm-muted);">{{ settings.store_hours }}</span></div>
           <div><strong>Phone</strong><br><span style="color:var(--lm-muted);"><a href="tel:{{ settings.store_phone | replace: ' ', '' }}">{{ settings.store_phone }}</a> · <a href="tel:{{ settings.store_phone_alt | replace: '-', '' }}">{{ settings.store_phone_alt }}</a></span></div>
-          <div><strong>Email</strong><br><a href="mailto:{{ settings.store_email }}" style="color:var(--lm-muted);">{{ settings.store_email }}</a></div>
         </div>
 
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;">

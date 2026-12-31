@@ -52,7 +52,7 @@
       { "type": "text", "id": "store_hours", "label": "Opening hours", "default": "Mon–Sat 10:30 AM – 9:00 PM · Sun 10:30 AM – 7:00 PM" },
       { "type": "text", "id": "store_phone", "label": "Primary phone", "default": "+91 98292 30548" },
       { "type": "text", "id": "store_phone_alt", "label": "Landline phone", "default": "0141-4112904" },
-      { "type": "text", "id": "store_email", "label": "Support email", "default": "support@lensmaster.in" },
+      { "type": "text", "id": "store_email", "label": "Support email (optional)", "default": "" },
       { "type": "text", "id": "whatsapp_number", "label": "WhatsApp number (digits only)", "default": "919829230548" },
       { "type": "url", "id": "google_maps_url", "label": "Google Maps directions URL" },
       { "type": "checkbox", "id": "enable_whatsapp_floater", "label": "Show floating WhatsApp concierge", "default": true },
