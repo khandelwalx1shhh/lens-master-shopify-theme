@@ -6,16 +6,22 @@
   assign primary_img = product.featured_image
   assign second_img = product.images[1]
   assign first_variant = product.selected_or_first_available_variant
+  assign has_valid_price = false
+  if product.price > 0 and first_variant.price > 0
+    assign has_valid_price = true
+  endif
   assign is_600 = false
-  if product.price == 60000
+  if has_valid_price and product.price == 60000
     assign is_600 = true
   endif
   assign is_849 = false
   assign p_tags_down = product.tags | join: ',' | downcase
-  if product.price >= 84000 and product.price <= 86000
-    assign is_849 = true
-  elsif p_tags_down contains 'blue-cut' or p_tags_down contains '849' or p_tags_down contains 'bundle-849'
-    assign is_849 = true
+  if has_valid_price
+    if product.price >= 84000 and product.price <= 86000
+      assign is_849 = true
+    elsif p_tags_down contains 'blue-cut' or p_tags_down contains '849' or p_tags_down contains 'bundle-849'
+      assign is_849 = true
+    endif
   endif
   assign is_bestseller = false
   if product.tags contains 'bestseller' or product.tags contains 'Bestseller'
@@ -108,12 +114,18 @@
 
     <div class="lm-card-foot">
       <div>
-        <span class="lm-price">{{ product.price | money }}</span>
-        {%- if product.compare_at_price > product.price -%}
-          <span class="lm-compare">{{ product.compare_at_price | money }}</span>
+        {%- if has_valid_price -%}
+          <span class="lm-price">{{ product.price | money }}</span>
+          {%- if product.compare_at_price > product.price -%}
+            <span class="lm-compare">{{ product.compare_at_price | money }}</span>
+          {%- endif -%}
+        {%- else -%}
+          <span class="lm-price" style="font-size:12px;color:var(--lm-muted);">Price unavailable</span>
         {%- endif -%}
       </div>
-      {%- if first_variant.available -%}
+      {%- if has_valid_price == false -%}
+        <span class="lm-card-add" style="opacity:0.5;cursor:not-allowed;">Unavailable</span>
+      {%- elsif first_variant.available -%}
         <a href="{{ product.url }}" class="lm-card-add" style="background:var(--lm-obsidian);color:#fff;border-color:var(--lm-obsidian);">
           Buy Now
         </a>

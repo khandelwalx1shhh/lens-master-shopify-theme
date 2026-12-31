@@ -41,10 +41,13 @@
             </div>
             <div style="text-align:right;min-width:220px;">
               <span style="font-size:12px;color:var(--lm-muted);text-transform:uppercase;letter-spacing:.1em;display:block;">Subtotal</span>
-              <strong class="lm-serif" style="font-size:28px;display:block;margin-bottom:14px;">{{ cart.total_price | money }}</strong>
+              <strong class="lm-serif" style="font-size:28px;display:block;margin-bottom:6px;">{{ cart.total_price | money }}</strong>
+              <p style="font-size:11px;color:var(--lm-muted);margin:0 0 12px;max-width:300px;margin-left:auto;">
+                Flat ₹{{ settings.flat_shipping_amount | default: 99 }} shipping across India · Prepaid only. Customized eyewear is not eligible for voluntary/change-of-mind returns (statutory remedies apply for defective, damaged, or incorrect items).
+              </p>
               <div style="display:flex;gap:8px;justify-content:flex-end;">
                 <button type="submit" name="update" class="lm-btn lm-btn-secondary" style="padding:12px 18px;">Update</button>
-                <button type="submit" name="checkout" class="lm-btn lm-btn-primary">Checkout →</button>
+                <a href="/checkout" class="lm-btn lm-btn-primary">Checkout →</a>
               </div>
             </div>
           </div>

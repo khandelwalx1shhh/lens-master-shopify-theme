@@ -359,6 +359,22 @@
       return ''; // Pending WhatsApp / Send later — grouped as same pending tier
     }
 
+    // Zero-price protection: flag any invalid/zero-priced items in the cart
+    const hasInvalidPrice = items.some((item) => !Number(item.original_price) || Number(item.original_price) <= 0);
+    const checkoutBtn = cartDrawer.querySelector('[data-checkout-btn]');
+    if (checkoutBtn) {
+      checkoutBtn.style.pointerEvents = hasInvalidPrice ? 'none' : '';
+      checkoutBtn.style.opacity = hasInvalidPrice ? '0.5' : '';
+      checkoutBtn.textContent = hasInvalidPrice ? 'Remove unavailable item to checkout' : 'Proceed to Checkout →';
+    }
+    if (hasInvalidPrice && bundleBanner) {
+      bundleBanner.classList.remove('lm-hidden');
+      bundleBanner.style.background = '#fef2f2';
+      bundleBanner.style.border = '1px solid #fecaca';
+      bundleBanner.style.color = '#991b1b';
+      bundleBanner.innerHTML = '<strong>Unavailable item in bag:</strong> Please remove any item without a valid price before checking out.';
+    }
+
     // Group promo units by power signature so only MATCHING powers pair up
     const promoUnits = [];
     items.forEach((item) => {
@@ -424,7 +440,7 @@
         bundleVal.textContent = '−' + formatMoney(bundleSavingsCents);
       }
     }
-    if (bundleBanner) {
+    if (!hasInvalidPrice && bundleBanner) {
       if (hasPowerMismatch) {
         bundleBanner.classList.remove('lm-hidden');
         bundleBanner.style.background = '#fef2f2';
@@ -816,6 +832,10 @@
         }
       }
 
+      if (!basePriceCents || basePriceCents <= 0) {
+        showToast('This item is currently unavailable for online purchase.');
+        return;
+      }
       btnFinish.disabled = true;
       const ok = await addToCart({ id: Number(variantId), quantity: 1, properties: props });
       btnFinish.disabled = false;

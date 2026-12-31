@@ -32,12 +32,18 @@
         <span class="lm-eyebrow" style="color:var(--lm-gold-dark);">{{ product.type | default: 'Eyewear' }} • {{ product.vendor }}</span>
         <h1 class="lm-serif" style="font-size:clamp(28px,4vw,40px);font-weight:900;margin:0 0 18px;line-height:1.1;">{{ product.title }}</h1>
 
+        {%- assign has_valid_price = false -%}
+        {%- if current_variant.price > 0 -%}{%- assign has_valid_price = true -%}{%- endif -%}
         <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:20px;">
-          <strong class="lm-serif" style="font-size:28px;font-weight:800;" data-pdp-price>{{ current_variant.price | money }}</strong>
-          {%- if current_variant.compare_at_price > current_variant.price -%}
-            <span class="lm-mono" style="font-size:15px;color:var(--lm-muted);text-decoration:line-through;">{{ current_variant.compare_at_price | money }}</span>
+          {%- if has_valid_price -%}
+            <strong class="lm-serif" style="font-size:28px;font-weight:800;" data-pdp-price>{{ current_variant.price | money }}</strong>
+            {%- if current_variant.compare_at_price > current_variant.price -%}
+              <span class="lm-mono" style="font-size:15px;color:var(--lm-muted);text-decoration:line-through;">{{ current_variant.compare_at_price | money }}</span>
+            {%- endif -%}
+            <span style="font-size:12px;font-weight:500;color:var(--lm-muted);">Flat ₹{{ settings.flat_shipping_amount | default: 99 }} shipping across India</span>
+          {%- else -%}
+            <strong class="lm-serif" style="font-size:22px;font-weight:700;color:var(--lm-muted);" data-pdp-price>Price unavailable</strong>
           {%- endif -%}
-          <span style="font-size:12px;font-weight:500;color:var(--lm-muted);">Flat ₹{{ settings.flat_shipping_amount | default: 99 }} shipping across India</span>
         </div>
 
         <div style="font-size:13px;color:var(--lm-muted);line-height:1.7;margin-bottom:24px;">
@@ -70,43 +76,52 @@
 
           {%- assign is_promo_849 = false -%}
           {%- assign p_tags_down = product.tags | join: ',' | downcase -%}
-          {%- if current_variant.price >= 84000 and current_variant.price <= 86000 -%}
-            {%- assign is_promo_849 = true -%}
-          {%- elsif p_tags_down contains 'blue-cut' or p_tags_down contains '849' or p_tags_down contains 'bundle-849' -%}
-            {%- assign is_promo_849 = true -%}
+          {%- if has_valid_price -%}
+            {%- if current_variant.price >= 84000 and current_variant.price <= 86000 -%}
+              {%- assign is_promo_849 = true -%}
+            {%- elsif p_tags_down contains 'blue-cut' or p_tags_down contains '849' or p_tags_down contains 'bundle-849' -%}
+              {%- assign is_promo_849 = true -%}
+            {%- endif -%}
           {%- endif -%}
 
           <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:22px;">
-            <button
-              type="button"
-              class="lm-btn lm-btn-primary"
-              style="width:100%;padding:16px;font-size:15px;"
-              data-open-lens-modal
-              data-is-promo="{% if is_promo_849 %}true{% else %}false{% endif %}"
-              {% unless current_variant.available %}disabled{% endunless %}
-            >
-              {%- if current_variant.available -%}Add to Cart{%- else -%}Sold Out{%- endif -%}
-            </button>
+            {%- if has_valid_price == false -%}
+              <button type="button" class="lm-btn lm-btn-primary" style="width:100%;padding:16px;font-size:15px;opacity:0.5;" disabled>
+                Currently Unavailable — Contact Us
+              </button>
+              <p style="font-size:12px;color:var(--lm-muted);margin:0;">This item cannot be ordered online until pricing is confirmed. Email <a href="mailto:{{ settings.store_email }}" style="text-decoration:underline;">{{ settings.store_email }}</a> for assistance.</p>
+            {%- else -%}
+              <button
+                type="button"
+                class="lm-btn lm-btn-primary"
+                style="width:100%;padding:16px;font-size:15px;"
+                data-open-lens-modal
+                data-is-promo="{% if is_promo_849 %}true{% else %}false{% endif %}"
+                {% unless current_variant.available %}disabled{% endunless %}
+              >
+                {%- if current_variant.available -%}Add to Cart{%- else -%}Sold Out{%- endif -%}
+              </button>
+            {%- endif -%}
 
             {%- if is_promo_849 -%}
               <div style="padding:12px 14px;border-radius:12px;background:var(--lm-surface);border:1px solid var(--lm-border);font-size:12px;line-height:1.55;color:var(--lm-obsidian);">
                 <strong style="color:#065f46;">✓ Blue Cut Lenses Included by Default</strong><br>
-                <span style="color:var(--lm-muted);">1 Pair @ <strong>₹849</strong> · 2 Pairs @ <strong>₹1,199</strong> · Power above ±4.00 SPH or ±2.00 CYL: 1 @ ₹1,050 (2 @ ₹1,599)</span><br>
-                <strong style="font-size:11px;">Note: Bundle offer is only applicable when both glasses have the same power.</strong>
+                <span style="color:var(--lm-muted);">Buy 1 at <strong>₹849</strong> · Buy 2 at <strong>₹1,199</strong> · Power above ±4.00 SPH or ±2.00 CYL: 1 @ ₹1,050 (2 @ ₹1,599)</span><br>
+                <strong style="font-size:11px;">Note: Offer is only applicable when both glasses have the same power. Prepaid only.</strong>
               </div>
-            {%- else -%}
+            {%- elsif has_valid_price -%}
               <div style="padding:10px 14px;border-radius:12px;background:var(--lm-surface);border:1px solid var(--lm-border);font-size:11px;color:var(--lm-muted);">
-                <strong>Note:</strong> Bundle offer is only applicable when both glasses have the same power.
+                <strong>Note:</strong> Prepaid orders only. Bundle offer is only applicable when both glasses have the same power.
               </div>
             {%- endif -%}
           </div>
         {% endform %}
 
         <div class="lm-panel" style="padding:18px;font-size:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-          <div><strong style="display:block;">Flat ₹{{ settings.flat_shipping_amount | default: 99 }} Delivery</strong><span style="color:var(--lm-muted);">Fast &amp; tracked across India</span></div>
-          <div><strong style="display:block;">14-Day Returns</strong><span style="color:var(--lm-muted);">Easy exchange guarantee</span></div>
+          <div><strong style="display:block;">Flat ₹{{ settings.flat_shipping_amount | default: 99 }} Delivery</strong><span style="color:var(--lm-muted);">Prepaid only · Tracked across India</span></div>
+          <div><strong style="display:block;">No Voluntary Returns</strong><span style="color:var(--lm-muted);">Statutory remedies for defects</span></div>
           <div><strong style="display:block;">1-Year Coating Warranty</strong><span style="color:var(--lm-muted);">Scratch &amp; glare protection</span></div>
-          <div><strong style="display:block;">Jaipur Eye Lab</strong><span style="color:var(--lm-muted);">Precision 12-pt optometry</span></div>
+          <div><strong style="display:block;">Jaipur Flagship Store</strong><span style="color:var(--lm-muted);">Lalkothi, Jaipur</span></div>
         </div>
       </div>
     </div>

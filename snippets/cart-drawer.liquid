@@ -29,7 +29,12 @@
         <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--lm-muted);">Subtotal</span>
         <strong class="lm-serif" style="font-size:22px;" data-cart-subtotal>{{ cart.total_price | money }}</strong>
       </div>
-      <p style="font-size:11px;color:var(--lm-muted);margin:0 0 14px;">Taxes &amp; custom lens options confirmed at checkout. UPI, Cards &amp; COD accepted.</p>
+      <p style="font-size:11px;color:var(--lm-muted);margin:0 0 10px;line-height:1.45;">
+        Prepaid only — UPI, Cards &amp; NetBanking accepted via secure checkout. Flat ₹{{ settings.flat_shipping_amount | default: 99 }} shipping across India.
+      </p>
+      <p style="font-size:10px;color:var(--lm-muted);margin:0 0 12px;line-height:1.4;">
+        Customized prescription eyewear is not eligible for voluntary/change-of-mind returns. Statutory remedies apply for defective, damaged, or incorrect items.
+      </p>
       <div style="display:flex;flex-direction:column;gap:8px;">
         <a href="{{ routes.cart_url }}" class="lm-btn lm-btn-secondary" style="width:100%;">View Full Bag</a>
         <a href="/checkout" class="lm-btn lm-btn-primary" style="width:100%;" data-checkout-btn>Proceed to Checkout →</a>
