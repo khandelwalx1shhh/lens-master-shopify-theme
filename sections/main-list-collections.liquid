@@ -4,25 +4,23 @@
     <h1 class="lm-section-title" style="margin-bottom:36px;">Collections</h1>
     <div class="lm-cat-grid">
       {%- for collection in collections -%}
-        {%- if collection.products_count > 0 or request.design_mode -%}
-          <a href="{{ collection.url }}" class="lm-cat-card is-third">
-            {%- if collection.image -%}
-              <img src="{{ collection.image | image_url: width: 800 }}" alt="{{ collection.title | escape }}" loading="lazy">
-            {%- elsif collection.products.first.featured_image -%}
-              <img src="{{ collection.products.first.featured_image | image_url: width: 800 }}" alt="{{ collection.title | escape }}" loading="lazy">
-            {%- else -%}
-              {{ 'collection-1' | placeholder_svg_tag }}
-            {%- endif -%}
-            <div class="lm-cat-overlay"></div>
-            <div class="lm-cat-info">
-              <div>
-                <small>{{ collection.products_count }} {% if collection.products_count == 1 %}Product{% else %}Products{% endif %}</small>
-                <h3>{{ collection.title }}</h3>
-              </div>
-              <div class="lm-cat-arrow">↗</div>
+        <a href="{{ collection.url }}" class="lm-cat-card is-third">
+          {%- if collection.image -%}
+            <img src="{{ collection.image | image_url: width: 800 }}" alt="{{ collection.title | escape }}" loading="lazy">
+          {%- elsif collection.products.first.featured_image -%}
+            <img src="{{ collection.products.first.featured_image | image_url: width: 800 }}" alt="{{ collection.title | escape }}" loading="lazy">
+          {%- else -%}
+            {{ 'collection-1' | placeholder_svg_tag }}
+          {%- endif -%}
+          <div class="lm-cat-overlay"></div>
+          <div class="lm-cat-info">
+            <div>
+              <small>{{ collection.products_count }} {% if collection.products_count == 1 %}Product{% else %}Products{% endif %}</small>
+              <h3>{{ collection.title }}</h3>
             </div>
-          </a>
-        {%- endif -%}
+            <div class="lm-cat-arrow">↗</div>
+          </div>
+        </a>
       {%- endfor -%}
     </div>
   </div>

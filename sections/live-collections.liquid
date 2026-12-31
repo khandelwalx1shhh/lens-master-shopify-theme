@@ -12,7 +12,6 @@
     </div>
 
     <div class="lm-bento-grid">
-      {%- assign rendered_count = 0 -%}
       {%- for block in section.blocks -%}
         {%- liquid
           assign card_url = block.settings.link | default: '/collections/all'
@@ -21,44 +20,34 @@
             assign col_handle = card_url | split: '/collections/' | last | split: '?' | first | split: '/' | first
           endif
           assign target_col = collections[col_handle]
-          assign show_card = true
           assign live_count = 0
-          if col_handle != '' and col_handle != 'all'
-            if target_col == blank or target_col.products_count == 0
-              unless request.design_mode
-                assign show_card = false
-              endunless
-            else
-              assign live_count = target_col.products_count
-            endif
-          elsif col_handle == 'all'
+          if col_handle == 'all'
             assign live_count = collections.all.products_count
+          elsif target_col != blank
+            assign live_count = target_col.products_count
           endif
         -%}
-        {%- if show_card -%}
-          {%- assign rendered_count = rendered_count | plus: 1 -%}
-          <a href="{{ card_url }}" class="lm-bento-card {% if rendered_count == 1 %}is-featured{% endif %}" {{ block.shopify_attributes }}>
-            {%- if block.settings.image != blank -%}
-              <img src="{{ block.settings.image | image_url: width: 1100 }}" alt="{{ block.settings.title | escape }}" loading="lazy">
-            {%- elsif target_col.image != blank -%}
-              <img src="{{ target_col.image | image_url: width: 1100 }}" alt="{{ block.settings.title | escape }}" loading="lazy">
-            {%- else -%}
-              <img src="{{ block.settings.asset_name | asset_url }}" alt="{{ block.settings.title | escape }}" loading="lazy">
-            {%- endif -%}
-            <div class="lm-bento-scrim"></div>
-            <div class="lm-bento-copy">
-              <small>
-                {{ block.settings.eyebrow }}
-                {%- if live_count > 0 %} · {{ live_count }}{% endif -%}
-              </small>
-              <h3>{{ block.settings.title }}</h3>
-              <span class="lm-bento-cta">
-                Shop now
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
-              </span>
-            </div>
-          </a>
-        {%- endif -%}
+        <a href="{{ card_url }}" class="lm-bento-card {% if forloop.first %}is-featured{% endif %}" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            <img src="{{ block.settings.image | image_url: width: 1100 }}" alt="{{ block.settings.title | escape }}" loading="lazy">
+          {%- elsif target_col.image != blank -%}
+            <img src="{{ target_col.image | image_url: width: 1100 }}" alt="{{ block.settings.title | escape }}" loading="lazy">
+          {%- else -%}
+            <img src="{{ block.settings.asset_name | asset_url }}" alt="{{ block.settings.title | escape }}" loading="lazy">
+          {%- endif -%}
+          <div class="lm-bento-scrim"></div>
+          <div class="lm-bento-copy">
+            <small>
+              {{ block.settings.eyebrow }}
+              {%- if live_count > 0 %} · {{ live_count }}{% endif -%}
+            </small>
+            <h3>{{ block.settings.title }}</h3>
+            <span class="lm-bento-cta">
+              Shop now
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+            </span>
+          </div>
+        </a>
       {%- endfor -%}
     </div>
   </div>

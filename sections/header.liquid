@@ -17,26 +17,14 @@
     <nav class="lm-nav" aria-label="Main navigation">
       {%- if nav_menu != blank and nav_menu.links.size > 0 -%}
         {%- for link in nav_menu.links -%}
-          {%- assign show_link = true -%}
-          {%- if link.url contains '/collections/' -%}
-            {%- assign h = link.url | split: '/collections/' | last | split: '?' | first | split: '/' | first -%}
-            {%- if h != 'all' -%}
-              {%- assign c = collections[h] -%}
-              {%- if c == blank or c.products_count == 0 -%}
-                {%- assign show_link = false -%}
-              {%- endif -%}
-            {%- endif -%}
-          {%- endif -%}
-          {%- if show_link -%}
-            <a href="{{ link.url }}" class="lm-nav-link {% if link.active %}is-active{% endif %}">{{ link.title }}</a>
-          {%- endif -%}
+          <a href="{{ link.url }}" class="lm-nav-link {% if link.active %}is-active{% endif %}">{{ link.title }}</a>
         {%- endfor -%}
       {%- else -%}
         <a href="{{ routes.all_products_collection_url }}" class="lm-nav-link {% if request.page_type == 'index' %}is-active{% endif %}">Shop</a>
-        {%- if collections['eyeglasses'].products_count > 0 -%}<a href="/collections/eyeglasses" class="lm-nav-link">Frames</a>{%- endif -%}
-        {%- if collections['sunglasses'].products_count > 0 -%}<a href="/collections/sunglasses" class="lm-nav-link">Sunglasses</a>{%- endif -%}
-        {%- if collections['contact-lenses'].products_count > 0 -%}<a href="/collections/contact-lenses" class="lm-nav-link">Contact Lenses</a>{%- endif -%}
-        {%- if collections['computer-glasses'].products_count > 0 -%}<a href="/collections/computer-glasses" class="lm-nav-link">Blue Light</a>{%- endif -%}
+        <a href="/collections/eyeglasses" class="lm-nav-link">Frames</a>
+        <a href="/collections/sunglasses" class="lm-nav-link">Sunglasses</a>
+        <a href="/collections/contact-lenses" class="lm-nav-link">Contact Lenses</a>
+        <a href="/collections/computer-glasses" class="lm-nav-link">Blue Light</a>
         <a href="/pages/brands" class="lm-nav-link">Brands</a>
       {%- endif -%}
     </nav>
