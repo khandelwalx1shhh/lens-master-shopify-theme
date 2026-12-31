@@ -12,14 +12,7 @@
 
   <div class="lm-container" style="padding-bottom:72px;">
     <div class="lm-col-toolbar">
-      <div class="lm-filter-chips">
-        <a href="{{ collection.url }}" class="lm-chip {% unless current_tags %}is-active{% endunless %}">All ({{ collection.products_count }})</a>
-        {%- for tag in collection.all_tags limit: 8 -%}
-          {%- unless tag contains 'spec:' -%}
-            <a href="{{ collection.url }}/{{ tag | handle }}" class="lm-chip {% if current_tags contains tag %}is-active{% endif %}">{{ tag }}</a>
-          {%- endunless -%}
-        {%- endfor -%}
-      </div>
+      <span style="font-size:13px;color:var(--lm-muted);">{{ collection.products_count }} products</span>
 
       <form method="get" style="display:flex;align-items:center;gap:8px;">
         <label for="lm-sort" style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--lm-muted);">Sort:</label>
