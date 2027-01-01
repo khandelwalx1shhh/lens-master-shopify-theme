@@ -1,62 +1,27 @@
 <div class="lm-announcement" data-lm-announcement>
   <div class="lm-announcement-desktop">
-    {%- if section.blocks.size > 0 -%}
-      {%- for block in section.blocks -%}
-        <span class="lm-announcement-slide {% if forloop.first %}is-active{% endif %}" data-slide {{ block.shopify_attributes }}>
-          {{ block.settings.text }}
-        </span>
-      {%- endfor -%}
-    {%- else -%}
-      <span class="lm-announcement-slide is-active" data-slide>Buy 1 at ₹849 · Buy 2 at ₹1,199 (Blue Cut Lenses Included)</span>
-      <span class="lm-announcement-slide" data-slide>Prepaid only · Flat ₹99 shipping across India</span>
-      <span class="lm-announcement-slide" data-slide>100% Authentic Products — Guaranteed</span>
-      <span class="lm-announcement-slide" data-slide>No voluntary returns on customized prescription eyewear</span>
-    {%- endif -%}
+    <span class="lm-announcement-slide is-active">{{ section.settings.text | default: 'Buy 1 at ₹849 · Buy 2 at ₹1,199 (Blue Cut Lenses Included)' }}</span>
   </div>
 
-  <div class="lm-announcement-mobile">
-    <div class="lm-marquee-track">
-      {%- for pass in (1..2) -%}
-        {%- if section.blocks.size > 0 -%}
-          {%- for block in section.blocks -%}
-            <span class="lm-marquee-item">
-              <span class="lm-marquee-dot"></span>
-              {{ block.settings.text }}
-            </span>
-          {%- endfor -%}
-        {%- else -%}
-          <span class="lm-marquee-item"><span class="lm-marquee-dot"></span>Buy 1 at ₹849 · Buy 2 at ₹1,199 (Blue Cut Lenses Included)</span>
-          <span class="lm-marquee-item"><span class="lm-marquee-dot"></span>Prepaid only · Flat ₹99 shipping across India</span>
-          <span class="lm-marquee-item"><span class="lm-marquee-dot"></span>100% Authentic Products — Guaranteed</span>
-          <span class="lm-marquee-item"><span class="lm-marquee-dot"></span>No voluntary returns on customized prescription eyewear</span>
-        {%- endif -%}
-      {%- endfor -%}
-    </div>
+  <div class="lm-announcement-mobile" style="justify-content:center;padding:6px 12px;height:auto;min-height:32px;text-align:center;">
+    <span style="font-size:11px;line-height:1.3;letter-spacing:0.01em;">{{ section.settings.text | default: 'Buy 1 at ₹849 · Buy 2 at ₹1,199 (Blue Cut Lenses Included)' }}</span>
   </div>
 </div>
 
 {% schema %}
 {
   "name": "Announcement Bar",
-  "max_blocks": 6,
-  "blocks": [
+  "settings": [
     {
-      "type": "announcement",
-      "name": "Message",
-      "settings": [
-        { "type": "text", "id": "text", "label": "Text", "default": "Buy 1 at ₹849 · Buy 2 at ₹1,199 (Blue Cut Lenses Included)" }
-      ]
+      "type": "text",
+      "id": "text",
+      "label": "Announcement text",
+      "default": "Buy 1 at ₹849 · Buy 2 at ₹1,199 (Blue Cut Lenses Included)"
     }
   ],
   "presets": [
     {
-      "name": "Announcement Bar",
-      "blocks": [
-        { "type": "announcement", "settings": { "text": "Buy 1 at ₹849 · Buy 2 at ₹1,199 (Blue Cut Lenses Included)" } },
-        { "type": "announcement", "settings": { "text": "Prepaid only · Flat ₹99 shipping across India" } },
-        { "type": "announcement", "settings": { "text": "100% Authentic Products — Guaranteed" } },
-        { "type": "announcement", "settings": { "text": "No voluntary returns on customized prescription eyewear" } }
-      ]
+      "name": "Announcement Bar"
     }
   ]
 }
