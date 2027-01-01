@@ -949,8 +949,32 @@
     }, 240);
   });
 
-  /* ---------- WISHLIST (localStorage) ---------- */
+  /* ---------- WISHLIST (localStorage + Slide-Out Drawer) ---------- */
   const WISH_KEY = 'lm_wishlist_v1';
+  const wishDrawer = document.getElementById('lm-wishlist-drawer');
+
+  function openWishlistDrawer() {
+    if (!wishDrawer) return;
+    wishDrawer.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    syncWishlistUI();
+  }
+  function closeWishlistDrawer() {
+    if (!wishDrawer) return;
+    wishDrawer.classList.remove('is-open');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('[data-open-wishlist]').forEach((b) =>
+    b.addEventListener('click', (e) => {
+      e.preventDefault();
+      openWishlistDrawer();
+    })
+  );
+  document.querySelectorAll('[data-close-wishlist]').forEach((b) =>
+    b.addEventListener('click', closeWishlistDrawer)
+  );
+
   function getWishlist() {
     try { return JSON.parse(localStorage.getItem(WISH_KEY) || '[]'); } catch { return []; }
   }
@@ -968,12 +992,40 @@
       const handle = btn.dataset.wishHandle;
       btn.classList.toggle('is-saved', list.some((i) => i.handle === handle));
     });
+
+    const drawerBody = document.querySelector('[data-wishlist-drawer-items]');
+    if (drawerBody) {
+      if (list.length === 0) {
+        drawerBody.innerHTML =
+          '<div style="text-align:center;padding:60px 16px;">' +
+            '<p style="font-family:var(--lm-font-display);font-size:20px;font-weight:500;margin:0 0 8px;">Your wishlist is empty</p>' +
+            '<p style="font-size:13px;color:var(--lm-muted);margin:0 0 22px;">Tap the heart icon on any frame to save it here.</p>' +
+          '</div>';
+      } else {
+        drawerBody.innerHTML = list.map((item) =>
+          '<div class="lm-cart-item">' +
+            '<a href="' + escapeHtml(item.url) + '" style="flex-shrink:0;"><img src="' + escapeHtml(item.image || '') + '" alt="' + escapeHtml(item.title) + '" style="object-fit:contain;background:#F7F7F5;"></a>' +
+            '<div style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;">' +
+              '<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">' +
+                '<a href="' + escapeHtml(item.url) + '" style="font-size:14px;font-weight:500;line-height:1.3;">' + escapeHtml(item.title) + '</a>' +
+                '<button type="button" data-wish-toggle data-wish-handle="' + escapeHtml(item.handle) + '" style="border:none;background:none;color:var(--lm-muted);font-size:18px;padding:0;line-height:1;" aria-label="Remove">&times;</button>' +
+              '</div>' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;">' +
+                '<strong style="font-size:14px;white-space:nowrap;">' + escapeHtml(item.price || '') + '</strong>' +
+                '<a href="' + escapeHtml(item.url) + '" class="lm-card-add" style="background:var(--lm-obsidian);color:#fff;border-color:var(--lm-obsidian);width:auto;padding:6px 14px;font-size:11px;">Buy Now</a>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        ).join('');
+      }
+    }
+
     const pageContainer = document.querySelector('[data-wishlist-page]');
     if (pageContainer) {
       if (list.length === 0) {
         pageContainer.innerHTML =
           '<div class="lm-panel lm-text-center" style="padding:60px 24px;">' +
-            '<h2 class="lm-serif" style="margin:0 0 8px;">Your Wishlist is Empty</h2>' +
+            '<h2 class="lm-display" style="margin:0 0 8px;">Your Wishlist is Empty</h2>' +
             '<p style="font-size:13px;color:var(--lm-muted);margin:0 0 22px;">Tap the heart icon on any frame to save your favorites here.</p>' +
             '<a href="/collections/all" class="lm-btn lm-btn-primary">Browse Eyewear</a>' +
           '</div>';
@@ -984,7 +1036,7 @@
             '<a href="' + escapeHtml(item.url) + '" class="lm-card-media"><img class="is-primary" src="' + escapeHtml(item.image || '') + '" alt="' + escapeHtml(item.title) + '"></a>' +
             '<div class="lm-card-body">' +
               '<a href="' + escapeHtml(item.url) + '" class="lm-card-title">' + escapeHtml(item.title) + '</a>' +
-              '<div class="lm-card-foot"><span class="lm-price">' + escapeHtml(item.price || '') + '</span><a href="' + escapeHtml(item.url) + '" class="lm-card-add">View Frame</a></div>' +
+              '<div class="lm-card-foot"><span class="lm-price">' + escapeHtml(item.price || '') + '</span><a href="' + escapeHtml(item.url) + '" class="lm-card-add" style="background:var(--lm-obsidian);color:#fff;border-color:var(--lm-obsidian);">Buy Now</a></div>' +
             '</div>' +
           '</div>'
         ).join('') + '</div>';
@@ -1048,6 +1100,7 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeCartDrawer();
+      closeWishlistDrawer();
       searchModal?.classList.remove('is-open');
       lensModal?.classList.remove('is-open');
       mobileDrawer?.classList.remove('is-open');

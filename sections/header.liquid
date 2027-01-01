@@ -39,6 +39,11 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
       </button>
 
+      <button type="button" class="lm-icon-btn" data-open-wishlist aria-label="Wishlist">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+        <span class="lm-badge-count is-empty" data-wishlist-count>0</span>
+      </button>
+
       <a href="{{ routes.account_url }}" class="lm-icon-btn lm-hide-mobile" aria-label="Account">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
       </a>
@@ -79,6 +84,7 @@
         {%- endif -%}
         <div style="padding-top:16px;border-top:1px solid var(--lm-border);display:flex;flex-direction:column;gap:12px;">
           <a href="/pages/about" style="color:var(--lm-muted);font-size:14px;">About Lens Master</a>
+          <button type="button" data-open-wishlist data-close-mobile-menu style="text-align:left;background:none;border:none;padding:0;color:var(--lm-muted);font-size:14px;cursor:pointer;">Saved Wishlist</button>
           <a href="/pages/contact" style="color:var(--lm-muted);font-size:14px;">Contact &amp; Directions</a>
           <a href="/pages/track-order" style="color:var(--lm-muted);font-size:14px;">Order Status Lookup</a>
           <a href="{{ routes.account_url }}" style="color:var(--lm-muted);font-size:14px;">Account</a>
