@@ -1,23 +1,35 @@
 <div class="lm-announcement" data-lm-announcement>
   <div class="lm-announcement-desktop">
-    {%- for block in section.blocks -%}
-      <span class="lm-announcement-slide {% if forloop.first %}is-active{% endif %}" data-slide {{ block.shopify_attributes }}>
-        {{ block.settings.text }}
-      </span>
+    {%- if section.blocks.size > 0 -%}
+      {%- for block in section.blocks -%}
+        <span class="lm-announcement-slide {% if forloop.first %}is-active{% endif %}" data-slide {{ block.shopify_attributes }}>
+          {{ block.settings.text }}
+        </span>
+      {%- endfor -%}
     {%- else -%}
       <span class="lm-announcement-slide is-active" data-slide>Buy 1 at ₹849 · Buy 2 at ₹1,199 (Blue Cut Lenses Included)</span>
-    {%- endfor -%}
+      <span class="lm-announcement-slide" data-slide>Prepaid only · Flat ₹99 shipping across India</span>
+      <span class="lm-announcement-slide" data-slide>100% Authentic Products — Guaranteed</span>
+      <span class="lm-announcement-slide" data-slide>No voluntary returns on customized prescription eyewear</span>
+    {%- endif -%}
   </div>
 
   <div class="lm-announcement-mobile">
     <div class="lm-marquee-track">
       {%- for pass in (1..2) -%}
-        {%- for block in section.blocks -%}
-          <span class="lm-marquee-item">
-            <span class="lm-marquee-dot"></span>
-            {{ block.settings.text }}
-          </span>
-        {%- endfor -%}
+        {%- if section.blocks.size > 0 -%}
+          {%- for block in section.blocks -%}
+            <span class="lm-marquee-item">
+              <span class="lm-marquee-dot"></span>
+              {{ block.settings.text }}
+            </span>
+          {%- endfor -%}
+        {%- else -%}
+          <span class="lm-marquee-item"><span class="lm-marquee-dot"></span>Buy 1 at ₹849 · Buy 2 at ₹1,199 (Blue Cut Lenses Included)</span>
+          <span class="lm-marquee-item"><span class="lm-marquee-dot"></span>Prepaid only · Flat ₹99 shipping across India</span>
+          <span class="lm-marquee-item"><span class="lm-marquee-dot"></span>100% Authentic Products — Guaranteed</span>
+          <span class="lm-marquee-item"><span class="lm-marquee-dot"></span>No voluntary returns on customized prescription eyewear</span>
+        {%- endif -%}
       {%- endfor -%}
     </div>
   </div>
