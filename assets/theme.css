@@ -159,38 +159,40 @@ button { cursor: pointer; }
   max-width: 1280px;
   margin: 0 auto;
   height: 56px;
-  padding: 0 16px;
+  padding: 0 12px;
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 8px;
 }
-@media (min-width: 640px) { .lm-header-inner { height: 64px; } }
+@media (min-width: 640px) { .lm-header-inner { height: 64px; padding: 0 24px; } }
 @media (min-width: 768px) { .lm-header-inner { padding: 0 32px; } }
 
 .lm-logo {
   display: inline-flex;
   align-items: baseline;
   gap: 4px;
-  justify-self: center;
+  justify-self: start;
+  white-space: nowrap;
 }
-@media (min-width: 1024px) { .lm-logo { justify-self: start; } }
 .lm-logo-bold {
   font-family: var(--lm-font-display);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--lm-obsidian);
 }
+@media (min-width: 400px) { .lm-logo-bold { font-size: 18px; } }
 @media (min-width: 640px) { .lm-logo-bold { font-size: 20px; } }
 .lm-logo-light {
   font-family: var(--lm-font-display);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 300;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.16em;
   color: var(--lm-muted);
 }
-@media (min-width: 640px) { .lm-logo-light { font-size: 20px; } }
+@media (min-width: 400px) { .lm-logo-light { font-size: 18px; letter-spacing: 0.18em; } }
+@media (min-width: 640px) { .lm-logo-light { font-size: 20px; letter-spacing: 0.2em; } }
 
 .lm-nav {
   display: none;
@@ -222,11 +224,12 @@ button { cursor: pointer; }
 .lm-header-actions {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   justify-self: end;
 }
+@media (min-width: 640px) { .lm-header-actions { gap: 4px; } }
 .lm-icon-btn {
-  width: 38px; height: 38px;
+  width: 34px; height: 34px;
   border-radius: 999px;
   border: none;
   background: transparent;
@@ -236,6 +239,9 @@ button { cursor: pointer; }
   justify-content: center;
   position: relative;
   transition: background 0.2s;
+}
+@media (min-width: 640px) {
+  .lm-icon-btn { width: 38px; height: 38px; }
 }
 .lm-icon-btn:hover { background: var(--lm-sand); }
 .lm-hide-mobile { display: none; }
