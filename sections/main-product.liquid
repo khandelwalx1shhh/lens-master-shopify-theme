@@ -1,17 +1,43 @@
 {%- assign current_variant = product.selected_or_first_available_variant -%}
-<section style="background:var(--lm-bg);" data-lm-pdp>
+{%- assign has_valid_price = false -%}
+{%- if current_variant.price > 0 -%}{%- assign has_valid_price = true -%}{%- endif -%}
+{%- assign is_promo_849 = false -%}
+{%- assign p_tags_down = product.tags | join: ',' | downcase -%}
+{%- if has_valid_price -%}
+  {%- if current_variant.price >= 84000 and current_variant.price <= 86000 -%}
+    {%- assign is_promo_849 = true -%}
+  {%- elsif p_tags_down contains 'blue-cut' or p_tags_down contains '849' or p_tags_down contains 'bundle-849' -%}
+    {%- assign is_promo_849 = true -%}
+  {%- endif -%}
+{%- endif -%}
+
+<section class="lm-pdp-section" data-lm-pdp>
   <div class="lm-container">
-    <nav style="padding-top:20px;font-size:11px;color:var(--lm-muted);" aria-label="Breadcrumb">
-      <a href="{{ routes.root_url }}">Home</a> /
-      {%- if collection -%}<a href="{{ collection.url }}">{{ collection.title }}</a> /{%- endif -%}
-      <span style="color:var(--lm-obsidian);font-weight:600;">{{ product.title }}</span>
+    <nav class="lm-breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a>
+      <span>/</span>
+      {%- if collection -%}
+        <a href="{{ collection.url }}">{{ collection.title }}</a>
+        <span>/</span>
+      {%- elsif product.type != blank -%}
+        <a href="{{ routes.all_products_collection_url }}">{{ product.type }}</a>
+        <span>/</span>
+      {%- endif -%}
+      <span class="lm-breadcrumb-current">{{ product.title }}</span>
     </nav>
 
     <div class="lm-pdp-grid">
-      <div>
+      <!-- Left: Sticky Gallery -->
+      <div class="lm-pdp-gallery">
         <div class="lm-pdp-main-img">
+          {%- if has_valid_price and current_variant.compare_at_price > current_variant.price -%}
+            {%- assign disc_pct = current_variant.compare_at_price | minus: current_variant.price | times: 100 | divided_by: current_variant.compare_at_price -%}
+            <span class="lm-pdp-badge">Save {{ disc_pct }}%</span>
+          {%- elsif is_promo_849 -%}
+            <span class="lm-pdp-badge is-blue">2 @ ₹1,199</span>
+          {%- endif -%}
           {%- if product.featured_image -%}
-            <img src="{{ product.featured_image | image_url: width: 1200 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" data-pdp-main-img>
+            <img src="{{ product.featured_image | image_url: width: 1400 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" data-pdp-main-img>
           {%- else -%}
             {{ 'product-1' | placeholder_svg_tag }}
           {%- endif -%}
@@ -19,8 +45,8 @@
 
         {%- if product.images.size > 1 -%}
           <div class="lm-pdp-thumbs">
-            {%- for img in product.images limit: 4 -%}
-              <button type="button" class="lm-pdp-thumb {% if forloop.first %}is-active{% endif %}" data-pdp-thumb data-src="{{ img | image_url: width: 1200 }}">
+            {%- for img in product.images limit: 6 -%}
+              <button type="button" class="lm-pdp-thumb {% if forloop.first %}is-active{% endif %}" data-pdp-thumb data-src="{{ img | image_url: width: 1400 }}" aria-label="View image {{ forloop.index }}">
                 <img src="{{ img | image_url: width: 320 }}" alt="{{ img.alt | default: product.title | escape }}" loading="lazy">
               </button>
             {%- endfor -%}
@@ -28,36 +54,44 @@
         {%- endif -%}
       </div>
 
-      <div>
-        <span class="lm-eyebrow" style="color:var(--lm-gold-dark);">{{ product.type | default: 'Eyewear' }} • {{ product.vendor }}</span>
-        <h1 class="lm-serif" style="font-size:clamp(28px,4vw,40px);font-weight:900;margin:0 0 18px;line-height:1.1;">{{ product.title }}</h1>
-
-        {%- assign has_valid_price = false -%}
-        {%- if current_variant.price > 0 -%}{%- assign has_valid_price = true -%}{%- endif -%}
-        <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:20px;">
-          {%- if has_valid_price -%}
-            <strong class="lm-serif" style="font-size:28px;font-weight:800;" data-pdp-price>{{ current_variant.price | money }}</strong>
-            {%- if current_variant.compare_at_price > current_variant.price -%}
-              <span class="lm-mono" style="font-size:15px;color:var(--lm-muted);text-decoration:line-through;">{{ current_variant.compare_at_price | money }}</span>
-            {%- endif -%}
-            <span style="font-size:12px;font-weight:500;color:var(--lm-muted);">Flat ₹{{ settings.flat_shipping_amount | default: 99 }} shipping across India</span>
-          {%- else -%}
-            <strong class="lm-serif" style="font-size:22px;font-weight:700;color:var(--lm-muted);" data-pdp-price>Price unavailable</strong>
+      <!-- Right: Organized Buy Box -->
+      <div class="lm-pdp-buybox">
+        <div class="lm-pdp-eyebrow">
+          <span>{{ product.type | default: 'Eyewear' }}</span>
+          {%- if product.vendor != blank -%}
+            <span class="lm-pdp-dot">•</span>
+            <span>{{ product.vendor }}</span>
           {%- endif -%}
         </div>
 
-        <div style="font-size:13px;color:var(--lm-muted);line-height:1.7;margin-bottom:24px;">
-          {{ product.description }}
+        <h1 class="lm-pdp-title">{{ product.title }}</h1>
+
+        <div class="lm-pdp-price-block">
+          {%- if has_valid_price -%}
+            <div class="lm-pdp-price-row">
+              <strong class="lm-pdp-price" data-pdp-price>{{ current_variant.price | money }}</strong>
+              {%- if current_variant.compare_at_price > current_variant.price -%}
+                {%- assign save_pct = current_variant.compare_at_price | minus: current_variant.price | times: 100 | divided_by: current_variant.compare_at_price -%}
+                <span class="lm-pdp-compare">{{ current_variant.compare_at_price | money }}</span>
+                <span class="lm-pdp-save-pill">{{ save_pct }}% OFF</span>
+              {%- endif -%}
+            </div>
+            <p class="lm-pdp-tax-note">
+              Inclusive of all taxes · Flat ₹{{ settings.flat_shipping_amount | default: 99 }} prepaid shipping across India
+            </p>
+          {%- else -%}
+            <strong class="lm-pdp-price" style="font-size:22px;color:var(--lm-muted);" data-pdp-price>Price unavailable</strong>
+          {%- endif -%}
         </div>
 
-        {% form 'product', product, data-lm-product-form: 'true' %}
+        {% form 'product', product, data-lm-product-form: 'true', class: 'lm-pdp-form' %}
           <input type="hidden" name="id" value="{{ current_variant.id }}">
           <input type="hidden" name="quantity" value="1">
 
           {%- unless product.has_only_default_variant -%}
-            <div style="margin-bottom:22px;">
-              <span style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;margin-bottom:10px;">Select Option / Finish</span>
-              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <div class="lm-pdp-variants">
+              <span class="lm-pdp-label">Select Finish / Option</span>
+              <div class="lm-pdp-variant-list">
                 {%- for variant in product.variants -%}
                   <button
                     type="button"
@@ -74,61 +108,109 @@
             </div>
           {%- endunless -%}
 
-          {%- assign is_promo_849 = false -%}
-          {%- assign p_tags_down = product.tags | join: ',' | downcase -%}
-          {%- if has_valid_price -%}
-            {%- if current_variant.price >= 84000 and current_variant.price <= 86000 -%}
-              {%- assign is_promo_849 = true -%}
-            {%- elsif p_tags_down contains 'blue-cut' or p_tags_down contains '849' or p_tags_down contains 'bundle-849' -%}
-              {%- assign is_promo_849 = true -%}
-            {%- endif -%}
-          {%- endif -%}
-
-          <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:22px;">
+          <div class="lm-pdp-cta-wrap">
             {%- if has_valid_price == false -%}
-              <button type="button" class="lm-btn lm-btn-primary" style="width:100%;padding:16px;font-size:15px;opacity:0.5;" disabled>
-                Currently Unavailable — Contact Us
+              <button type="button" class="lm-btn lm-btn-primary lm-pdp-cta" disabled>
+                Currently Unavailable
               </button>
-              <p style="font-size:12px;color:var(--lm-muted);margin:0;">This item cannot be ordered online until pricing is confirmed. Call <a href="tel:{{ settings.store_phone | replace: ' ', '' }}" style="text-decoration:underline;">{{ settings.store_phone }}</a> or message us on WhatsApp for assistance.</p>
-            {%- else -%}
+              <p class="lm-pdp-subnote">
+                Call <a href="tel:{{ settings.store_phone | replace: ' ', '' }}" style="text-decoration:underline;">{{ settings.store_phone }}</a> or message us on WhatsApp for assistance.
+              </p>
+            {%- elsif current_variant.available -%}
               <button
                 type="button"
-                class="lm-btn lm-btn-primary"
-                style="width:100%;padding:16px;font-size:15px;"
+                class="lm-btn lm-btn-primary lm-pdp-cta"
                 data-open-lens-modal
                 data-is-promo="{% if is_promo_849 %}true{% else %}false{% endif %}"
-                {% unless current_variant.available %}disabled{% endunless %}
               >
-                {%- if current_variant.available -%}Add to Cart{%- else -%}Sold Out{%- endif -%}
+                Add to Cart
+              </button>
+            {%- else -%}
+              <button type="button" class="lm-btn lm-btn-primary lm-pdp-cta" disabled>
+                Sold Out
               </button>
             {%- endif -%}
 
             {%- if is_promo_849 -%}
-              <div style="padding:12px 14px;border-radius:12px;background:var(--lm-surface);border:1px solid var(--lm-border);font-size:12px;line-height:1.55;color:var(--lm-obsidian);">
-                <strong style="color:#065f46;">✓ Blue Cut Lenses Included by Default</strong><br>
-                <span style="color:var(--lm-muted);">Buy 1 at <strong>₹849</strong> · Buy 2 at <strong>₹1,199</strong> · Power above ±4.00 SPH or ±2.00 CYL: 1 @ ₹1,050 (2 @ ₹1,599)</span><br>
-                <strong style="font-size:11px;">Note: Offer is only applicable when both glasses have the same power. Prepaid only.</strong>
+              <div class="lm-pdp-offer-card">
+                <div class="lm-pdp-offer-title">✓ Blue Cut Lenses Included by Default</div>
+                <p>Buy 1 at <strong>₹849</strong> · Buy 2 at <strong>₹1,199</strong> · Power above ±4.00 SPH or ±2.00 CYL: 1 @ ₹1,050 (2 @ ₹1,599).</p>
+                <p class="lm-pdp-offer-rule">Offer is only applicable when both glasses have the same power. Prepaid only.</p>
               </div>
             {%- elsif has_valid_price -%}
-              <div style="padding:10px 14px;border-radius:12px;background:var(--lm-surface);border:1px solid var(--lm-border);font-size:11px;color:var(--lm-muted);">
-                <strong>Note:</strong> Prepaid orders only. Bundle offer is only applicable when both glasses have the same power.
+              <div class="lm-pdp-prepaid-note">
+                Prepaid orders only · UPI, Cards &amp; NetBanking accepted at checkout.
               </div>
             {%- endif -%}
           </div>
         {% endform %}
 
-        <div class="lm-panel" style="padding:18px;font-size:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-          <div><strong style="display:block;">Flat ₹{{ settings.flat_shipping_amount | default: 99 }} Delivery</strong><span style="color:var(--lm-muted);">Prepaid only · Tracked across India</span></div>
-          <div><strong style="display:block;">No Voluntary Returns</strong><span style="color:var(--lm-muted);">Statutory remedies for defects</span></div>
-          <div><strong style="display:block;">Jaipur Flagship Store</strong><span style="color:var(--lm-muted);">Lalkothi, Jaipur</span></div>
-          <div><strong style="display:block;">100% Authentic</strong><span style="color:var(--lm-muted);">Genuine frames &amp; precision lenses</span></div>
+        <!-- Clean 2x2 Trust Grid -->
+        <div class="lm-pdp-trust">
+          <div class="lm-pdp-trust-item">
+            <strong>Flat ₹{{ settings.flat_shipping_amount | default: 99 }} Delivery</strong>
+            <span>Prepaid · Tracked across India</span>
+          </div>
+          <div class="lm-pdp-trust-item">
+            <strong>No Voluntary Returns</strong>
+            <span>Statutory remedies for defects</span>
+          </div>
+          <div class="lm-pdp-trust-item">
+            <strong>100% Authentic</strong>
+            <span>Genuine frames &amp; precision lenses</span>
+          </div>
+          <div class="lm-pdp-trust-item">
+            <strong>Jaipur Flagship Store</strong>
+            <span>Lalkothi, Jaipur</span>
+          </div>
+        </div>
+
+        <!-- Structured Accordions -->
+        <div class="lm-pdp-accordions">
+          {%- if product.description != blank -%}
+            <details class="lm-acc" open>
+              <summary class="lm-acc-head">
+                <span>Product Details &amp; Specifications</span>
+                <span class="lm-acc-icon" aria-hidden="true"></span>
+              </summary>
+              <div class="lm-acc-body lm-pdp-rte">
+                {{ product.description }}
+              </div>
+            </details>
+          {%- endif -%}
+
+          <details class="lm-acc">
+            <summary class="lm-acc-head">
+              <span>Shipping &amp; Payment</span>
+              <span class="lm-acc-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="lm-acc-body">
+              <p>Flat <strong>₹{{ settings.flat_shipping_amount | default: 99 }}</strong> tracked delivery on all orders across India. Prepaid only — UPI, Credit/Debit Cards, and NetBanking accepted at secure checkout. Cash on Delivery is not available.</p>
+            </div>
+          </details>
+
+          <details class="lm-acc">
+            <summary class="lm-acc-head">
+              <span>Returns &amp; Policy</span>
+              <span class="lm-acc-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="lm-acc-body">
+              <p>Lens Master does not offer voluntary or change-of-mind returns. Customized prescription eyewear is crafted specifically to your submitted power. Customers retain full statutory consumer remedies for defective, damaged, incorrect, or misrepresented products.</p>
+            </div>
+          </details>
         </div>
       </div>
     </div>
 
     {%- if recommendations.performed and recommendations.products_count > 0 -%}
-      <div style="padding:48px 0;border-top:1px solid var(--lm-border);">
-        <h2 class="lm-section-title" style="font-size:28px;margin-bottom:28px;">You May Also Like</h2>
+      <div class="lm-pdp-related">
+        <div class="lm-section-head">
+          <div>
+            <p class="lm-eyebrow">Complete the look</p>
+            <h2 class="lm-section-title">You May Also Like</h2>
+          </div>
+          <a href="{{ routes.all_products_collection_url }}" class="lm-head-link">View all ↗</a>
+        </div>
         <div class="lm-product-grid">
           {%- for prod in recommendations.products limit: 4 -%}
             {% render 'product-card', product: prod %}
