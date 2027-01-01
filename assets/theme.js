@@ -846,14 +846,37 @@
   /* ---------- PDP GALLERY & VARIANT SWITCHER ---------- */
   document.querySelectorAll('[data-lm-pdp]').forEach((pdp) => {
     const mainImg = pdp.querySelector('[data-pdp-main-img]');
-    const thumbs = pdp.querySelectorAll('[data-pdp-thumb]');
-    thumbs.forEach((t) => {
-      t.addEventListener('click', () => {
-        thumbs.forEach((x) => x.classList.remove('is-active'));
-        t.classList.add('is-active');
-        if (mainImg && t.dataset.src) mainImg.src = t.dataset.src;
-      });
+    const thumbs = Array.from(pdp.querySelectorAll('[data-pdp-thumb]'));
+    const prevBtn = pdp.querySelector('[data-pdp-prev]');
+    const nextBtn = pdp.querySelector('[data-pdp-next]');
+    const counter = pdp.querySelector('[data-pdp-counter]');
+    let currentIdx = 0;
+
+    function showSlide(nextIdx) {
+      if (thumbs.length === 0) return;
+      currentIdx = (nextIdx + thumbs.length) % thumbs.length;
+      thumbs.forEach((x, i) => x.classList.toggle('is-active', i === currentIdx));
+      const src = thumbs[currentIdx]?.dataset.src;
+      if (mainImg && src) mainImg.src = src;
+      if (counter) counter.textContent = (currentIdx + 1) + ' / ' + thumbs.length;
+    }
+
+    thumbs.forEach((t, i) => {
+      t.addEventListener('click', () => showSlide(i));
     });
+    prevBtn?.addEventListener('click', () => showSlide(currentIdx - 1));
+    nextBtn?.addEventListener('click', () => showSlide(currentIdx + 1));
+
+    // Touch swipe support on main image
+    let touchStartX = 0;
+    const stage = pdp.querySelector('.lm-pdp-main-img');
+    stage?.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0]?.screenX || 0;
+    }, { passive: true });
+    stage?.addEventListener('touchend', (e) => {
+      const dx = (e.changedTouches[0]?.screenX || 0) - touchStartX;
+      if (Math.abs(dx) > 45) showSlide(dx < 0 ? currentIdx + 1 : currentIdx - 1);
+    }, { passive: true });
 
     const variantBtns = pdp.querySelectorAll('[data-variant-btn]');
     const idInput = pdp.querySelector('[name="id"]');
