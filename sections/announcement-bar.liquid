@@ -1,10 +1,14 @@
+{%- assign ann_text = section.settings.text | default: 'Buy 1 at ₹849 · Buy 2 at ₹1,199 (Blue Cut Lenses Included)' -%}
 <div class="lm-announcement" data-lm-announcement>
-  <div class="lm-announcement-desktop">
-    <span class="lm-announcement-slide is-active">{{ section.settings.text | default: 'Buy 1 at ₹849 · Buy 2 at ₹1,199 (Blue Cut Lenses Included)' }}</span>
-  </div>
-
-  <div class="lm-announcement-mobile" style="justify-content:center;padding:6px 12px;height:auto;min-height:32px;text-align:center;">
-    <span style="font-size:11px;line-height:1.3;letter-spacing:0.01em;">{{ section.settings.text | default: 'Buy 1 at ₹849 · Buy 2 at ₹1,199 (Blue Cut Lenses Included)' }}</span>
+  <div class="lm-announcement-marquee" role="marquee" aria-label="{{ ann_text | escape }}">
+    <div class="lm-marquee-track">
+      {%- for i in (1..8) -%}
+        <span class="lm-marquee-item"{% if i > 1 %} aria-hidden="true"{% endif %}>
+          <span class="lm-marquee-dot"></span>
+          {{ ann_text }}
+        </span>
+      {%- endfor -%}
+    </div>
   </div>
 </div>
 

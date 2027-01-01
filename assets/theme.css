@@ -110,26 +110,30 @@ button { cursor: pointer; }
 }
 .lm-announcement-slide.is-active { display: inline; }
 
-.lm-announcement-mobile {
+.lm-announcement-marquee {
   position: relative;
   height: 32px;
   overflow: hidden;
   display: flex;
   align-items: center;
+  width: 100%;
 }
-@media (min-width: 640px) { .lm-announcement-mobile { display: none; } }
+@media (min-width: 640px) { .lm-announcement-marquee { height: 36px; } }
 
 .lm-marquee-track {
   display: flex;
   align-items: center;
+  width: max-content;
   white-space: nowrap;
-  animation: lmMarquee 26s linear infinite;
+  will-change: transform;
+  animation: lmMarquee 32s linear infinite;
 }
 .lm-marquee-item {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   margin: 0 28px;
+  flex-shrink: 0;
 }
 .lm-marquee-dot {
   width: 4px; height: 4px; border-radius: 999px; background: rgba(255,255,255,0.42);
